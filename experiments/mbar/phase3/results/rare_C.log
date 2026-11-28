@@ -1,0 +1,5 @@
+R14 0 lazy chains, inefficiency 10 {'naive': (1.208, 'below', 1, 'hw', nan), 'ghat': (1.39, 'below', 0, 'hw', nan), 'certified': (2.423, 'below', 0, 'hw', nan)} {} sec 126.6
+R14 0 B: one soft window; lazy chains, inefficiency 10 {'naive': (1.076, 'below', 6, 'hw', nan), 'ghat': (1.213, 'below', 0, 'hw', nan), 'certified': (1.717, 'below', 0, 'hw', nan)} {} sec 45.3
+R14 0 lazy chains, inefficiency 50 {'naive': (1.492, 'below', 0, 'hw', nan), 'ghat': (2.209, 'below', 0, 'hw', nan), 'certified': (7.165, 'below', 0, 'hw', nan)} {'ghat': {'OK': 199, 'ABSTAIN_BOUND': 1}, 'certified': {'ABSTAIN_BOUND': 72, 'OK': 128}} sec 94.5
+R14 0 B: one soft window; lazy chains, inefficiency 50 {'naive': (1.111, 'below', 24, 'hw', nan), 'ghat': (1.606, 'below', 0, 'hw', nan), 'certified': (3.592, 'below', 0, 'hw', nan)} {} sec 34.8
+written /home/user/MetricChain/experiments/mbar/phase3/results/rare_C.json

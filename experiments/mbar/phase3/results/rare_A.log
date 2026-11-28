@@ -1,0 +1,5 @@
+R10 40000 allocation RES {'LR2val': (1.436, 'below', 0, 'hw', 0.248), 'ASY': (1.077, 'below', 8, 'hw', nan)} {} sec 34.7
+R10 40000 allocation VAR {'LR2val': (1.441, 'below', 0, 'hw', 0.248), 'ASY': (1.079, 'below', 10, 'hw', nan)} {} sec 35.7
+R14 40000 allocation RES {'LR2val': (1.566, 'below', 0, 'hw', 0.308), 'ASY': (1.1, 'below', 11, 'hw', nan)} {} sec 38.4
+R14 40000 allocation VAR {'LR2val': (1.595, 'below', 0, 'hw', 0.313), 'ASY': (1.096, 'below', 18, 'hw', nan)} {} sec 34.8
+written /home/user/MetricChain/experiments/mbar/phase3/results/rare_A.json

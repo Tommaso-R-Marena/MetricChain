@@ -1,7 +1,8 @@
 # Phase III — supplementary protocols S2 and S3 (written before their runs)
 
-*2026-11-28, about 20:55 UTC (`git log` is authoritative); committed before any registered run of the
-experiments below.  These experiments are **not** part of the protocol frozen in Phase II
+*2026-11-28 (S2 and S3 committed at 20:39 UTC in `cb05726`, S4 added later the same day; `git log` is
+authoritative; a first version of this line gave a time written without looking at the clock);
+committed before any registered run of the experiments below.  These experiments are **not** part of the protocol frozen in Phase II
 (`../PROTOCOL_LOCAL_CONTROLS.md`); they are specified here in advance, with predictions, so that their
 outcomes are not post hoc.  What was known when this was written: the first four cells of the frozen
 local controls (lazy chains, bottleneck system); population-level computations (exact, no simulation)
@@ -104,3 +105,45 @@ basin; 30 000 steps per state.
   replicates; the median error of the end-to-end estimate is within 0.1 of the predicted `+0.523`;
   asymptotic coverage and joint coverage of the region are at most 5 %; the model check rejects in at
   most 5 %.
+
+## S4. Public molecular simulation data: uncertainty estimates against a long-run reference
+
+*Added on 2026-11-28 after the main run of the frozen local controls had finished and before any free
+energy, interval or inefficiency was computed from these data (only the sizes of the files had been
+looked at).  No trajectory is generated; no Modal job.*
+
+**Data.**  `alchemtest` 1.0.0 (the test data of the `alchemlyb` project; real GROMACS simulations with
+the reduced potentials of every state stored at every frame): benzene in water, Coulomb leg (5 states,
+4001 frames of 10 ps per state) and van der Waals leg (16 states, 4001 frames); ethanol in water (27
+states, 3001 frames of 2 ps).  The absolute-binding set of the same package (1001 frames per state) is
+too short for the design below and is left out.  There is no ground truth.
+
+**Design (block against rest).**  Each state's trajectory is cut into 8 consecutive blocks.  For block
+`b`, the *estimate* uses block `b` of every state and the *reference* uses the other seven blocks.
+Target: the end-to-end free-energy difference of the leg.  A method "covers" in block `b` if its
+interval, **widened by 1.96 standard errors of the reference** (allowance for the error of the
+reference; asymptotic error after thinning), contains the reference.  3 systems × 8 blocks = 24
+estimates: a small sample, reported with exact binomial intervals.  Blocks of one trajectory are not
+independent of each other in the presence of slow modes; this is a check on real data, not a proof.
+
+**Methods.**  (i) *Standard practice*: statistical inefficiency of the own-state reduced potential
+(initial positive sequence), thinning, MBAR, `±1.96·se` (our solver; agreement with PyMBAR is
+reported).  (ii) The same with the inefficiency of the **MBAR potential** `z` of the contrast in place
+of the own-state energy (Proposition D5 of `MATHEMATICS_PHASE3.md`).  (iii) The region of Theorem B2
+(8 batches in time order, level 0.05) on the thinned samples of (i): interval of the end-to-end
+difference, and for every adjacent pair the interval from the two states alone (Proposition B2′).
+(iv) The model check of Theorem B5 with a 24-bin histogram predictor on the feature
+`u_last(x) − u_first(x)`.  Reported with each: the computing time.  No theorem covers (iii) and (iv) on
+correlated draws.
+
+**Predictions.**
+* D1: the intervals of (i) cover in 75–95 % of the 24 block estimates (somewhat below nominal, as with
+  estimated inefficiencies in Phase II).
+* D2: (ii) covers at least as often as (i), and its estimated inefficiencies are at least those of (i)
+  in the median over states.
+* D3: the end-to-end intervals of (iii) cover in at least 95 % (23 of 24), with median width 2–3.5 times
+  that of (i) for 5 states and 3–8 times for 16 and 27 states; the two-state intervals of adjacent
+  pairs are at most 2.5 times as wide as their asymptotic intervals (median).
+* D4: the model check rejects in at most 10 % of the blocks.
+* Reported without prediction: a design diagnostic from the full data (plug-in optimal allocation with
+  costs `⌈ĝ_k⌉`: predicted variance ratio against equal allocation, and the states it would drop).

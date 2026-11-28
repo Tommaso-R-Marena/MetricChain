@@ -1,0 +1,5 @@
+R10 40000 their ladder {'LR2val': (1.476, 'below', 0, 'hw', 0.26), 'LR8all': (1.414, 'below', 0, 'hw', 0.223), 'ASY': (1.089, 'below', 3, 'hw', nan), 'T': (16.376, 'below', 0, 'hw', nan)} {} sec 127.2
+R10 200000 their ladder {'LR2val': (1.183, 'below', 0, 'hw', 0.115), 'LR8all': (1.17, 'below', 0, 'hw', 0.102), 'ASY': (1.036, 'below', 5, 'hw', nan), 'T': (4.184, 'below', 0, 'hw', nan)} {} sec 71.9
+R14 40000 their ladder {'LR2val': (1.569, 'below', 0, 'hw', 0.315), 'LR8all': (1.529, 'below', 0, 'hw', 0.284), 'ASY': (1.098, 'below', 6, 'hw', nan), 'T': (584.243, 'below', 0, 'hw', nan)} {} sec 135.0
+R14 200000 their ladder {'LR2val': (1.214, 'below', 0, 'hw', 0.142), 'LR8all': (1.198, 'below', 0, 'hw', 0.128), 'ASY': (1.041, 'below', 8, 'hw', nan), 'T': (116.836, 'below', 0, 'hw', nan)} {} sec 89.5
+written /home/user/MetricChain/experiments/mbar/phase3/results/rare_V.json

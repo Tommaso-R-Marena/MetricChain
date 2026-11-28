@@ -1,0 +1,187 @@
+{
+ "D1": {
+  "max_relative_convexity_defect_fixed_weights": 0.0
+ },
+ "D2": {
+  "max_relative_convexity_defect_of_combination": -2.191587515980101e-06,
+  "min_member_over_combination": 1.0013926691930326,
+  "min_combination_over_linear_bound": 0.9999999901694582
+ },
+ "D6_random": {
+  "raw_over_bound": [
+   1.4042100740390326,
+   3.148143996007859,
+   12.918351562029123
+  ],
+  "own_energy_weights_over_bound": [
+   1.0764067992588662,
+   1.2079694812482515,
+   1.6291824520809841
+  ],
+  "family_of_5_over_bound": [
+   1.026483315477023,
+   1.0991963275678094,
+   1.3467501400476782
+  ]
+ },
+ "foundations_instance": {
+  "raw": [
+   69.00347545558266,
+   183.78883324060172,
+   163.96930782921368
+  ],
+  "fixed_weights_s_over_C": [
+   6.147049313079126,
+   8.699392933999585,
+   26.836225494247273
+  ],
+  "ideal_weights": [
+   6.147049313079129,
+   7.901046396803974,
+   13.037751835969978
+  ]
+ },
+ "D3": {
+  "max_relative_gap_between_the_two_sides": 5.895465742691671e-07,
+  "min_ratio_random_allocation_to_optimum": 1.0000382884923993
+ },
+ "D4": {
+  "max_ratio_to_bound": 0.9636735158498212,
+  "midpoint_violations_heterogeneous_misestimation": 31,
+  "midpoint_violations_common_factor": 0,
+  "trials": 300
+ },
+ "D5": {
+  "residual_inefficiency_after_thinning": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    2.0,
+    1.2500000000000002
+   ],
+   [
+    5.0,
+    1.3033175355450235
+   ],
+   [
+    10.0,
+    1.3106178148986596
+   ],
+   [
+    50.0,
+    1.3129387376753314
+   ],
+   [
+    500.0,
+    1.3130343200831576
+   ]
+  ],
+  "coth_1": 1.3130352854993315
+ },
+ "D6_metropolis_cells": [
+  {
+   "cell": [
+    "widths",
+    "M",
+    "aligned"
+   ],
+   "raw_over_bound": 2.303221767542383,
+   "own_energy_weights_over_bound": 1.0704370843951245,
+   "self_consistent_weights_over_bound": 1.0333394425328455,
+   "family_of_5_over_bound": 1.0184176032676706,
+   "inefficiency_own_energy": [
+    3.785734053068188,
+    3.765589514316894,
+    7.071067811865475,
+    18.80301546543197,
+    50.00000000000152
+   ],
+   "inefficiency_of_potential": [
+    3.5300560724525494,
+    3.76880540974917,
+    8.34855574257239,
+    25.753325574170006,
+    69.7701059758681
+   ]
+  },
+  {
+   "cell": [
+    "widths",
+    "M",
+    "reversed"
+   ],
+   "raw_over_bound": 1.7259505523713843,
+   "own_energy_weights_over_bound": 1.0597398992711993,
+   "self_consistent_weights_over_bound": 1.0446045021180534,
+   "family_of_5_over_bound": 1.0317748093065946,
+   "inefficiency_own_energy": [
+    49.99999999999988,
+    18.803015465431965,
+    7.071067811865475,
+    3.6967986489256788,
+    3.6390484162861574
+   ],
+   "inefficiency_of_potential": [
+    84.31933773625096,
+    29.947648707889456,
+    10.127565253481174,
+    3.7286747782460035,
+    3.574532112880784
+   ]
+  },
+  {
+   "cell": [
+    "homogeneous",
+    "M",
+    "aligned"
+   ],
+   "raw_over_bound": 1.5540383308249401,
+   "own_energy_weights_over_bound": 1.0593569769756523,
+   "self_consistent_weights_over_bound": 1.0445156843991783,
+   "family_of_5_over_bound": 1.02233370954433,
+   "inefficiency_own_energy": [
+    3.7695939014167883,
+    3.76959734542234,
+    7.071067811865473,
+    18.80301546543196,
+    49.99999999999989
+   ],
+   "inefficiency_of_potential": [
+    4.039905096276283,
+    4.136056547028583,
+    9.930485868209422,
+    29.617781933272052,
+    85.34915796840181
+   ]
+  },
+  {
+   "cell": [
+    "bottleneck",
+    "M",
+    "aligned"
+   ],
+   "raw_over_bound": 1.2103889496787124,
+   "own_energy_weights_over_bound": 1.0408599804723946,
+   "self_consistent_weights_over_bound": 1.0374997643571475,
+   "family_of_5_over_bound": 1.026240451659967,
+   "inefficiency_own_energy": [
+    3.7590978690609735,
+    3.7591016696148505,
+    4.781762498950187,
+    10.456395525912724,
+    22.865252596366318,
+    49.99999999999999
+   ],
+   "inefficiency_of_potential": [
+    3.944196886546393,
+    4.19178890147958,
+    6.012730840251125,
+    16.186488058824306,
+    38.83416577839439,
+    87.30722372060562
+   ]
+  }
+ ]
+}

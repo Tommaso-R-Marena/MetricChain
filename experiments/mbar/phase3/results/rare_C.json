@@ -1,0 +1,204 @@
+{
+ "experiment": "C",
+ "seed_base": 8000,
+ "cells": [
+  {
+   "model": "R14",
+   "N": 0,
+   "variant": "lazy chains, inefficiency 10",
+   "replicates": 200,
+   "p_event": 9.434924366778846e-07,
+   "methods": {
+    "naive": {
+     "median_ratio": 1.2076375059634998,
+     "q25": 1.1422347564951076,
+     "q75": 1.2690192899823407,
+     "below_exact": 1,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 3,
+     "median_kept": 799960.0,
+     "stride": 1
+    },
+    "ghat": {
+     "median_ratio": 1.390181805634034,
+     "q25": 1.3301436410380998,
+     "q75": 1.4615832668579347,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 0,
+     "median_kept": 75844.0,
+     "stride": 11
+    },
+    "certified": {
+     "median_ratio": 2.4226602111300437,
+     "q25": 2.2071123478998604,
+     "q75": 2.6970132515947594,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 0,
+     "median_kept": 11424.0,
+     "stride": 70
+    }
+   },
+   "seconds": 126.6
+  },
+  {
+   "model": "R14",
+   "N": 0,
+   "variant": "B: one soft window; lazy chains, inefficiency 10",
+   "replicates": 200,
+   "p_event": 9.434924366778846e-07,
+   "methods": {
+    "naive": {
+     "median_ratio": 1.0758649364418718,
+     "q25": 1.0468486386771132,
+     "q75": 1.104673742362968,
+     "below_exact": 6,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 12,
+     "median_kept": 800000.0,
+     "stride": 1
+    },
+    "ghat": {
+     "median_ratio": 1.2131803260939937,
+     "q25": 1.1796916890439648,
+     "q75": 1.2496105754073792,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 0,
+     "median_kept": 76364.0,
+     "stride": 11
+    },
+    "certified": {
+     "median_ratio": 1.7167459047013653,
+     "q25": 1.6329837471517348,
+     "q75": 1.8145935989145117,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 0,
+     "median_kept": 11428.0,
+     "stride": 70
+    }
+   },
+   "seconds": 45.3
+  },
+  {
+   "model": "R14",
+   "N": 0,
+   "variant": "lazy chains, inefficiency 50",
+   "replicates": 200,
+   "p_event": 9.434924366778846e-07,
+   "methods": {
+    "naive": {
+     "median_ratio": 1.4919336078763397,
+     "q25": 1.3174451160678113,
+     "q75": 1.6401831779868155,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 9,
+     "median_kept": 799960.0,
+     "stride": 1
+    },
+    "ghat": {
+     "median_ratio": 2.2085394035699877,
+     "q25": 2.0113108439673577,
+     "q75": 2.3930608197468137,
+     "below_exact": 0,
+     "trivial": 1,
+     "status": {
+      "OK": 199,
+      "ABSTAIN_BOUND": 1
+     },
+     "region_misses": 0,
+     "median_kept": 15789.0,
+     "stride": 58
+    },
+    "certified": {
+     "median_ratio": 7.164572564810847,
+     "q25": 5.857773876452945,
+     "q75": 1059891.9091721426,
+     "below_exact": 0,
+     "trivial": 72,
+     "status": {
+      "ABSTAIN_BOUND": 72,
+      "OK": 128
+     },
+     "region_misses": 0,
+     "median_kept": 2562.0,
+     "stride": 312
+    }
+   },
+   "seconds": 94.5
+  },
+  {
+   "model": "R14",
+   "N": 0,
+   "variant": "B: one soft window; lazy chains, inefficiency 50",
+   "replicates": 200,
+   "p_event": 9.434924366778846e-07,
+   "methods": {
+    "naive": {
+     "median_ratio": 1.1111994705988275,
+     "q25": 1.0515143487627812,
+     "q75": 1.191323750013812,
+     "below_exact": 24,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 50,
+     "median_kept": 800000.0,
+     "stride": 1
+    },
+    "ghat": {
+     "median_ratio": 1.605695728697943,
+     "q25": 1.5126983034907726,
+     "q75": 1.7095756629795218,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 0,
+     "median_kept": 15844.0,
+     "stride": 52
+    },
+    "certified": {
+     "median_ratio": 3.5917256073607327,
+     "q25": 3.314289183643875,
+     "q75": 3.8801512256486994,
+     "below_exact": 0,
+     "trivial": 0,
+     "status": {
+      "OK": 200
+     },
+     "region_misses": 0,
+     "median_kept": 2564.0,
+     "stride": 312
+    }
+   },
+   "seconds": 34.8
+  }
+ ]
+}
