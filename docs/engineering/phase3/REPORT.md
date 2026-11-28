@@ -346,4 +346,7 @@ arm was ill-conceived: a region centred at the truth always contains it).
   all sessions together (this session, its two referees, Division 9), against the shared authorization
   of $600.
 * Two subagents (the referees), both under the standing permission for independent verification; no
-  scheduled task, no loop.
+  scheduled task.  **At the end of the checkpoint ten inert polling shells left behind by subagents were
+  found and stopped** (nine from the two referees, one from a subagent of an earlier phase that had been
+  waiting for 47 hours): each was a wait loop that could not end because its test matched its own command
+  line.  They used no measurable processor time and touched no file.  Nothing is running now.
