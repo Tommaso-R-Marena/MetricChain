@@ -104,7 +104,7 @@ advantage of the pooled certificate over the best certified target-only bound is
 `3/N`.  (ii) The oracle shows that 85–87 % of the logarithmic excess of L-all is the price of not knowing
 the free energies.  (iii) The uncertified MBAR limit is 4.5–4.6 times tighter than the certificate in
 logarithm (5.1 times at `4·10³`) and was wrong in 2.7–6.3 % of the runs at nominal 5 %.  For a common event (probability 0.27)
-CP is the best certified method and the pooled certificate is 4 to 20 times worse in excess.
+CP is the best certified method and the pooled certificate is 10 to 16 times worse in logarithmic excess.
 
 **Table 2 — what tightens the certificate** (experiment G registered; experiment H post hoc, paired on the
 same draws, fresh seeds).  "Soft" is Division 9's design: the target and **one** window at the barrier with
@@ -342,7 +342,7 @@ arm was ill-conceived: a region centred at the truth always contains it).
   molecular dynamics was run.  The only data used came from Division 9's branch (a copy of a public file
   set).
 * **Claude expenditure cannot be measured per session.**  As the directive requires, the shared usage
-  counter is not interpreted as this division's expenditure; over the checkpoint it rose by about $135 for
+  counter is not interpreted as this division's expenditure; over the checkpoint it rose by about $140 for
   all sessions together (this session, its two referees, Division 9), against the shared authorization
   of $600.
 * Two subagents (the referees), both under the standing permission for independent verification; no
