@@ -225,9 +225,11 @@ def mbar_grid(logq, counts, tol=1e-11, maxit=200):
         else:
             break
         f, val, g, pm = new, v2, g2, pm2
-    full = np.full(len(Nk), np.nan)
-    full[samp] = f - f[0]
-    return full, dict(converged=bool(ok), grad=float(np.max(np.abs(g))), iterations=it)
+    # free energies of all states (sampled or not) from the fitted base measure
+    #   g(x) = n(x) / sum_j N_j e^{f_j} q_j(x),   f_k = -log sum_x g(x) q_k(x)
+    logg = np.log(nx[cols]) - logsumexp(A + f, axis=1)
+    full = -logsumexp(logq[:, cols] + logg[None, :], axis=1)
+    return full - full[0], dict(converged=bool(ok), grad=float(np.max(np.abs(g))), iterations=it)
 
 
 def fitted_grid(logq, counts, f):

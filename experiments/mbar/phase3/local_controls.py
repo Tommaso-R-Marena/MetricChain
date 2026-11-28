@@ -3,7 +3,7 @@ addendum of 2026-11-28): allocation and certificates with correlated samplers an
 
     python local_controls.py predict              exact population predictions for every cell (no simulation)
     python local_controls.py run [--cells ...]     the experiment (primary endpoint, arms 1-6)
-    python local_controls.py certificate           secondary endpoints (region after thinning; model check)
+(secondary endpoints: local_controls_certificate.py)
 
 Cells: system x chain kind (L lazy independence, M Metropolis) x inefficiency profile.  The 18 cells of
 the frozen protocol are bottleneck/widths/homogeneous x L/M x aligned/reversed/flat; the two cells
@@ -348,6 +348,10 @@ def run_chunk(args):
     return out
 
 
+def _set_seed(seed):
+    globals()["SEED"] = seed
+
+
 def boot_ratio(e_num, e_den, rng, nb=2000):
     e_num, e_den = np.asarray(e_num) ** 2, np.asarray(e_den) ** 2
     n = len(e_num)
@@ -393,7 +397,9 @@ def main():
     ap.add_argument("--procs", type=int, default=3)
     ap.add_argument("--chunk", type=int, default=25)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--seed-base", type=int, default=SEED, help="7000 is the registered value; anything else is a smoke test")
     a = ap.parse_args()
+    globals()["SEED"] = a.seed_base
     cells = {"frozen": FROZEN, "suppl": SUPPL, "all": ALL}.get(a.cells) or [ALL[int(i)] for i in a.cells.split(",")]
     if a.what == "predict":
         rows = predict(cells)
@@ -403,11 +409,11 @@ def main():
         print("written", out)
         return
     out = a.out or os.path.join(RES, "local_controls.json")
-    report = dict(replicates=a.reps, seed_base=SEED, cells=[])
+    report = dict(replicates=a.reps, seed_base=a.seed_base, cells=[])
     for cell in cells:
         t0 = time.time()
         chunks = [(cell, list(range(i, min(i + a.chunk, a.reps)))) for i in range(0, a.reps, a.chunk)]
-        with Pool(a.procs) as pool:
+        with Pool(a.procs, initializer=_set_seed, initargs=(a.seed_base,)) as pool:
             rows = [r for part in pool.map(run_chunk, chunks, chunksize=1) for r in part]
         S = summarise(cell, rows)
         S["seconds"] = round(time.time() - t0, 1)
@@ -418,9 +424,13 @@ def main():
               "sec", S["seconds"], flush=True)
         with open(out, "w") as fh:
             json.dump(report, fh, indent=1)
-        with open(out.replace(".json", "_rows_%d.json" % cell_id(cell)), "w") as fh:
-            json.dump(dict(cell=list(cell), rows=[{k: (v if k == "r" else dict(err=v["err"], se=v["se"], steps=v["steps"],
-                      kept=v["kept"], ghat=v.get("ghat"))) for k, v in r.items()} for r in rows]), fh)
+        arms = [k for k in rows[0] if k != "r"]
+        np.savez_compressed(out.replace(".json", "_rows_%d.npz" % cell_id(cell)), arms=np.array(arms),
+                            err=np.array([[r[k]["err"] for k in arms] for r in rows]),
+                            se=np.array([[r[k]["se"] for k in arms] for r in rows]),
+                            steps=np.array([[r[k]["steps"] for k in arms] for r in rows], dtype=np.int32),
+                            kept=np.array([[r[k]["kept"] for k in arms] for r in rows], dtype=np.int32),
+                            ghat=np.array([[r[k].get("ghat", [np.nan] * len(r[k]["steps"])) for k in arms] for r in rows], dtype=np.float32))
     print("written", out)
 
 

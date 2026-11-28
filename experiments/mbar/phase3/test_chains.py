@@ -86,6 +86,13 @@ for name in ("bottleneck", "widths", "homogeneous", "costly_middle"):
         agg = np.zeros_like(Pg)
         np.add.at(agg.T, xs_, Ps.T)
         worst_P = max(worst_P, np.abs(agg - Pg).max())
+# unsampled states: free energies by reweighting, as d9mbar.estimators.mbar gives them
+sm = ch.harmonic_grid("homogeneous")
+counts = np.stack([np.bincount(rng.choice(sm["J"], size=(0 if k in (0, 4) else 300), p=sm["P"][k]), minlength=sm["J"]) for k in range(5)])
+f1, info = ch.mbar_grid(sm["logq"], counts)
+U, y, _ = ch.expand(sm["logq"], counts)
+f2, _ = mbar(U, y)
+assert info["converged"] and np.abs((f1 - f1[1]) - (f2 - f2[1])).max() < 1e-8, (f1, f2)
 print("MBAR on grid counts against d9mbar.estimators.mbar: max |df| %.1e, fitted distributions %.1e" % (worst_f, worst_P))
 assert worst_f < 1e-8 and worst_P < 1e-9
 # 7. the second-stage rule on grid counts = d9mbar.estimators.pilot_allocation on the samples
