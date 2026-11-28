@@ -56,6 +56,13 @@ distributed on request and were not considered public.
   ready-made set of cases in which a hidden slow coordinate defeats the sampling hypothesis; using them
   needs new molecular dynamics.
 
+*Added at the end of the checkpoint.*  Experiment E was run (`REPORT.md` §5): on the valine torsion set the
+certificate is 78 to 7 000 times the estimate or abstains, 10 to 25 times with a sub-ladder chosen by the
+pilot.  Division 9 carried out the replay of free-energy regions on three `alchemtest` systems (benzene in
+water, two legs; ethanol in water): block against rest, 24 comparisons, its region and the standard
+intervals both covered in 24 of 24 (its `PHASE3_REPORT.md` §5); the data are too short to replay
+allocations.  The finite-population use of mdshare ALA2 is stage 0a of `PROPOSAL.md`; it was not carried out.
+
 ## 4. Conclusion
 
 No existing public data set meets R1–R4 together.  The method can be *run* on public umbrella-sampling

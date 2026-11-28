@@ -50,7 +50,7 @@ numerical evidence.
 | statement | proof | checked by | tested |
 |---|---|---|---|
 | Lemma 0 (the class bound is a root) | §1, 6 lines | referee A (row 1) | single-state case, exact |
-| Theorem M1 (corrected) | §2 | referee A (A/B with the repairs adopted here), Division 9 and its referee | exact enumeration: 23 scenarios + 300 random configurations, never above `α_f + δ`; 893 + 3 800 + 9 600 simulated certificates without a wrong value (§9) |
+| Theorem M1 (corrected) | §2 | referee A (A/B with the repairs adopted here), Division 9 and its referee | exact enumeration: 23 scenarios + 300 random configurations, never above `α_f + δ`; 893 + 3 800 + about 47 000 simulated certificates on independent draws without a wrong value (§9) |
 | Theorem M1″ (one-sided) | §3 | **this division only** for the class version; Division 9's referee for the special case `λ = υ = 1` | experiment H: 4 800 paired certificates, none wrong; Division 9: 3 600, none wrong |
 | Theorem M1′ (unsampled target) | §4 | **this division only** | none with a ground truth (experiment E has none): **untested** |
 | Corollary R (confined sampler) | §4.3 | **this division only** | experiment D2 / IIDR (the unfavourable half: wrong in 99.5 %) |
@@ -385,11 +385,19 @@ arithmetic.  The same holds for the product test and the envelopes.
   repair).  Referee B measured the same with its own reference (0.014).
 * **Does any Phase II number depend on the unproven step?**  In experiment F (the proven floor evaluated
   at the Phase II solver's own stopping points, 300 runs) the proven ends lie *outside* the Phase II ends
-  by at most `3.1·10⁻⁵` (at `N = 4 000`) and `5·10⁻⁶` or less elsewhere.  A change of that size in a
-  free-energy interval changes a certified value by less than 0.01 %.  The registered prediction PF1
-  ("differ by less than `10⁻⁶`") is nevertheless **refuted as written**: the two differ by up to 0.016,
-  almost all of it in the safe direction.
-* Referee B's cross-check of the new routine against its reference: `REPORT.md` §8.
+  by at most `3.1·10⁻⁵` (at `N = 4 000`) and `5·10⁻⁶` or less elsewhere — the cost of a floor evaluated at a
+  point that is not fully converged.  With the new routine, which polishes the iterate, **every proven end
+  lies inside the Phase II end** (experiment F2, post hoc: 420 runs on the ladders of experiments A and B,
+  ten to twelve ends each; the Phase II end is farther out by at least `2·10⁻⁸` and at most 0.016).  So on
+  these draws every Phase II end was itself beyond a proven outer bound, and the certificates computed from
+  them were valid.  With the proven ends the certified values are unchanged at `N ≤ 4·10⁴` (ratios within
+  `5·10⁻⁴` of one) and up to 1.5 % smaller at `2·10⁵`.  The registered prediction PF1 ("differ by less than
+  `10⁻⁶`") is nevertheless **refuted as written**: the two differ by up to 0.016, in the safe direction.
+* Against referee B's reference implementation, whose ends are proven by a different argument
+  (`experiments/eng/phase3/check_lrregion.py`): on 70 ends the new routine is never above the referee's
+  proven end, at most `8·10⁻⁷` below it, and never below the largest value the referee attained inside the
+  region.  On 604 ends of 90 random problems: no violation against boundary points, no infinite end,
+  never looser than the Phase II routine (which is up to 0.39 wider).
 
 ## 6. The bound `B`
 
@@ -470,8 +478,9 @@ certified/exact):
 | R14, `4·10⁴` | 1.57 | 1.567 | 1.57 | 1.552 |
 | R14, `2·10⁵` | 1.23 | 1.222 | 1.21 | 1.228 |
 
-No certified value below the exact one in 893 (referee B), 3 800 (Division 9) and 9 600 (experiment A,
-four cells × two envelopes × 300, with the other experiments more) certificates.  Referee B's values at
+No certified value below the exact one in 893 (referee B), 3 800 (Division 9) and about 47 000 certificates
+computed on independent draws in Phase III (experiments A, B, B2, C, G, H: about 9 000 independent sets of
+draws, each used for several events, envelopes or methods).  Referee B's values at
 `2·10⁵` are 0.01–0.02 lower because its intervals do not carry the conservative slack of the Phase II repair.
 
 **The defect of Phase II** (an "upper bound" of `−2.9·10¹³` in the first execution; §8.2 of the Phase II

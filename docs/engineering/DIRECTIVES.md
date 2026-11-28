@@ -857,3 +857,8 @@ November 30, 3 PM EST hard stop remain in effect."
   aggregate increase since the authorization approaches it.
 * *End*: one checkpoint; then stop and await authorization.  Hard stop 2026-11-30 15:00 Eastern
   (20:00 UTC) unchanged.
+
+**Closed 2026-11-28, about 23:40 UTC.**  The checkpoint of D-13 is complete: corrected proofs
+(`phase3/VERIFICATION.md`), independent validation and limitations (`phase3/REPORT.md`), and the proposal
+(`phase3/PROPOSAL.md`: no molecular-dynamics campaign is warranted by the evidence; a gated plan without
+simulation).  No Modal command was issued.  The division has stopped and awaits authorization.

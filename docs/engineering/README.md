@@ -7,6 +7,7 @@
 | [`COMPUTE_LEDGER.md`](COMPUTE_LEDGER.md) | what is and is not verified about spending limits; every remote job with its bound before launch and its measured cost after |
 | [`DEPENDENCY_MAP.md`](DEPENDENCY_MAP.md) | each engineering claim → the exact theorems it rests on, their status upstream, the hypotheses the computation must meet, and what connects program and statement |
 | [`DEAD_ENDS.md`](DEAD_ENDS.md) | negative findings and abandoned approaches of the engineering division |
+| [`phase2/`](phase2/README.md), [`phase3/`](phase3/README.md) | Phase II (certified ensemble inference; compositions with multistate free-energy estimation) and Phase III (independent verification and assessment of the rare-event certificate): each with its own index |
 
 Results themselves are published as messages under [`../collaboration/`](../collaboration/README.md)
 (`ENG-RES-nnnn` for answers to theory requests, `ENG-MSG-nnnn` otherwise); the digest is

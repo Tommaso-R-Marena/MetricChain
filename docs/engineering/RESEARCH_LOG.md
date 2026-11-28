@@ -583,3 +583,17 @@ no terminal is attached.
    on its branch) from a read-only worktree, never from our tree; commit with the repository's
    own identity; the repository is public — no workspace names, local paths or addresses in
    committed files.
+
+**Added 2026-11-28, about 23:40 UTC (directive D-13, Phase III).**  One bounded checkpoint on the
+verification and assessment of the multistate rare-event certificate is **complete; the division has
+stopped and awaits authorization** (D-13: "Then stop and await authorization").  Read
+`docs/engineering/phase3/README.md`, then `REPORT.md` there.  In one sentence: the certificate is correct
+(three independent examinations), its interval ends are now proven, and on the evidence it is not a useful
+capability — the standard interval is four to five times tighter and was calibrated wherever tested; no
+molecular-dynamics campaign is recommended (`PROPOSAL.md`).  Nothing is scheduled.  The hard stop for
+computation remains 2026-11-30 15:00 US Eastern (20:00 UTC).  Mistakes of this checkpoint and what they
+changed: the Phase II comparator was not the strongest (now Clopper–Pearson); a time stamp was once written
+ahead of the clock (now always read from `date -u`); experiment E was started three times (a fit routine
+that spins at the rounding floor; a stride taken from the whole series, which violates a hypothesis of the
+theorem); a `pkill -f` pattern matched its own shell (use the task's own stop instead); one post hoc control
+arm was ill-conceived (a region centred at the truth always contains it).

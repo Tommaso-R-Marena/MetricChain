@@ -193,3 +193,26 @@ an "upper bound" for a weight whose mantissa is longer than the helper assumes (
 our subagent, reproduced by a direct call; X-018).  **Lesson for our own code:** every
 parameter of a rigorous routine belongs to its claim; test the claim over the parameter's
 whole range or restrict the range in the code.
+
+## ED-15  Phase III: things that did not work for the multistate certificate (2026-11-28)
+
+* **Variance-optimal allocation for a certificate.**  Minimising the asymptotic variance of the estimate
+  spreads the draws over eleven of thirteen states; the certificate pays for every additional free energy
+  and comes out *worse* than the plain geometric ladder (`docs/engineering/phase3/REPORT.md` §3).  An
+  allocation rule for a certificate must penalise the number of states; even then it gains at most 7 %.
+* **Selecting the pool after sampling**: 5–13 % of the gap.  The dilution is paid when the draws are spent.
+* **Looking for a failure of the standard interval with independent draws**: gap ladders, 2 800 draws, one
+  expected overlap draw — the lognormal delta-method limit stayed calibrated (only the percentile bootstrap
+  failed).  Two predictions of ours said otherwise.
+* **Relying on unthinned chains.**  The certificate survived them in one experiment because correlation
+  widened its own intervals; the sign test alone, and the one-sided test on a common event, failed in
+  18–24 % of runs.
+* **The certificate on ordinary public umbrella data**: 78 to 7 000 times the estimate.  An unsampled
+  target needs both envelopes; 25 nuisance free energies from 250 snapshots each give intervals of several kT.
+* **A sub-ladder is not always better**: cutting the ring of umbrellas into an arc removed the second path
+  and made one event's bound seven times worse.
+* **A control arm that could not fail**: a region whose reference point is the truth contains the truth
+  with probability one; it says nothing about the region's coverage.
+* **`p3lib.fit`** (damped Newton with a fixed decrement tolerance) spins in its line search at the rounding
+  floor; minutes per bootstrap resample.  Stop on the absence of measurable decrease, then polish with full
+  steps (`certinf/lrregion._newton`).

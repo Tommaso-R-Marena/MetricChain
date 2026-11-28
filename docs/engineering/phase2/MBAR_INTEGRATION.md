@@ -7,6 +7,15 @@ unrefereed** unless a different status is given; the numerical checks are named 
 Software: `src/metricchain_eng/certinf/multistate.py`; tests `tests/eng/test_certinf_multistate.py`;
 experiments `experiments/eng/phase2_mbar/` (predictions written before the runs: `PREDICTIONS.md` there).*
 
+> **Phase III (2026-11-28/29): read `../phase3/VERIFICATION.md` and `../phase3/REPORT.md` first.**  This note
+> was examined by two independent referees and by the certified-MBAR division.  Its Theorem M1 and its
+> numbers stand, with corrections: two hypotheses of Theorem M1 were missing from its statement; the ends of
+> the intervals of §3.2 were not proven outer bounds as described (now proven, by a new routine); Remark 3 is
+> false for the lower envelope; Proposition M3 is overstated; the comparison of §8 with target-only sampling
+> used a weak comparator (against the exact binomial bound the advantage is ×1.5–2.1 and ×13–51, not ×3–8
+> and ×55–220).  The text below is left as it was written, for the record; the tag
+> `snapshot/phase2-mbar-collaboration` is the state before this pointer was added.
+
 ## 0. What this note establishes, in plain words
 
 The directive asks whether the work of the new division on multistate free-energy estimation

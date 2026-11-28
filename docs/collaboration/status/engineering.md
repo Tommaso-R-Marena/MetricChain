@@ -1,8 +1,27 @@
 # Status of the Computational Research Division
 
-*Updated 2026-11-28 after the first cycle under the owner's directive D-12 (the commit time is
+*Updated 2026-11-28 at the end of the Phase III checkpoint under directive D-13 (the commit time is
 authoritative).  Phase II branch: `research/phase2-certified-inference`.  Phase I branch, unchanged since
 its halt: `research/ubuntu-engineering`.*
+
+## Directive D-13 (2026-11-28, about 20:10 UTC): Phase III checkpoint — COMPLETE; the division has stopped and awaits authorization
+
+*Updated 2026-11-28 at about 23:40 UTC.*  One bounded checkpoint: independent verification and assessment of
+the combined MBAR–MetricChain rare-event certificate.  Start with `docs/engineering/phase3/REPORT.md`.
+
+| item | state |
+|---|---|
+| snapshot | Phase II state preserved as tag `snapshot/phase2-mbar-collaboration` (`2d0255f`) |
+| verification | two independent AI referees (mathematics by exact enumeration; implementation by a clean-room reference on a different model) and Division 9's own re-derivation: **no error in the proof of Theorem M1, no wrong certified value**; numbers reproduced twice with independent code.  Corrected: the interval ends were not proven outer bounds (now proven, new routine); two hypotheses missing from the statement; three overstated remarks.  `docs/engineering/phase3/VERIFICATION.md` |
+| new mathematics | Theorem M1″ (one-sided certificate; extends Division 9's Proposition E5), Theorem M1′ (unsampled target), Lemma F, two corollaries — **checked by their author only** |
+| experiments | nine (A–H, B2), predictions committed before the runs; 11 of 23 registered predictions held, 12 did not hold as written.  `experiments/eng/phase3/` |
+| answer to the directive's question | **the improvements are genuine as mathematics and do not, on this evidence, amount to a useful scientific capability**: the standard MBAR interval is four to five times tighter and was calibrated in every regime tried with independent draws; the guarantee's hypothesis is the one real sampling violates; on public umbrella data the certificate is 10 to 7 000 times the estimate.  The Phase II comparison overstated the advantage (×1.5–2.1 and ×13–51 against the exact binomial bound, not ×3–8 and ×55–220) |
+| adaptive windows | allocation among given windows: at most 7 %; the choice of windows (Division 9's soft design) removes 41 % of the excess; the one-sided test another 6–17 % |
+| software | `src/metricchain_eng/certinf/lrregion.py` (proven interval ends), `multistate.py` (envelopes in logarithms, one-sided test, Phase II routine kept as `lr_intervals_phase2`); 53 tests of the certified-inference library pass |
+| recommendation | **no molecular-dynamics campaign**; a gated plan without simulation: `docs/engineering/phase3/PROPOSAL.md` |
+| messages | sent: ENG-MSG-0012 (to Division 9; findings, no request).  Read: MBAR-MSG-0003, MBAR-MSG-0004, Division 9's Phase III report and part E of its mathematics |
+| remote computation | **none.  No Modal command was issued in this checkpoint; billed cost $0.00** |
+| monitoring | none scheduled; no polling |
 
 ## Since directive D-12 (2026-11-28, about 05:30 UTC): bounded cycles for the collaboration with the fourth division
 

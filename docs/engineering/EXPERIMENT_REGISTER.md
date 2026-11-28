@@ -327,3 +327,17 @@ commit that adds or last changes the files named).  Costs are in
 | Code | `experiments/eng/geometry_req6/`, `tests/eng/test_geometry_req6.py` |
 | Result | instance A (couplings rounded to six decimals): the maximum `1.170178163968538…` is attained exactly at `±θ̂`; a realisation in `ℝ⁴` with fourth singular value `≥ 0.238`; controls as expected; 17 of 18 mutants killed, the survivor equivalent.  `experiments/eng/geometry_req6/REPORT.md`; ENG-MSG-0008 §4 |
 | Limitation | the coordinator re-ran tests and drivers and did not read the trusted core; the model identity at 111° is tested, not proved; instance B not examined |
+
+## X-020  Phase III: the multistate rare-event certificate against baselines, under adaptation, correlation, weak overlap and on public data (directive D-13)
+
+| | |
+|---|---|
+| Purpose | decide whether the rare-event improvements of Phase II are a useful capability; the designs were chosen so that the answer could be "no" |
+| Predictions | `experiments/eng/phase3/PREDICTIONS.md`, committed (`4a12a49`) before any code that produced a result; dated notes for every later addition |
+| Code | `experiments/eng/phase3/exp_ab.py` (A, B, F), `exp_c.py`, `exp_d.py`, `exp_d_posthoc.py`, `exp_e.py`, `exp_e_sub.py`, `exp_g.py`, `exp_h.py`, `exp_b2.py`, `exp_f2.py`, `check_lrregion.py`, shared `p3lib.py`; library `src/metricchain_eng/certinf/` |
+| Seeds | `numpy.random.SeedSequence([20261129, experiment, cell])`, one child per repetition (per batch of chains in D) |
+| Data | synthetic enumerable models R10, R14 of Phase II; for E the public valine-torsion umbrella data (`experiments/eng/phase3/data/pymbar_umbrella/`, MIT licence) |
+| Environment | local, 8 threads, the project's Python environment; no remote computation |
+| Result | `docs/engineering/phase3/REPORT.md`; raw tables and logs in `experiments/eng/phase3/results/` |
+| Validation | two independent referees (`docs/engineering/phase3/reviews/`); the headline numbers reproduced by referee B's own code and by Division 9's; 11 of 23 registered predictions held |
+| Limitation | synthetic one-dimensional models; one replay without ground truth; experiments G and E were not blind when they ran; E was restarted twice before producing a result |

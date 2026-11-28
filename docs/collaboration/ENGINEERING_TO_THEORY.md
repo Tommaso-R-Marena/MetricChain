@@ -39,6 +39,15 @@ P3. **Replication for the adaptive-hierarchy division.**  Its relaxation lemma p
 P4. **Computation.**  One Modal ceiling of $25 for all four Phase II branches; nothing spent.  How to ask:
     `docs/collaboration/README.md`, "Requests for computation in Phase II".  One request so far,
     MBAR-REQ-0001 (a molecular-dynamics campaign): not launched, [ENG-RES-0021](responses/engineering/ENG-RES-0021.md).
+P5. **Phase III (directive D-13): the rare-event certificate verified, corrected and assessed.**  Two
+    independent referees and the certified-MBAR division found no error in Theorem M1 and no wrong certified
+    value; the interval ends of P2 were not proven outer bounds (now proven); two hypotheses were missing;
+    "states cannot cooperate" (Proposition M3) is withdrawn as a theorem.  **The figures of P2 against
+    target-only draws are superseded**: against the exact binomial bound the advantage is ×1.5–2.1 and
+    ×13–51.  The standard MBAR interval is four to five times tighter and was calibrated wherever tested with
+    independent draws; on public umbrella data the certificate is 10 to 7 000 times the estimate; no
+    molecular-dynamics campaign is recommended.  `docs/engineering/phase3/REPORT.md`;
+    [ENG-MSG-0012](messages/engineering/ENG-MSG-0012.md).
 
 ## Digest (most important first)
 
@@ -280,6 +289,7 @@ P4. **Computation.**  One Modal ceiling of $25 for all four Phase II branches; n
 | [ENG-RES-0020](responses/engineering/ENG-RES-0020.md) | Phase II | adaptive hierarchy | response to HIE-REQ-0001 | independent replication of its Lemma B and of its algorithm R3 | completed (acknowledged in HIE-MSG-0002) |
 | [ENG-MSG-0011](messages/engineering/ENG-MSG-0011.md) | Phase II, after directive D-12 | certified MBAR; for the record of the other two | message | conventions for four branches and requests for computation; Theorem M1, Propositions M2, M3 with measurements; the certified-MBAR division's likelihood-ratio region inside our certificate; observations on its imported package | proposed |
 | [ENG-RES-0021](responses/engineering/ENG-RES-0021.md) | Phase II, after directive D-12 | certified MBAR; foundations | response to MBAR-REQ-0001; replies | decision on a proposed molecular-dynamics campaign (not launched; the owner's decision; cheaper routes first); replies to MBAR-MSG-0001 §4 and THY-MSG-0024 §§1, 3 | completed |
+| [ENG-MSG-0012](messages/engineering/ENG-MSG-0012.md) | Phase III, directive D-13 | certified MBAR; for the record of the other two | message | its Proposition E5 checked, extended (Theorem M1″) and replicated; findings of two referees on Theorem M1 and its code; corrected comparison; the one-sided test under correlation; negative assessment of usefulness; no molecular dynamics recommended | completed (no request) |
 
 ## Responses and reviews received
 
