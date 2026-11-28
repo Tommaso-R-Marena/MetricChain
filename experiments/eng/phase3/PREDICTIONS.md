@@ -1,0 +1,169 @@
+# Phase III — designs and predictions, written before any Phase III run
+
+*Written 2026-11-28 at about 20:25 UTC (the commit that first contains this file is the record), after
+directive D-13 and before any script of this directory was run.  Nothing below may be
+changed after the first run without a dated note here; anything added afterwards is reported as post
+hoc.  One AI session.  Two things were known when this was written and are not predictions: the Phase II
+tables (`../phase2_mbar/results/`), and Division 9's statement that on the public umbrella data its
+joint region is 4.6–7.1 times wider than the asymptotic interval.*
+
+The question of the checkpoint: do the rare-event improvements of `docs/engineering/phase2/MBAR_INTEGRATION.md`
+correspond to a useful capability?  The experiments are chosen so that the answer can be "no".
+
+## Common conventions
+
+* Models R10 and R14, grid, windows, events `barrier` and `right`: those of Phase II
+  (`../phase2_mbar/multistate_certificate.py`).  Envelope ratio `Γ ∈ {1, 3}` (energy error of the target
+  of at most `½ ln Γ`); a bound `u` on an event probability of the model state becomes
+  `Γu/(Γu + 1 − u)` for the class, for every method.
+* Every method is an upper bound at total error level 0.05.  Certified pooled method: `α_f = 0.02` for the
+  free energies and `δ = 0.03` for the sign test; single-state and oracle methods: `δ = 0.05`.
+* **Cost** is the total number of draws (independent-draw experiments) or of chain steps (experiment D),
+  *including every pilot*; methods that need no pilot use all of it.  Reported for each method: median and
+  90th percentile of bound/exact value, fraction of wrong bounds (below the exact value), fraction of
+  runs without a usable bound (trivial bound, abstention), and CPU seconds of the analysis per run.
+* Seeds: `numpy.random.SeedSequence([20261129, experiment, cell])`, one child per repetition.
+
+Methods:
+
+| name | what it is | certified? |
+|---|---|---|
+| CP | Clopper–Pearson upper limit from draws of the target state only, all of the budget, no pilot | yes (binomial) |
+| T | Phase II target-only betting certificate (half of the budget is its pilot) | yes |
+| L-all | Phase II pooled certificate: equal counts, half of the draws as pilot, likelihood-ratio region, product test | yes (Theorem M1) |
+| ORACLE | the pooled product test with the *exact* free energies, exact bound `B`, no pilot | yes, but uses knowledge nobody has; a floor for any envelope method |
+| MBAR-asym | multistate estimate from all draws, delta-method standard error of `ln p̂`, limit `exp(ln p̂ + 1.645 se)` | no |
+| MBAR-boot | the same estimate, percentile bootstrap stratified by state, 200 resamples, 95th percentile | no |
+
+The imported interval G2 (Phase II: 57 to 1 600 times the exact value) and Division 9's B6 (same floor,
+by its own statement in MBAR-MSG-0003 §4) are not rerun.
+
+## A. Baselines on independent draws
+
+Cells: (R10, R14) × `barrier` × `Γ ∈ {1, 3}` × `N ∈ {4·10⁴, 2·10⁵}`; R10 × `right` × `Γ = 1` × `N ∈ {4·10³, 4·10⁴}`.
+300 repetitions per cell.
+
+* **PA1.**  CP gives medians near 3.1 and 1.7 (R10) and near 79 and 16 (R14) at the two budgets (from
+  the binomial law: a median of 1 and 7 hits on R10, none on R14).  So the comparator T of Phase II
+  (8.3, 3.6, 333, 67) was *not* the strongest target-only method, and the advantage of the pooled
+  certificate over the strongest certified target-only bound is about ×2.2 and ×1.5 on R10 and about
+  ×50 and ×13 on R14 — not the ×6, ×3, ×220, ×55 that the Phase II table suggests.
+* **PA2.**  L-all reproduces Phase II with new seeds: 1.43–1.57 at `4·10⁴`, 1.19–1.24 at `2·10⁵`, each within
+  ±0.04; no wrong bound.
+* **PA3.**  ORACLE: median between 1.03 and 1.12 in every `barrier` cell.  Hence at least two thirds of
+  the logarithmic excess of L-all is the price of not knowing the free energies.
+* **PA4.**  MBAR-asym: median between 1.03 and 1.15 in every `barrier` cell, and a fraction of wrong
+  bounds between 2 % and 9 % (nominal 5 %).  That is: on well-overlapped ladders with independent draws
+  the standard interval is two to four times tighter in logarithm than the certificate and is roughly
+  calibrated.  **If this holds, the certificate does not beat standard practice in tightness; what it
+  adds is the guarantee.**
+* **PA5.**  MBAR-boot within 20 % of MBAR-asym in the logarithm of the median ratio, similar coverage.
+* **PA6.**  For `right` (probability 0.27) CP is the best certified method: its excess over the exact
+  value is at most half of L-all's.
+
+## B. Small samples and weak overlap (independent draws)
+
+R10, `barrier`, `Γ = 1`.  Ladders: `full` (the six windows), `gap1` (without the window at 0.40), `gap2`
+(without 0.40 and 0.47).  `N ∈ {2 800, 14 000, 70 000}` split equally.  Methods CP, L-all, ORACLE,
+MBAR-asym, MBAR-boot.  300 repetitions per cell.  The total-variation distances between neighbours
+are reported with the results.
+
+* **PB1.**  L-all: at most 5 % wrong bounds in every cell (the theorem; expected: none).  On the gap
+  ladders at `N = 2 800` more than half of its runs give no usable bound.
+* **PB2.**  MBAR-asym gives more than 10 % wrong bounds in at least one gap cell at `N = 2 800`, and so
+  does MBAR-boot: where the overlap is carried by a handful of draws the standard intervals are too
+  short, silently.  Failure of PB2 would mean that the guarantee buys nothing even there.
+* **PB3.**  At `N = 70 000` on `full` the picture of A.
+
+## C. Adaptive selection and allocation of windows
+
+Wide ladder W12: the target and twelve windows at 0.30, 0.35, 0.40, 0.44, 0.47, 0.50, 0.53, 0.56, 0.60,
+0.65, 0.70, 0.75 (the six of Phase II and six beyond the barrier, same stiffness).  `barrier`, `Γ = 1`;
+R10 at `N = 4·10⁴` and `2·10⁵`, R14 at `4·10⁴`; 200 repetitions.  Every arm: half of `N` is the pilot;
+likelihood-ratio region; the levels above.
+
+* `C-eq`: equal allocation over the 13 states in both halves; all pooled.
+* `C-sel`: the same draws; the analysis pools the sub-mixture chosen by rehearsal on the pilot among
+  {all 13, target + six left windows, target only} (selection after sampling; allocation unchanged).
+* `C-geo`: the designer's choice by geometry, not adaptive: only the target and the six left windows are
+  sampled, equally, in both halves (the Phase II design).
+* `C-ada`: pilot equal over the 13; validation fractions `s` minimising the plug-in asymptotic variance
+  of `ln p̂(A)` computed from the pilot draws alone (`Θ(s) = O(s)^{1/2}(I − O(s)^{1/2} diag(s) O(s)^{1/2})^+ O(s)^{1/2}`,
+  `O(s)_{ij} = Σ_n W_{ni}W_{nj}/Σ_l s_l W_{nl}`, with the event as an unsampled state; target fraction at
+  least 0.05; states below 0.02 dropped); the certificate pools the states sampled in the validation
+  half and takes the region from them.
+* `C-ora`: as `C-ada` with `s` from the exact distributions: what a variance-based rule could do at best
+  after an equal pilot.
+
+* **PC1.**  `C-geo` equals L-all of Phase II within ±0.04.
+* **PC2.**  `C-eq` is worse than `C-geo` by a factor 1.3 to 1.7 in the logarithm of the median ratio
+  (dilution by 13/7 and twelve nuisance directions instead of six).
+* **PC3.**  `C-ada` recovers at least half of the logarithmic gap between `C-eq` and `C-geo`; `C-ora` is
+  within 10 % of `C-ada`.  `C-sel` recovers less than a quarter (selection after sampling cannot undo
+  the dilution).
+* **PC4.**  No adaptive arm beats `C-geo` by more than 10 % in the logarithm of the median ratio.
+  In words: adaptive allocation repairs a ladder that contains irrelevant windows; it does not
+  materially strengthen a ladder that was chosen by looking at the geometry.
+
+## D. Correlated sampling, imperfect mixing, a missed region
+
+R10, `Γ = 1`, events `barrier` and `right`.  Every state is sampled by a Metropolis chain on the grid
+(proposal: a uniform step of 1 to 10 grid points either way); `10⁶` steps per repetition, equally over
+the seven states, first half of each chain the pilot, second half the validation part (ten strides
+dropped between them); 200 repetitions.  The stride of state `j` is `⌈c·ĝ_j⌉`, `ĝ_j` the statistical
+inefficiency of the coordinate estimated from the pilot half (initial positive sequence), `c ∈ {0, 1, 3}`
+(`c = 0`: every step is used as if independent).  Methods: L-all on the thinned draws; MBAR-asym on the
+same; CP from a target-only chain of `10⁶` steps thinned in the same way; and L-all on *independent*
+draws with the same retained counts ("matched").
+
+**D1, stationary and mixing.**  Every chain starts from an exact draw of its state; the target chain
+also proposes, with probability 0.5, a uniform point of the grid, so that it crosses the barrier.
+
+* **PD1.**  `c = 0`: L-all gives more than 15 % wrong bounds for `barrier`.  The theorem's hypothesis is
+  independent draws, and without it nothing is guaranteed.
+* **PD2.**  `c = 1`: at most 5 % wrong; the median ratio is within 20 % (in logarithm) of the matched
+  independent run.  `c = 3`: at most 5 % wrong and wider.
+* **PD3.**  Counted in steps, correlation costs the certificate the factor `ĝ` (a few tens here) exactly
+  as it costs every other method: no relative loss, no relative gain.
+
+**D2, a trapped target chain.**  As D1 with `c = 1`, but the target chain has only local moves and starts
+in the left well (1 000 steps discarded).  It does not cross a barrier of 10 kT in `10⁶/7` steps: the
+right well, 27 % of the probability, is visited by no state.
+
+* **PD4.**  `barrier`: L-all gives at most 5 % wrong bounds, and its median ratio is that of D1 times
+  1/0.727 = 1.38 within 10 %: an upper bound for an event inside the sampled region errs on the safe
+  side, because the missed mass can only have been attributed to the sampled region.
+* **PD5.**  `right`: every method, L-all included, returns a wrong upper bound in at least 95 % of the
+  runs, without abstaining.  **No statistical certificate survives a region that no state visits**; a
+  certified statement is conditional on the sampling hypothesis, and this hypothesis cannot be checked
+  from the draws.
+* Detection when another state does visit the missed region is Division 9's model check (its T6); it is
+  not repeated here.
+
+## E. Replay on existing public molecular data (no ground truth)
+
+Umbrella sampling of the χ torsion of valine 111 in T4 lysozyme L99A, 26 umbrellas at 300 K, 501
+snapshots each, 0.2 ps apart (PyMBAR example data, MIT licence; the copy on Division 9's branch,
+`experiments/mbar/data/pymbar_umbrella/`).  The target is the *unbiased* torsion distribution, which no
+umbrella samples: this needs an extension of Theorem M1 to an unsampled target (stated and proved in
+`docs/engineering/phase3/`), in which the density ratio depends on the torsion alone, so the bound `B`
+is a supremum over a one-dimensional range (taken on a grid of 0.01°).
+Events, fixed here: the three eclipsed regions (χ within 15° of 0°, of 120°, of −120°) and the three
+rotamer wells between them.  Strides `⌈c·ĝ⌉`, `c ∈ {0, 1, 3}`, per umbrella; first half of the retained
+snapshots of each umbrella the pilot, second half the validation part.  Reported: certified upper
+bound, MBAR estimate with its asymptotic and bootstrap upper limits, half-widths of the region, status.
+
+* **PE1.**  With 25 nuisance directions and at most about 250 retained snapshots per umbrella and half,
+  the certified bound exceeds the MBAR point estimate by a factor of at least 5 for the eclipsed
+  regions at `c = 1`, and at least one of the six events gets no usable bound.  That is: **on real data
+  of ordinary size the certificate as it stands is much looser than on the synthetic ladders.**
+* **PE2.**  For the three wells the certified bound is within a factor 2 of the estimate, or trivial.
+* No statement of correctness is possible on these data; the replay measures usability, not validity.
+
+## F. The numerical step of the region
+
+The ends of the likelihood-ratio intervals rest on a lower estimate of an infimum
+(`multistate._min_tilted`) whose justification in Phase II assumed that the minimiser lies within a
+fixed distance of the iterate.  A proven floor is derived in Phase III (third cumulant at most
+oscillation times variance).  **PF1**: on all draws of experiment A the proven ends differ from the
+Phase II ends by less than `10⁻⁶`; that is, no Phase II number depends on the unproven step.

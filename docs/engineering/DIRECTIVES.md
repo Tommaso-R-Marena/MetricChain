@@ -788,3 +788,72 @@ started, no subagent is used, the six original divisions and their branches are 
   start of Phase II, all sessions together, stood at about $472 of the $500 ceiling, so the division
   stops at the end of this first cycle and schedules no further synchronisation until the owner has
   decided how the ceiling is to be read (`phase2/MBAR_INTEGRATION.md` §11).  Modal: nothing launched.
+
+## D-13 — Phase III: independent verification and certified rare-event thermodynamics (2026-11-28, received about 20:05 UTC)
+
+Two messages of the research owner arrived together: the Phase III directive and an "Updated resource
+authorization".  Quoted where they instruct; the account balances stated in the second message are
+omitted from this public record.
+
+**The directive.**  "Your collaboration findings at commit `2d0255f` are a high-priority research
+opportunity.  Preserve that snapshot.  I authorize one bounded research checkpoint concentrating on the
+mathematical verification and independent computational assessment of the combined MBAR–MetricChain
+rare-event certification method."
+
+Priorities: "1. Subject the three new mathematical compositions in `MBAR_INTEGRATION.md` to independent
+adversarial verification.  2. Verify the pointwise density-ratio enclosures, confidence-region
+propagation, simultaneous error guarantees, and all assumptions concerning shared or dependent samples.
+3. Independently examine the implementation defect and its repair.  4. Reproduce the rare-event results
+against the strongest applicable statistical baselines.  5. Investigate whether adaptive selection and
+allocation of thermodynamic windows materially strengthens the certified bounds.  6. Determine whether
+the improvements survive correlated sampling, imperfect mixing, weak overlap and missed equilibrium
+regions.  7. Coordinate with Division 9 and examine its newly collected local-control results.
+8. Identify existing public molecular simulation datasets suitable for evaluating the combined method."
+
+"The principal objective is to establish whether the substantial rare-event improvements already
+observed on exact synthetic models correspond to a genuinely useful scientific capability.  Do not
+assume that they do.  Include computational overhead, pilot costs, statistical uncertainty, energy-model
+uncertainty and abstentions in every comparison.  Do not undertake broad software development or
+restart the original research divisions."
+
+Modal: "The proposed $80–$130 molecular dynamics campaign is not authorized.  The optional GPU pilot is
+also not authorized at this stage.  Prefer local computation and existing public datasets.  Any
+subsequent Modal expenditure requires explicit authorization."
+
+Resources: "Do not interpret the shared Claude usage counter as an individual division's expenditure.
+This is one bounded research checkpoint, not authorization to resume indefinite autonomous research.
+Retain the November 30, 2026, 3:00 PM Eastern Time hard stop.  Commit and push all substantive progress,
+including failed approaches.  Deliver corrected proofs, independent validation results, limitations,
+and a precise proposal for a subsequent molecular simulation campaign if the evidence warrants one.
+Then stop and await authorization."
+
+**The resource authorization.**  "I authorize an initial aggregate Claude expenditure of $600 across the
+MBAR and Ubuntu divisions combined.  This is a shared allocation, not $600 per division.  The owner
+will monitor aggregate expenditure externally.  Do not interpret the shared account usage counter as
+your individual session's expenditure."  A floor for the aggregate balance is stated (figure omitted
+here).  "Continue focused research within the existing Phase III objectives.  Do not establish
+indefinite autonomous loops.  Deliver substantive checkpoints and preserve all mathematical and
+computational findings.  No new Modal expenditure is authorized at this stage.  All previous
+scientific-integrity restrictions, branch protections, sealed evaluation restrictions, and the
+November 30, 3 PM EST hard stop remain in effect."
+
+**How it is applied.**
+
+* *Snapshot*: commit `2d0255f` carries the annotated tag `snapshot/phase2-mbar-collaboration` (pushed).
+  Phase III work is added on top of it on this branch, in `docs/engineering/phase3/` and
+  `experiments/eng/phase3/`.  `phase2/MBAR_INTEGRATION.md` is not rewritten: corrections are made in
+  the Phase III documents, with one pointer added at its head.
+* *Independent verification* (priorities 1–3): two referees with fresh context who did not write the
+  note — one for the proofs, forbidden to read the implementation; one, on a different model, for a
+  clean-room re-implementation, differential testing and an independent reproduction — under D-11's
+  standing permission to "use subagents selectively for independent verification".  They write only
+  inside their own directories; no other agent is started.  "Division 9" is the certified-MBAR
+  division (its commits are signed so).
+* *Computation*: local only.  Modal: nothing, and no request is made.
+* *Spending*: the shared counter stood about $58 higher at the start of this checkpoint than at the
+  end of the D-12 cycle (other sessions).  It is read at this division's checkpoints only to see the
+  aggregate against the owner's floor; it is not this division's expenditure and is not reported as
+  such.  This division plans to use at most about half of the shared $600 and stops earlier if the
+  aggregate increase since the authorization approaches it.
+* *End*: one checkpoint; then stop and await authorization.  Hard stop 2026-11-30 15:00 Eastern
+  (20:00 UTC) unchanged.
