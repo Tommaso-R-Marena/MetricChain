@@ -96,26 +96,34 @@ def main():
                 pg, ec = a["PILOT_G"], a["EQUALCOST"]
                 inside = pg["ci95"][0] <= p["prediction_P1_judged"] <= pg["ci95"][1]
                 better = pg["mse"] < ec["mse"]
-                L.append("| %s | %.3f | %.3f %s | %s | %.3f %s | %.3f %s | %.3f (%.3f) | %s |" % (
-                    " / ".join(c["cell"]), p["prediction_P1_judged"], pg["mse_ratio_vs_equal"], ci(pg["ci95"]), yes(inside),
+                margin = min(pg["ci95"][1] - p["prediction_P1_judged"], p["prediction_P1_judged"] - pg["ci95"][0])
+                L.append("| %s | %.3f | %.3f [%.3f, %.3f] | %s | %.3f %s | %.3f %s | %.3f (%.3f) | %s |" % (
+                    " / ".join(c["cell"]), p["prediction_P1_judged"], pg["mse_ratio_vs_equal"], pg["ci95"][0], pg["ci95"][1], yes(inside),
                     ec["mse_ratio_vs_equal"], ci(ec["ci95"]), c["informed_over_equalcost"]["ratio"], ci(c["informed_over_equalcost"]["ci95"]),
-                    a["ORACLE"]["mse_ratio_vs_equal"], p["arms"]["ORACLE"]["ratio_refined"], "met" if inside and better else "**not met**"))
+                    a["ORACLE"]["mse_ratio_vs_equal"], p["arms"]["ORACLE"]["ratio_refined"],
+                    ("met" if margin >= 0.005 else "met (marginally: the prediction is %.4f inside the bootstrap interval, within its Monte-Carlo error)" % margin) if inside and better else "**not met**"))
             L.append("")
 
     conf = load("allocation_posthoc_confirmation_seed9150.json")
     if conf:
-        L += ["## P3-T3. Fresh-seed confirmation of the Phase II post hoc variants (independent samplers, 2000 replicates, seed base 9150)", "",
-              "| system | equal cost | two-stage (PILOT2) | cost-aware pilot (PILOT2C) | + equal-cost safeguard (PILOT2CE) | oracle | first run of PILOT2CE | verdict |",
-              "|---|---|---|---|---|---|---|---|"]
+        L += ["## P3-T3. Fresh-seed confirmation of the Phase II post hoc variants (independent samplers, 2000 replicates, seed base 9150)",
+              "*Registered success (Addendum A): PILOT2CE below PILOT2 and below equal cost (point estimates), and its interval overlaps the interval of "
+              "the first run as registered.  Mean-square error relative to equal samples.*", "",
+              "| system | equal cost | two-stage (PILOT2) | cost-aware pilot (PILOT2C) | + equal-cost safeguard (PILOT2CE) | oracle | first run of PILOT2CE (registered interval) | "
+              "overlap of the two intervals | verdict |",
+              "|---|---|---|---|---|---|---|---|---|"]
         first = {"costly_ends": (0.13, 0.15), "costly_middle": (0.21, 0.25)}
+        c3 = lambda x: "[%.3f, %.3f]" % (x[0], x[1])   # noqa: E731
         for s in conf["systems"]:
             m = s["methods"]
             ce = m["PILOT2CE"]
+            lo, hi = first[s["name"]]
+            overlap = min(ce["mse_ratio_ci95"][1], hi) - max(ce["mse_ratio_ci95"][0], lo)
             ok = ce["mse_ratio_vs_uniform"] < m["PILOT2"]["mse_ratio_vs_uniform"] and ce["mse_ratio_vs_uniform"] < m["EQUALCOST"]["mse_ratio_vs_uniform"] \
-                and ce["mse_ratio_ci95"][0] <= first[s["name"]][1] and ce["mse_ratio_ci95"][1] >= first[s["name"]][0]
-            L.append("| %s | %s | %s | %s | %s | %s | [%.2f, %.2f] | %s |" % (
-                s["name"], *("%.3f %s" % (m[k]["mse_ratio_vs_uniform"], ci(m[k]["mse_ratio_ci95"])) for k in ("EQUALCOST", "PILOT2", "PILOT2C", "PILOT2CE", "ORACLE")),
-                first[s["name"]][0], first[s["name"]][1], "met" if ok else "**not met**"))
+                and overlap >= 0
+            L.append("| %s | %s | %s | %s | %s | %s | [%.2f, %.2f] | %.3f | %s |" % (
+                s["name"], *("%.3f %s" % (m[k]["mse_ratio_vs_uniform"], c3(m[k]["mse_ratio_ci95"])) for k in ("EQUALCOST", "PILOT2", "PILOT2C", "PILOT2CE", "ORACLE")),
+                lo, hi, overlap, ("met" if overlap >= 0.01 else "met (marginally: the intervals barely overlap)") if ok else "**not met**"))
         L.append("")
 
     # ------------------------------------------------------------------ regression of the 2000-replicate runs
@@ -233,6 +241,35 @@ def main():
                   "| W2 design C: within ±25 %% of 0.53 / 0.55 | %d of 4 | %s |" % (sum(w2), "met" if all(w2) else "**not met**"),
                   "| W3 B certifies at least as well as C in all four cells | %d of 4 | %s |" % (sum(w3), "met" if all(w3) else "**not met**"),
                   "| W4 errors of the point estimate (C/B and B/theirs within ±15 %% of the predictions) | %d of 4 | %s |" % (sum(w4), "met" if all(w4) else "**not met**"), ""]
+        PM = load("rare_posthoc_mass.json")
+        if PM:
+            L += ["## P3-T8b. POST HOC: the certificate for an event with the mass identity (Proposition E5), on the draws of P3-T7 and P3-T8",
+                  "*Not registered: the idea, its (too optimistic) prediction and the second variant were written after the registered runs of S3 had been "
+                  "seen.  Median of certified / exact.  `wide`: bets up to 0.999/B and B equal to twice the pilot maximum.  `exp(half-width)`: what the "
+                  "free-energy interval of the last state alone would give.*", "",
+                  "| model | N | ladder | registered construction | mass identity | mass identity, wide | exp(half-width) | post hoc prediction | "
+                  "certified below exact: mass, wide | abstained: mass, wide |", "|---|---|---|---|---|---|---|---|---|---|"]
+            predm = {("their ladder", "R10", 40000): 1.33, ("their ladder", "R10", 200000): 1.15, ("their ladder", "R14", 40000): 1.41,
+                     ("their ladder", "R14", 200000): 1.19, ("B", "R10", 40000): 1.12, ("B", "R10", 200000): 1.07, ("B", "R14", 40000): 1.15,
+                     ("B", "R14", 200000): 1.08}
+            mass_by, nb, nc, nrep = {}, 0, 0, 0
+            for r in PM:
+                lad = "their ladder" if r["variant"] == "their ladder" else ("B" if r["variant"].startswith("B") else "C")
+                mass_by[(lad, r["model"], r["N"])] = r["median_ratio_mass"]
+                nb += r["below_exact_mass"] + r["below_exact_mass_wide_bets"]
+                nrep += 2 * r["replicates"]
+                pm = predm.get((lad, r["model"], r["N"]))
+                L.append("| %s | %d | %s | %.3f | %.3f | %.3f | %.3f | %s | %d, %d of %d | %d, %d |" % (
+                    r["model"], r["N"], {"their ladder": "theirs (seven states)", "B": "B (two states)", "C": "C (seven states)"}[lad],
+                    r["median_ratio_registered"], r["median_ratio_mass"], r["median_ratio_mass_wide_bets"], r["exp_median_halfwidth_last_state"],
+                    "—" if pm is None else "%.2f" % pm, r["below_exact_mass"], r["below_exact_mass_wide_bets"], r["replicates"],
+                    r["abstained"], r["abstained_mass_wide_bets"]))
+            keys = sorted({(m, n) for (_, m, n) in mass_by})
+            c_le_b = sum(mass_by[("C", m, n)] <= mass_by[("B", m, n)] for m, n in keys)
+            under = [np.log(mass_by[k]) / np.log(v) for k, v in predm.items()]
+            L += ["", "Certified values below the exact one: %d of %d.  With the mass identity the seven-state design C is at least as good as the two-state "
+                  "design B in %d of %d cells (the registered comparison W3 went the other way).  Measured log-excess over the post hoc prediction: "
+                  "%.1f to %.1f times." % (nb, nrep, c_le_b, len(keys), min(under), max(under)), ""]
         if A:
             L += ["## P3-T9. Allocation among their six windows (supplement S3-A; N = 40 000)", "",
                   "| model | uniform | resistance-optimal | variance-optimal | change of log-ratio: RES, VAR | within ±5 % |", "|---|---|---|---|---|---|"]
@@ -244,6 +281,14 @@ def main():
                 aok.append(abs(d1) <= 0.05 and abs(d2) <= 0.05)
                 L.append("| %s | %.3f | %.3f | %.3f | %+.1f %%, %+.1f %% | %s |" % (name, base[(name, 40000)], r["RES"], r["VAR"], 100 * d1, 100 * d2, yes(aok[-1])))
             L += ["", "Prediction (no detectable gain, within ±5 %%): %s in %d of 2 models." % ("met" if all(aok) else "**not met as worded**", sum(aok)), ""]
+        if W and A:
+            cells_asy = [(c["methods"]["ASY"]["below_exact"], c["replicates"], c["methods"]["ASY"]["median_ratio"])
+                         for d in (V, W, A) for c in d["cells"] if "ASY" in c["methods"]]
+            kb, nb_ = sum(c[0] for c in cells_asy), sum(c[1] for c in cells_asy)
+            worst = max(cells_asy, key=lambda c: c[0] / c[1])
+            L += ["**The uncertified competitor, pooled.**  One-sided asymptotic bound (MBAR estimate times exp(1.645 se/p̂), nominal 5 %%) over the %d cells of "
+                  "P3-T7, P3-T8 and P3-T9: below the exact value in %s; largest frequency in a cell %d of %d; median ratio to the exact value %.3f to %.3f."
+                  % (len(cells_asy), cp(kb, nb_), worst[0], worst[1], min(c[2] for c in cells_asy), max(c[2] for c in cells_asy)), ""]
         if C:
             L += ["## P3-T10. Correlated draws in the rare-event certificate (supplement S3-C; lazy chains; 200 replicates)",
                   "*Median ratio; certified values below exact; abstentions.  `certified`: stride with `Σ_k(n′_k − 1)ρ^stride ≤ 0.01` (Proposition E4(a): level 0.06).*", "",
@@ -369,8 +414,12 @@ def main():
                   K["D4"]["max_ratio_to_bound"], K["D4"]["midpoint_violations_heterogeneous_misestimation"], K["D4"]["trials"], K["D4"]["midpoint_violations_common_factor"]),
               "* foundations instance at `s`, midpoint, `t`: raw %s; one fixed weight vector %s; ideal weights %s;" % tuple(
                   ", ".join("%.2f" % v for v in K["foundations_instance"][k]) for k in ("raw", "fixed_weights_s_over_C", "ideal_weights")),
-              "* losses against the bound of the linear class, 200 random reversible chains (median, 90 %%, largest): raw %s; own-energy weights %s; family of five %s;" % tuple(
-                  ", ".join("%.2f" % v for v in K["D6_random"][k]) for k in ("raw_over_bound", "own_energy_weights_over_bound", "family_of_5_over_bound")),
+              "* losses against the bound of the linear class, 200 random reversible chains at a random allocation (median, 90 %%, largest): raw %s; own-energy weights %s; "
+              "family of five %s (without the %d instances in which five members span the whole affine set);" % (tuple(
+                  ", ".join("%.2f" % v for v in K["D6_random"][k]) for k in ("raw_over_bound", "own_energy_weights_over_bound", "family_of_5_over_bound"))
+                  + (K["D6_random"].get("instances_where_the_family_spans_the_affine_set", 0),)),
+              "* thinning by `⌈g⌉` against weighting by `1/g` (equal lazy chains), `g` → variance ratio: "
+              + ", ".join("%g → %.3f" % (a, b) for a, b in K["D5"].get("loss_of_thinning_against_weighting", [])) + ";",
               "* Metropolis cells of the frozen protocol (raw, own-energy weights, self-consistent weights, family of five): "
               + "; ".join("%s: %.2f, %.2f, %.2f, %.2f" % (" / ".join(r["cell"]), r["raw_over_bound"], r["own_energy_weights_over_bound"],
                                                         r["self_consistent_weights_over_bound"], r["family_of_5_over_bound"]) for r in K["D6_metropolis_cells"]) + ".", ""]

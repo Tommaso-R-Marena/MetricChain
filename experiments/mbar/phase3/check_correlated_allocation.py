@@ -105,6 +105,7 @@ def W_family(Gk, n):
 # ---------------------------------------------------------------- D1, D2, D6 on random instances
 d1, d2c, d2a, d2b = 0.0, -np.inf, np.inf, np.inf
 loss_raw, loss_own, loss_fam = [], [], []
+spanning = 0
 for trial in range(200):
     K, J = int(rng.integers(2, 5)), int(rng.integers(4, 9))
     P, c = random_model(K, J)
@@ -129,12 +130,19 @@ for trial in range(200):
     d2b = min(d2b, W1 / lb)                                 # >= 1: above the bound of the linear class
     loss_raw.append(J_var(P, n1, n1, c, Gs) / lb)
     loss_own.append(members[-1] / lb)
-    loss_fam.append(W1 / lb)
+    # a family of M members spans the whole affine set when M - 1 >= (K-1)(J-1); the combination then
+    # equals the bound trivially (pointed out by the referee): such instances are left out of this row
+    if (K - 1) * (J - 1) > len(ws) - 1:
+        loss_fam.append(W1 / lb)
+    else:
+        spanning += 1
 report["D1"] = dict(max_relative_convexity_defect_fixed_weights=float(d1))
 report["D2"] = dict(max_relative_convexity_defect_of_combination=float(d2c), min_member_over_combination=float(d2a),
                     min_combination_over_linear_bound=float(d2b))
 q = lambda v: [float(np.median(v)), float(np.quantile(v, 0.9)), float(np.max(v))]      # noqa: E731
-report["D6_random"] = dict(raw_over_bound=q(loss_raw), own_energy_weights_over_bound=q(loss_own), family_of_5_over_bound=q(loss_fam))
+report["D6_random"] = dict(raw_over_bound=q(loss_raw), own_energy_weights_over_bound=q(loss_own), family_of_5_over_bound=q(loss_fam),
+                           instances=len(loss_raw), instances_where_the_family_spans_the_affine_set=spanning,
+                           note="at a random allocation; the family row leaves out the spanning instances")
 print("D1 fixed weights: largest relative convexity defect in n: %.1e (must be <= 0 up to rounding)" % d1)
 print("D2 combination: largest convexity defect %.1e; min(member)/combination >= %.6f; combination/bound >= %.6f" % (d2c, d2a, d2b))
 print("D6 random reversible chains: variance / bound of the linear class (median, 90%%, max): raw %s | own-energy weights %s | family of five %s"
@@ -224,7 +232,16 @@ for Cv in (1.0, 2.0, 5.0, 10.0, 50.0, 500.0):
     stride = int(np.ceil(Cv - 1e-9))
     rr = rho ** stride
     res.append((Cv, (1 + rr) / (1 - rr)))
-report["D5"] = dict(residual_inefficiency_after_thinning=res, coth_1=float(1 / np.tanh(1.0)))
+loss = []
+for Cv in (1.01, 1.2, 1.5, 2.0, 2.5, 5.0, 10.0, 10.5, 50.0, 100.5):
+    rho = (Cv - 1) / (Cv + 1)
+    stride = int(np.ceil(Cv - 1e-9))
+    rr = rho ** stride
+    loss.append((Cv, stride * (1 + rr) / (1 - rr) / Cv))        # variance of thinned / variance of weighted, equal chains
+report["D5"] = dict(residual_inefficiency_after_thinning=res, coth_1=float(1 / np.tanh(1.0)),
+                    loss_of_thinning_against_weighting=loss)
+print("D5 loss of thinning by ceil(g) against weighting by 1/g (equal chains), g -> factor:", [(a, round(b, 3)) for a, b in loss])
+assert all(1 - 1e-12 <= b < 2 for _, b in loss)
 print("D5 residual inefficiency after thinning a lazy chain by its inefficiency:", [(a, round(b, 4)) for a, b in res], "| coth(1) = %.4f" % (1 / np.tanh(1.0)))
 assert all(1 - 1e-12 <= b <= 1 / np.tanh(1.0) + 1e-9 for _, b in res)
 

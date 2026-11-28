@@ -1,0 +1,7 @@
+D2 diagnosis: unregularised least squares: 1 instance(s) with W < W_c:
+   trial 336: K=2 J=3 dim F_c=2 (M-1 = 3), relative violation 2.67e-01 unregularised / 1.18e-14 with singular values below 1e-6 dropped; singular-value ratios of the family ['1.0e+00', '3.3e-02', '2.4e-15']; largest |lambda| 1.6e+14 -> 1.0e+01
+   regularised (rcond 1e-6): max (W_c - W)/W over 400 instances = 7.2e-12, violations beyond 1e-7: 0
+   49 instances have dim F_c <= M-1 (family spans F_c): there |W - W_c|/W_c <= 1.2e-02 (equality, as the dimension count predicts); on the other 351: W/W_c median 1.0460, max 4.3069
+D2(c) by block-coordinate descent on 40 instances (max 1148 sweeps): |W(n*) - (sum_k sqrt(a_k lam'G_k lam))^2| / value <= 1.2e-12; min over 4000 other allocations of the same cost of W(n)/value = 1.00000003 (>= 1 needed)
+done in 0.9 s
+exit 0

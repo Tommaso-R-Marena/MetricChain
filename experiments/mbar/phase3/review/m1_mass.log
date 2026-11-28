@@ -1,0 +1,11 @@
+1. mass=True: author's certify vs referee's implementation on 360 samples: status mismatches 0; both OK 212 (non-trivial 147); max |log value difference| 3.18e-07
+2. mass=True A: K=2 J=10, uneven ratio on the event                  n=[200, 200]      LR2val bf 4.00 bets default  : reps  475, OK  182, non-trivial  182, failures   0 = 0.0000 [-0.0000, 0.0080], median value/truth 9.025, min 3.547
+2. mass=True C: K=2 J=4, strong overlap                              n=[64, 64]        LR2val bf 4.00 bets default  : reps  339, OK  307, non-trivial  307, failures   0 = 0.0000 [0.0000, 0.0112], median value/truth 6.585, min 4.201
+2. mass=True D: K=2 J=6, two event points, ratio differs 600-fold    n=[100, 100]      LR8all bf 4.00 bets default  : reps  249, OK  237, non-trivial  237, failures   0 = 0.0000 [-0.0000, 0.0152], median value/truth 11.849, min 5.3
+2. mass=True B: K=3 J=12, weak overlap                               n=[240, 240, 240] LR2val bf 4.00 bets default  : reps  151, OK    5, non-trivial    5, failures   0 = 0.0000 [0.0000, 0.0248], median value/truth 17.043, min 7.899
+2. mass=True E: K=2 J=3, target dominates the mixture on the event   n=[160, 16]       LR2val bf 1.05 bets [0.999]  : reps  593, OK  593, non-trivial  593, failures  10 = 0.0169 [0.0092, 0.0308], median value/truth 3.039, min 0.937
+2. mass=True F: as E with p = 0.01                                   n=[800, 16]       LR2val bf 1.05 bets [0.999]  : reps  935, OK  935, non-trivial  935, failures  13 = 0.0139 [0.0081, 0.0236], median value/truth 3.647, min 0.923
+2. mass=True F: as E with p = 0.01                                   n=[800, 16]       LR8all bf 1.05 bets [0.999]  : reps  671, OK  671, non-trivial  671, failures  10 = 0.0149 [0.0081, 0.0272], median value/truth 3.646, min 0.923
+2. mass=True F: as E with p = 0.01                                   n=[760, 16]       LR2val bf 1.05 bets [0.999]  : reps  752, OK  752, non-trivial  752, failures  22 = 0.0293 [0.0194, 0.0439], median value/truth 3.819, min 0.971
+done in 67.6 s
+exit 0

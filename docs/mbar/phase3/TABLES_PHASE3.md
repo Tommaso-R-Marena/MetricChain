@@ -43,8 +43,16 @@ Pilot fits that fell back to equal steps: 5 of 18000.  Median time of the design
 
 | cell | predicted (rule) | PILOT-g / equal steps | prediction in interval | equal cost / equal steps | PILOT-g / equal cost | oracle / equal steps (refined) | verdict |
 |---|---|---|---|---|---|---|---|
-| costly_middle / L / aligned | 0.196 | 0.175 [0.15, 0.20] | yes | 0.304 [0.27, 0.34] | 0.575 [0.51, 0.65] | 0.153 (0.175) | met |
-| costly_middle / L / reversed | 0.196 | 0.188 [0.17, 0.21] | yes | 0.327 [0.29, 0.37] | 0.576 [0.51, 0.66] | 0.179 (0.175) | met |
+| costly_middle / L / aligned | 0.196 | 0.175 [0.155, 0.197] | yes | 0.304 [0.27, 0.34] | 0.575 [0.51, 0.65] | 0.153 (0.175) | met (marginally: the prediction is 0.0004 inside the bootstrap interval, within its Monte-Carlo error) |
+| costly_middle / L / reversed | 0.196 | 0.188 [0.166, 0.214] | yes | 0.327 [0.29, 0.37] | 0.576 [0.51, 0.66] | 0.179 (0.175) | met |
+
+## P3-T3. Fresh-seed confirmation of the Phase II post hoc variants (independent samplers, 2000 replicates, seed base 9150)
+*Registered success (Addendum A): PILOT2CE below PILOT2 and below equal cost (point estimates), and its interval overlaps the interval of the first run as registered.  Mean-square error relative to equal samples.*
+
+| system | equal cost | two-stage (PILOT2) | cost-aware pilot (PILOT2C) | + equal-cost safeguard (PILOT2CE) | oracle | first run of PILOT2CE (registered interval) | overlap of the two intervals | verdict |
+|---|---|---|---|---|---|---|---|---|
+| costly_ends | 0.195 [0.179, 0.212] | 0.188 [0.172, 0.205] | 0.158 [0.145, 0.173] | 0.142 [0.130, 0.155] | 0.131 [0.120, 0.143] | [0.13, 0.15] | 0.020 | met |
+| costly_middle | 0.288 [0.264, 0.315] | 0.266 [0.245, 0.290] | 0.222 [0.203, 0.242] | 0.195 [0.178, 0.213] | 0.193 [0.177, 0.210] | [0.21, 0.25] | 0.003 | met (marginally: the intervals barely overlap) |
 
 ## P3-T4. Regression completed: the 2000-replicate allocation runs of Phase II repeated with the final solver (same seeds)
 
@@ -71,8 +79,24 @@ Pilot fits that fell back to equal steps: 5 of 18000.  Median time of the design
 | widths / M / reversed | 1.000 / 1.000 / 0.867; 0.610, 0.214 | 1.000 / 1.000 / 0.947; 0.815, 0.299 | 1.000 / 0.993 / 0.940; 0.986, 0.364 | 1.000 / 1.000 / 0.950; 1.138, 0.400 |
 | widths / M / flat | 1.000 / 0.997 / 0.850; 0.466, 0.196 | 1.000 / 1.000 / 0.903; 0.615, 0.273 | 1.000 / 1.000 / 0.950; 0.727, 0.333 | 1.000 / 1.000 / 0.953; 0.803, 0.366 |
 | homogeneous / L / aligned | 1.000 / 1.000 / 0.923; 0.548, 0.209 | 1.000 / 1.000 / 0.933; 0.749, 0.291 | 1.000 / 1.000 / 0.940; 0.918, 0.353 | 1.000 / 1.000 / 0.957; 0.778, 0.301 |
+| homogeneous / L / reversed | 1.000 / 1.000 / 0.923; 0.552, 0.209 | 1.000 / 1.000 / 0.967; 0.750, 0.291 | 1.000 / 1.000 / 0.943; 0.924, 0.352 | 1.000 / 1.000 / 0.943; 0.773, 0.301 |
+| homogeneous / L / flat | 0.997 / 0.997 / 0.913; 0.478, 0.214 | 1.000 / 0.997 / 0.940; 0.630, 0.299 | 1.000 / 1.000 / 0.943; 0.755, 0.365 | 1.000 / 1.000 / 0.947; 0.666, 0.316 |
+| homogeneous / M / aligned | 1.000 / 0.997 / 0.870; 0.590, 0.218 | 1.000 / 1.000 / 0.917; 0.789, 0.305 | 1.000 / 1.000 / 0.937; 0.948, 0.371 | 1.000 / 1.000 / 0.947; 1.066, 0.405 |
+| homogeneous / M / reversed | 1.000 / 1.000 / 0.887; 0.586, 0.219 | 1.000 / 1.000 / 0.957; 0.782, 0.305 | 1.000 / 1.000 / 0.943; 0.947, 0.371 | 1.000 / 1.000 / 0.950; 1.070, 0.407 |
+| homogeneous / M / flat | 1.000 / 0.997 / 0.913; 0.491, 0.214 | 1.000 / 1.000 / 0.943; 0.637, 0.299 | 1.000 / 1.000 / 0.967; 0.772, 0.364 | 1.000 / 1.000 / 0.953; 0.828, 0.401 |
 
-Pooled over the cells run: joint coverage of the region ghat 0.998; 2ghat 0.999; 3ghat 0.999; spectral 1.000.  Coverage of ±1.96 se: ghat 0.899; 2ghat 0.937; 3ghat 0.948; spectral 0.944.
+Pooled over the cells run: joint coverage of the region ghat 0.998; 2ghat 0.999; 3ghat 0.999; spectral 1.000.  Coverage of ±1.96 se: ghat 0.900; 2ghat 0.939; 3ghat 0.947; spectral 0.945.
+
+## P3-T6. Wrong start without burn-in (Metropolis cells; 300 replicates): model check, region, error, against the steps discarded
+
+| cell | d = 0: check rejects / region covers jointly / ±1.96 se covers / RMSE | d = 10 | d = 100 | d = 1000 |
+|---|---|---|---|---|
+| bottleneck / M / aligned | 0.000 / 0.997 / 0.900 / 0.123 | 0.000 / 1.000 / 0.857 / 0.128 | 0.000 / 1.000 / 0.867 / 0.127 | 0.000 / 0.997 / 0.887 / 0.129 |
+| bottleneck / M / reversed | 0.000 / 0.997 / 0.870 / 0.125 | 0.000 / 1.000 / 0.860 / 0.130 | 0.000 / 0.997 / 0.863 / 0.129 | 0.000 / 1.000 / 0.860 / 0.135 |
+| bottleneck / M / flat | 0.000 / 0.993 / 0.897 / 0.126 | 0.000 / 0.993 / 0.880 / 0.124 | 0.000 / 1.000 / 0.877 / 0.126 | 0.000 / 0.997 / 0.857 / 0.136 |
+| widths / M / aligned | 0.000 / 1.000 / 0.910 / 0.053 | 0.000 / 1.000 / 0.883 / 0.055 | 0.000 / 1.000 / 0.913 / 0.053 | 0.000 / 1.000 / 0.900 / 0.055 |
+| widths / M / reversed | 0.000 / 0.997 / 0.863 / 0.072 | 0.000 / 1.000 / 0.850 / 0.071 | 0.000 / 1.000 / 0.843 / 0.073 | 0.000 / 0.997 / 0.853 / 0.075 |
+| widths / M / flat | 0.000 / 0.997 / 0.887 / 0.064 | 0.000 / 0.990 / 0.893 / 0.065 | 0.000 / 1.000 / 0.893 / 0.065 | 0.000 / 1.000 / 0.860 / 0.067 |
 
 ## P3-T7. The composed rare-event certificate: reproduction with independent code (their ladders)
 *Median of certified value / exact probability.  `split`: region on the validation half, plug-in from the pilot (their construction); `8 batches`: region of Theorem B2 on all draws; `asymptotic`: MBAR estimate times exp(1.645 se/p̂), uncertified.  Level 0.05.*
@@ -117,6 +141,26 @@ Target-only baselines (post hoc; own seeds): median ratio with the registered be
 | W3 B certifies at least as well as C in all four cells | 4 of 4 | met |
 | W4 errors of the point estimate (C/B and B/theirs within ±15 % of the predictions) | 4 of 4 | met |
 
+## P3-T8b. POST HOC: the certificate for an event with the mass identity (Proposition E5), on the draws of P3-T7 and P3-T8
+*Not registered: the idea, its (too optimistic) prediction and the second variant were written after the registered runs of S3 had been seen.  Median of certified / exact.  `wide`: bets up to 0.999/B and B equal to twice the pilot maximum.  `exp(half-width)`: what the free-energy interval of the last state alone would give.*
+
+| model | N | ladder | registered construction | mass identity | mass identity, wide | exp(half-width) | post hoc prediction | certified below exact: mass, wide | abstained: mass, wide |
+|---|---|---|---|---|---|---|---|---|---|
+| R10 | 40000 | theirs (seven states) | 1.476 | 1.388 | 1.377 | 1.298 | 1.33 | 0, 0 of 200 | 0, 0 |
+| R10 | 200000 | theirs (seven states) | 1.183 | 1.149 | 1.149 | 1.121 | 1.15 | 0, 0 of 100 | 0, 0 |
+| R14 | 40000 | theirs (seven states) | 1.569 | 1.492 | 1.453 | 1.371 | 1.41 | 0, 0 of 200 | 0, 2 |
+| R14 | 200000 | theirs (seven states) | 1.214 | 1.183 | 1.182 | 1.153 | 1.19 | 0, 0 of 100 | 0, 0 |
+| R10 | 40000 | B (two states) | 1.247 | 1.226 | 1.224 | 1.085 | 1.12 | 0, 0 of 200 | 0, 0 |
+| R10 | 40000 | C (seven states) | 1.292 | 1.210 | 1.210 | 1.140 | — | 0, 0 of 200 | 0, 0 |
+| R10 | 200000 | B (two states) | 1.102 | 1.093 | 1.096 | 1.037 | 1.07 | 0, 0 of 100 | 0, 0 |
+| R10 | 200000 | C (seven states) | 1.122 | 1.088 | 1.087 | 1.061 | — | 0, 0 of 100 | 0, 0 |
+| R14 | 40000 | B (two states) | 1.300 | 1.284 | 1.276 | 1.117 | 1.15 | 0, 0 of 200 | 0, 0 |
+| R14 | 40000 | C (seven states) | 1.324 | 1.243 | 1.243 | 1.172 | — | 0, 0 of 200 | 0, 0 |
+| R14 | 200000 | B (two states) | 1.127 | 1.120 | 1.122 | 1.051 | 1.08 | 0, 0 of 100 | 0, 0 |
+| R14 | 200000 | C (seven states) | 1.130 | 1.100 | 1.100 | 1.074 | — | 0, 0 of 100 | 0, 0 |
+
+Certified values below the exact one: 0 of 3600.  With the mass identity the seven-state design C is at least as good as the two-state design B in 4 of 4 cells (the registered comparison W3 went the other way).  Measured log-excess over the post hoc prediction: 1.0 to 1.8 times.
+
 ## P3-T9. Allocation among their six windows (supplement S3-A; N = 40 000)
 
 | model | uniform | resistance-optimal | variance-optimal | change of log-ratio: RES, VAR | within ±5 % |
@@ -125,6 +169,8 @@ Target-only baselines (post hoc; own seeds): median ratio with the registered be
 | R14 | 1.569 | 1.566 | 1.595 | -0.5 %, +3.7 % | yes |
 
 Prediction (no detectable gain, within ±5 %): **not met as worded** in 1 of 2 models.
+
+**The uncertified competitor, pooled.**  One-sided asymptotic bound (MBAR estimate times exp(1.645 se/p̂), nominal 5 %) over the 16 cells of P3-T7, P3-T8 and P3-T9: below the exact value in 120/2600 [0.04, 0.05]; largest frequency in a cell 18 of 200; median ratio to the exact value 1.020 to 1.100.
 
 ## P3-T10. Correlated draws in the rare-event certificate (supplement S3-C; lazy chains; 200 replicates)
 *Median ratio; certified values below exact; abstentions.  `certified`: stride with `Σ_k(n′_k − 1)ρ^stride ≤ 0.01` (Proposition E4(a): level 0.06).*
@@ -194,6 +240,7 @@ Full data (all frames):
 * D2(c): largest relative gap between the two sides of the budget identity 5.9e-07; smallest ratio of a random allocation to the optimum 1.000038;
 * D3(b): largest ratio to the upper bound 0.9637; midpoint convexity violated in 31 of 300 instances with heterogeneous misestimation, in 0 with a common factor;
 * foundations instance at `s`, midpoint, `t`: raw 69.00, 183.79, 163.97; one fixed weight vector 6.15, 8.70, 26.84; ideal weights 6.15, 7.90, 13.04;
-* losses against the bound of the linear class, 200 random reversible chains (median, 90 %, largest): raw 1.40, 3.15, 12.92; own-energy weights 1.08, 1.21, 1.63; family of five 1.03, 1.10, 1.35;
+* losses against the bound of the linear class, 200 random reversible chains at a random allocation (median, 90 %, largest): raw 1.40, 3.15, 12.92; own-energy weights 1.08, 1.21, 1.63; family of five 1.03, 1.11, 1.35 (without the 26 instances in which five members span the whole affine set);
+* thinning by `⌈g⌉` against weighting by `1/g` (equal lazy chains), `g` → variance ratio: 1.01 → 1.980, 1.2 → 1.694, 1.5 → 1.444, 2 → 1.250, 2.5 → 1.405, 5 → 1.303, 10 → 1.311, 10.5 → 1.339, 50 → 1.313, 100.5 → 1.316;
 * Metropolis cells of the frozen protocol (raw, own-energy weights, self-consistent weights, family of five): widths / M / aligned: 2.30, 1.07, 1.03, 1.02; widths / M / reversed: 1.73, 1.06, 1.04, 1.03; homogeneous / M / aligned: 1.55, 1.06, 1.04, 1.02; bottleneck / M / aligned: 1.21, 1.04, 1.04, 1.03.
 

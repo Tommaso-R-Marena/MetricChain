@@ -4,6 +4,21 @@
 branches, the Phase II branches of the other divisions and the consolidated archive are not modified).
 Identifier prefix `MBAR-`.  Updated at the last commit of this branch.*
 
+**Phase III (2026-11-28/29; one bounded checkpoint; the Phase II snapshot is commit `8d6bb08`).**
+Directive "MetricChain Phase III — Certified MBAR: Correlated Sampling and Scientific Validation".
+Done: the frozen local controls executed as registered (allocation prediction met in 9 of 9 cells; two
+other frozen predictions not met); mathematics of allocation under correlated sampling (decoupled
+weights, combinations, budget identity, robustness to misestimated inefficiencies); Theorem M1 of the
+certified-inference division re-derived and reproduced with independent code, a joint e-value on the
+same draws (machine-checked), re-designed ladders, a post hoc sharpening for events; metastability
+and missed-region controls; three public GROMACS data sets; regression of Phase II completed; one
+internal adversarial review (no error in the theorems or the certificate code; one false statement,
+two overclaims, two gaps in the first version of the note — corrected: `docs/mbar/phase3/REVIEW_P3.md`).
+Results: `docs/mbar/phase3/PHASE3_REPORT.md`.  Sent:
+`messages/mbar/MBAR-MSG-0004.md`.  No Modal job, no molecular dynamics.  The division stops at the end
+of this checkpoint and awaits authorisation; no process, scheduled session or job is active after its
+last commit.  *The text below is the Phase II status, unchanged.*
+
 **Mandate** (research owner's directive "MetricChain Phase II — Division 9: Certified Statistical
 Thermodynamics and Optimal Molecular Simulation", 2026-11-28): verify the strengthened MBAR handoff
 (v2) independently; establish rigorous and practically consequential results on optimal sampling

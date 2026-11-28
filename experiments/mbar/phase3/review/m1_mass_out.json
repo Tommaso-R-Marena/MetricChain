@@ -1,0 +1,189 @@
+{
+ "1_crosscheck_mass": {
+  "samples": 360,
+  "status_mismatches": 0,
+  "both_ok": 212,
+  "nontrivial": 147,
+  "max_abs_log_difference": 3.1807830502827983e-07
+ },
+ "2_mc_mass": [
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    200,
+    200
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 475,
+   "ok": 182,
+   "nontrivial": 182,
+   "fail": 0,
+   "rate": 0.0,
+   "wilson95": [
+    -8.673617379884035e-19,
+    0.008022694770045042
+   ],
+   "min_value_over_truth": 3.546886852702077,
+   "median_value_over_truth": 9.025125953997232
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    64,
+    64
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 339,
+   "ok": 307,
+   "nontrivial": 307,
+   "fail": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.011205174634583434
+   ],
+   "min_value_over_truth": 4.20146268089658,
+   "median_value_over_truth": 6.585075191889302
+  },
+  {
+   "model": "D: K=2 J=6, two event points, ratio differs 600-fold",
+   "n": [
+    100,
+    100
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 249,
+   "ok": 237,
+   "nontrivial": 237,
+   "fail": 0,
+   "rate": 0.0,
+   "wilson95": [
+    -8.673617379884035e-19,
+    0.01519370230215281
+   ],
+   "min_value_over_truth": 5.30033917546306,
+   "median_value_over_truth": 11.849125200297365
+  },
+  {
+   "model": "B: K=3 J=12, weak overlap",
+   "n": [
+    240,
+    240,
+    240
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 151,
+   "ok": 5,
+   "nontrivial": 5,
+   "fail": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.02480987021575597
+   ],
+   "min_value_over_truth": 7.899143918368705,
+   "median_value_over_truth": 17.04277606920624
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    160,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 593,
+   "ok": 593,
+   "nontrivial": 593,
+   "fail": 10,
+   "rate": 0.016863406408094434,
+   "wilson95": [
+    0.009185081312903015,
+    0.030761195890294614
+   ],
+   "min_value_over_truth": 0.9365969576464086,
+   "median_value_over_truth": 3.0393125678811344
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 935,
+   "ok": 935,
+   "nontrivial": 935,
+   "fail": 13,
+   "rate": 0.013903743315508022,
+   "wilson95": [
+    0.008143113022854576,
+    0.023642440578519715
+   ],
+   "min_value_over_truth": 0.9227803461571495,
+   "median_value_over_truth": 3.6472687047770282
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 671,
+   "ok": 671,
+   "nontrivial": 671,
+   "fail": 10,
+   "rate": 0.014903129657228018,
+   "wilson95": [
+    0.008114783405303113,
+    0.027214396064367992
+   ],
+   "min_value_over_truth": 0.9227863216174994,
+   "median_value_over_truth": 3.6456718721327768
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    760,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 752,
+   "ok": 752,
+   "nontrivial": 752,
+   "fail": 22,
+   "rate": 0.02925531914893617,
+   "wilson95": [
+    0.019397760168695932,
+    0.043898041491334416
+   ],
+   "min_value_over_truth": 0.9706146795861355,
+   "median_value_over_truth": 3.8189979152026283
+  }
+ ],
+ "seconds": 67.6057779788971
+}

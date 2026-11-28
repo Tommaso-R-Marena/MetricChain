@@ -1,0 +1,170 @@
+[
+ {
+  "cell": [
+   "widths",
+   "M",
+   "aligned"
+  ],
+  "sweeps_to_1e13": 9,
+  "residual_after_50_sweeps": 2.6645352591003757e-14,
+  "rel_change_of_variance_sweep50_to_fixed_point": 0.0,
+  "identity_b_rel_error": -6.661338147750939e-16,
+  "g_own_energy": [
+   3.79,
+   3.77,
+   7.07,
+   18.8,
+   50.0
+  ],
+  "g_potential_at_fixed_point": [
+   3.53,
+   3.77,
+   8.35,
+   25.75,
+   69.77
+  ],
+  "metropolis_step": [
+   50,
+   35,
+   11,
+   4,
+   1
+  ],
+  "holding_probability": [
+   0.0,
+   0.0,
+   0.0704,
+   0.2427,
+   0.175
+  ],
+  "variance_raw_over_selfconsistent": 2.2289111135609985,
+  "variance_ownenergy_over_selfconsistent": 1.0359007314879576
+ },
+ {
+  "cell": [
+   "widths",
+   "M",
+   "reversed"
+  ],
+  "sweeps_to_1e13": 14,
+  "residual_after_50_sweeps": 1.5987211554602254e-14,
+  "rel_change_of_variance_sweep50_to_fixed_point": 0.0,
+  "identity_b_rel_error": 0.0,
+  "g_own_energy": [
+   50.0,
+   18.8,
+   7.07,
+   3.7,
+   3.64
+  ],
+  "g_potential_at_fixed_point": [
+   84.32,
+   29.95,
+   10.13,
+   3.73,
+   3.57
+  ],
+  "metropolis_step": [
+   6,
+   8,
+   11,
+   17,
+   12
+  ],
+  "holding_probability": [
+   0.0914,
+   0.1308,
+   0.0704,
+   0.0,
+   0.0
+  ],
+  "variance_raw_over_selfconsistent": 1.65225264573513,
+  "variance_ownenergy_over_selfconsistent": 1.0144891172902828
+ },
+ {
+  "cell": [
+   "homogeneous",
+   "M",
+   "aligned"
+  ],
+  "sweeps_to_1e13": 13,
+  "residual_after_50_sweeps": 2.398081733190338e-14,
+  "rel_change_of_variance_sweep50_to_fixed_point": 0.0,
+  "identity_b_rel_error": 0.0,
+  "g_own_energy": [
+   3.77,
+   3.77,
+   7.07,
+   18.8,
+   50.0
+  ],
+  "g_potential_at_fixed_point": [
+   4.04,
+   4.14,
+   9.93,
+   29.62,
+   85.35
+  ],
+  "metropolis_step": [
+   37,
+   37,
+   16,
+   8,
+   5
+  ],
+  "holding_probability": [
+   0.0,
+   0.0,
+   0.0116,
+   0.0491,
+   0.2722
+  ],
+  "variance_raw_over_selfconsistent": 1.4878075590783055,
+  "variance_ownenergy_over_selfconsistent": 1.0142087790524772
+ },
+ {
+  "cell": [
+   "bottleneck",
+   "M",
+   "aligned"
+  ],
+  "sweeps_to_1e13": 13,
+  "residual_after_50_sweeps": 9.769962616701378e-15,
+  "rel_change_of_variance_sweep50_to_fixed_point": 0.0,
+  "identity_b_rel_error": 0.0,
+  "g_own_energy": [
+   3.76,
+   3.76,
+   4.78,
+   10.46,
+   22.87,
+   50.0
+  ],
+  "g_potential_at_fixed_point": [
+   3.94,
+   4.19,
+   6.01,
+   16.19,
+   38.83,
+   87.31
+  ],
+  "metropolis_step": [
+   32,
+   32,
+   20,
+   10,
+   6,
+   4
+  ],
+  "holding_probability": [
+   0.0,
+   0.0,
+   0.0116,
+   0.0127,
+   0.0681,
+   0.2221
+  ],
+  "variance_raw_over_selfconsistent": 1.1666402164714573,
+  "variance_ownenergy_over_selfconsistent": 1.0032387632563333
+ }
+]

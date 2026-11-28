@@ -1,0 +1,37 @@
+{
+ "D2_diagnosis": {
+  "violations_unregularised": [
+   {
+    "trial": 336,
+    "K": 2,
+    "J": 3,
+    "dim_Fc": 2,
+    "reversible": true,
+    "rel_violation_unregularised": 0.26681312086511244,
+    "rel_violation_regularised": 1.1752788259808583e-14,
+    "singular_value_ratios": [
+     1.0,
+     0.032836698896785366,
+     2.4302353909972597e-15
+    ],
+    "max_abs_lambda_unregularised": 159054409623052.6,
+    "max_abs_lambda_regularised": 10.469604480710208
+   }
+  ],
+  "max_rel_violation_regularised": 7.15620284803677e-12,
+  "violations_regularised": 0,
+  "instances_with_dimFc_at_most_M_minus_1": 49,
+  "max_rel_difference_W_Wc_on_those": 0.012331731443619457,
+  "W_over_Wc_on_the_others_median_max": [
+   1.0460417289947597,
+   4.306851794809701
+  ]
+ },
+ "D2c": {
+  "instances": 40,
+  "max_rel_gap_W_at_nstar_vs_cone_value": 1.1547746341634472e-12,
+  "min_ratio_W_other_allocations_over_cone_value": 1.0000000283587775,
+  "max_iterations": 1148
+ },
+ "seconds": 0.8882651329040527
+}

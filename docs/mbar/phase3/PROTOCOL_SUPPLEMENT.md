@@ -112,6 +112,21 @@ basin; 30 000 steps per state.
 energy, interval or inefficiency was computed from these data (only the sizes of the files had been
 looked at).  No trajectory is generated; no Modal job.*
 
+*Correction, 2026-11-28, 22:08 UTC — found when the file times were checked for the final report;
+nothing else in this section is changed.  "After the main run of the frozen local controls had
+finished" is **not accurate**.  This section was committed at 20:58:59 UTC (`f9ee5ad`), when 17 of the
+18 frozen cells had finished; the analysis of the public data ran from 21:00:28 to 21:01:45 UTC; the
+last frozen cell finished at 21:00:59, and the two supplementary cells of S1 at 21:03:40 and 21:06:08.
+The public-data work therefore overlapped the end of the frozen run by a few minutes instead of
+following it, which is not the order the Phase III directive prescribes.  Neither computation could
+influence the other: code, seeds and criteria of the frozen run were fixed at 20:20 UTC and its
+verdicts are computed by a script; and the second half of the sentence above stands — the three
+commands run on the public data before the commit printed only the list of data sets, the numbers of
+windows, frames and columns, and the time axes (session transcript, 20:56–20:58 UTC).  One more
+disclosure: these are tutorial data sets whose free-energy estimates appear in public documentation
+that an AI session may have met in training; the predictions below concern coverage, inefficiencies
+and widths, not those values.*
+
 **Data.**  `alchemtest` 1.0.0 (the test data of the `alchemlyb` project; real GROMACS simulations with
 the reduced potentials of every state stored at every frame): benzene in water, Coulomb leg (5 states,
 4001 frames of 10 ps per state) and van der Waals leg (16 states, 4001 frames); ethanol in water (27

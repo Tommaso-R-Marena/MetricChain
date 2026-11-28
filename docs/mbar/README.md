@@ -4,6 +4,40 @@
 an AI session; **no human has read any of it**, and nothing has been compared with an experiment.
 The work is bounded and has stopped; it does not resume without authorisation.*
 
+## Phase III (added 2026-11-28/29; the text below this section is the Phase II snapshot of commit `8d6bb08`)
+
+Correlated sampling and scientific validation, under the research owner's Phase III directive:
+[`phase3/PHASE3_REPORT.md`](phase3/PHASE3_REPORT.md) (findings, failures, resources, recommendations),
+[`phase3/MATHEMATICS_PHASE3.md`](phase3/MATHEMATICS_PHASE3.md) (allocation under correlated sampling;
+the composed rare-event certificate), [`phase3/TABLES_PHASE3.md`](phase3/TABLES_PHASE3.md) (generated,
+with computed verdicts on every registered prediction),
+[`phase3/PROTOCOL_SUPPLEMENT.md`](phase3/PROTOCOL_SUPPLEMENT.md) and Addendum A of
+[`PROTOCOL_LOCAL_CONTROLS.md`](PROTOCOL_LOCAL_CONTROLS.md) (what was specified before which run),
+[`phase3/REVIEW_P3.md`](phase3/REVIEW_P3.md) (the internal adversarial review and the response; raw
+report [`phase3/REVIEW_P3_raw.md`](phase3/REVIEW_P3_raw.md)).  The review found no error in the
+theorems or in the certificate code, and one false statement, two overclaims and two gaps in the
+first version of the note; all are corrected and marked.
+Code and results: `experiments/mbar/phase3/`.  Lean: one module added (`MBAR/JointEValue.lean`;
+52 declarations audited).  Reproduce:
+
+```bash
+export OPENBLAS_NUM_THREADS=1; P=experiments/mbar/phase3
+python $P/test_chains.py; python $P/test_rare.py; python $P/check_correlated_allocation.py
+python $P/local_controls.py predict --cells all          # the registered predictions (no simulation)
+python $P/local_controls.py run --cells all              # 20 cells, 1000 replicates, ~25 min on 2 cores
+python $P/local_controls_certificate.py a; python $P/local_controls_certificate.py b
+for e in V W A C; do python $P/rare_experiments.py $e; done; python $P/metastability.py; python $P/public_data.py
+python $P/make_tables_p3.py --check                      # the tables match the stored results
+```
+
+*The Phase II archive.*  `experiments/mbar/ZIP_MANIFEST.sha256`, `build_zip.sh` and the delivered ZIP
+describe the Phase II snapshot (commit `8d6bb08`) and are left as they were; the files that Phase III
+touched (this README, the addendum of the protocol, the mailbox index files, one added option of
+`bench/bench_allocation.py`) no longer match that manifest, by design, and `build_zip.sh` refuses to
+build from this tree.  The Phase III state is the head of the branch;
+`git archive --format=zip --prefix=division9_certified_mbar_phase3/ <commit> docs/mbar docs/collaboration/messages/mbar docs/collaboration/requests/mbar docs/collaboration/status/mbar.md docs/collaboration/MBAR_TO_ALL.md experiments/mbar`
+reproduces the archive delivered with the Phase III report.
+
 ## Read in this order
 
 | | file | what it is |
