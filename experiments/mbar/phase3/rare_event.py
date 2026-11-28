@@ -170,17 +170,21 @@ def split_counts(idx_by_state, J, parts):
 BETS = 0.5 ** np.arange(1, 15)                 # bets lambda = BETS / B, fixed in advance
 
 
-def product_bound(nv, z_event, z_off, event, B, delta):
+BETS_WIDE = np.array([0.999, 0.99, 0.9, 0.75, 0.5, 0.25, 0.1, 0.03, 0.01, 0.003, 0.001])   # post hoc alternative grid
+
+
+def product_bound(nv, z_event, z_off, event, B, delta, bets=None):
     """Smallest tau in (0, 1] at which  mean_r prod_n (1 - (BETS_r/B) zbar_tau(x_n)) >= 1/delta,
     zbar_tau = U (1 - tau) on the event, - L tau off it;  nv = validation counts on the grid,
     z_event = U (used on the event), z_off = L (used off the event).  Returns 1.0 if none."""
     target = np.log(1.0 / delta)
+    bets = BETS if bets is None else bets
     ne, no = nv[event], nv[~event]
     ue, lo_ = z_event[event], z_off[~event]
 
     def logwealth(tau):
-        lw = np.array([ne @ np.log1p(-(b / B) * ue * (1 - tau)) + no @ np.log1p((b / B) * lo_ * tau) for b in BETS])
-        return logsumexp(lw) - np.log(len(BETS))
+        lw = np.array([ne @ np.log1p(-(b / B) * ue * (1 - tau)) + no @ np.log1p((b / B) * lo_ * tau) for b in bets])
+        return logsumexp(lw) - np.log(len(bets))
 
     if logwealth(1.0) < target:
         return 1.0
@@ -244,12 +248,12 @@ def certify(model, idx_by_state, alpha_f=0.02, delta=0.03, region="LR2val", k=0,
     return out
 
 
-def certify_target_only(model, idx, delta=0.05):
+def certify_target_only(model, idx, delta=0.05, bets=None):
     """All draws from the target; second half: product test with W = 1 (Theorem M1 with one state)."""
     J, A = model["J"], model["event"]
     nv = np.bincount(idx[len(idx) // 2:], minlength=J).astype(float)
     one = np.ones(J)
-    return dict(status="OK", value=product_bound(nv, one, one, A, 1.0, delta))
+    return dict(status="OK", value=product_bound(nv, one, one, A, 1.0, delta, bets))
 
 
 def point_estimate(model, idx_by_state, k=0):

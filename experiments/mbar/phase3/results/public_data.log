@@ -1,0 +1,38 @@
+Warning on use of the timeseries module: If the inherent timescales of the system are long compared to those being analyzed, this statistical inefficiency may be an underestimate.  The estimate presumes the use of many statistically independent samples.  Tests should be performed to assess whether this condition is satisfied.   Be cautious in the interpretation of the data.
+
+********* JAX NOT FOUND *********
+ PyMBAR can run faster with JAX  
+ But will work fine without it   
+Either install with pip or conda:
+      pip install pybar[jax]     
+               OR                
+      conda install pymbar       
+*********************************
+benzene_coulomb block 0 ref 3.050 +- 0.031 | standard 2.958 +- 0.080 True | potential 2.926 +- 0.083 True | region OK True width ratio 2.11 | adjacent 5.68 | check False
+benzene_coulomb block 1 ref 3.036 +- 0.031 | standard 3.073 +- 0.073 True | potential 3.008 +- 0.074 True | region OK True width ratio 2.05 | adjacent 5.93 | check False
+benzene_coulomb block 2 ref 3.040 +- 0.029 | standard 3.058 +- 0.070 True | potential 3.005 +- 0.075 True | region OK True width ratio 3.5 | adjacent 6.22 | check False
+benzene_coulomb block 3 ref 3.021 +- 0.031 | standard 3.102 +- 0.070 True | potential 3.095 +- 0.070 True | region OK True width ratio 2.16 | adjacent 5.51 | check False
+benzene_coulomb block 4 ref 3.033 +- 0.031 | standard 3.033 +- 0.074 True | potential 3.025 +- 0.076 True | region OK True width ratio 2.02 | adjacent 5.93 | check False
+benzene_coulomb block 5 ref 3.058 +- 0.029 | standard 2.963 +- 0.073 True | potential 2.901 +- 0.068 True | region OK True width ratio 2.61 | adjacent 5.95 | check False
+benzene_coulomb block 6 ref 3.029 +- 0.029 | standard 3.184 +- 0.078 True | potential 3.172 +- 0.084 True | region OK True width ratio 2.32 | adjacent 5.50 | check False
+benzene_coulomb block 7 ref 3.039 +- 0.029 | standard 3.061 +- 0.083 True | potential 3.043 +- 0.069 True | region OK True width ratio 2.49 | adjacent 5.49 | check False
+benzene_coulomb FULL: estimate 3.0418 +- 0.0271 (standard), 3.0262 +- 0.0262 (potential); pymbar diff 5.0e-13; region [2.9315064232503865, 3.1838575835240874]; median g own 1.1, potential 1.1; design ratio 0.928
+benzene_vdw block 0 ref -3.014 +- 0.061 | standard -2.796 +- 0.171 True | potential -2.954 +- 0.158 True | region OK True width ratio 3.89 | adjacent 5.12 | check False
+benzene_vdw block 1 ref -2.970 +- 0.063 | standard -2.840 +- 0.156 True | potential -2.851 +- 0.161 True | region OK True width ratio 2.42 | adjacent 5.08 | check False
+benzene_vdw block 2 ref -2.975 +- 0.060 | standard -3.264 +- 0.169 True | potential -3.238 +- 0.171 True | region OK True width ratio 2.44 | adjacent 5.25 | check False
+benzene_vdw block 3 ref -3.006 +- 0.060 | standard -2.805 +- 0.150 True | potential -2.914 +- 0.165 True | region OK True width ratio 2.37 | adjacent 5.39 | check False
+benzene_vdw block 4 ref -3.033 +- 0.058 | standard -2.842 +- 0.165 True | potential -2.896 +- 0.172 True | region OK True width ratio 2.65 | adjacent 5.14 | check False
+benzene_vdw block 5 ref -3.003 +- 0.062 | standard -3.033 +- 0.150 True | potential -3.074 +- 0.153 True | region OK True width ratio 2.11 | adjacent 4.66 | check False
+benzene_vdw block 6 ref -2.965 +- 0.059 | standard -3.183 +- 0.167 True | potential -3.181 +- 0.177 True | region OK True width ratio 2.11 | adjacent 4.72 | check False
+benzene_vdw block 7 ref -2.950 +- 0.063 | standard -3.065 +- 0.161 True | potential -3.146 +- 0.158 True | region OK True width ratio 1.98 | adjacent 4.99 | check False
+benzene_vdw FULL: estimate -2.9939 +- 0.0556 (standard), -2.9951 +- 0.0581 (potential); pymbar diff 3.6e-14; region [-3.2605379505869534, -2.7586995823368423]; median g own 1.0, potential 1.0; design ratio 0.595
+ethanol block 0 ref 7.130 +- 0.171 | standard 8.126 +- 0.429 True | potential 7.555 +- 0.201 True | region OK True width ratio 6.03 | adjacent 13.31 | check False
+ethanol block 1 ref 7.151 +- 0.170 | standard 7.045 +- 0.457 True | potential 7.354 +- 0.218 True | region OK True width ratio 2.19 | adjacent 12.04 | check False
+ethanol block 2 ref 7.528 +- 0.168 | standard 7.437 +- 0.423 True | potential 7.311 +- 0.216 True | region OK True width ratio 3.03 | adjacent 13.25 | check False
+ethanol block 3 ref 7.166 +- 0.169 | standard 7.100 +- 0.432 True | potential 6.956 +- 0.226 True | region OK True width ratio 2.43 | adjacent 11.07 | check False
+ethanol block 4 ref 7.307 +- 0.170 | standard 7.041 +- 0.418 True | potential 7.000 +- 0.216 True | region OK True width ratio 3.18 | adjacent 11.49 | check False
+ethanol block 5 ref 7.414 +- 0.168 | standard 7.415 +- 0.424 True | potential 6.874 +- 0.204 True | region OK True width ratio 2.39 | adjacent 12.48 | check False
+ethanol block 6 ref 7.098 +- 0.169 | standard 6.695 +- 0.450 True | potential 7.604 +- 0.211 True | region OK True width ratio 2.5 | adjacent 12.06 | check False
+ethanol block 7 ref 7.218 +- 0.168 | standard 7.045 +- 0.457 True | potential 7.278 +- 0.229 True | region OK True width ratio 2.42 | adjacent 13.24 | check False
+ethanol FULL: estimate 7.3498 +- 0.1577 (standard), 7.2646 +- 0.0789 (potential); pymbar diff 1.3e-12; region [6.130387660418521, 8.229813941280295]; median g own 7.4, potential 1.0; design ratio 0.503
+written public_data.json
