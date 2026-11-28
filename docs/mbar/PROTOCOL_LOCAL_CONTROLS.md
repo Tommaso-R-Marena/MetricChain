@@ -62,7 +62,12 @@ not visited in the pilot — the trapped case of experiment B).
 
 ---
 
-## Addendum A — 2026-11-28, 20:50 UTC, before any run (Phase III)
+## Addendum A — 2026-11-28, before any run (Phase III)
+
+*Time stamp corrected on 2026-11-28 at 20:25 UTC, while the registered run was in progress and before
+any of its results was used: the heading first read "20:50 UTC", a time written without looking at
+the clock.  The addendum was committed at 20:19:33 UTC (`0f9242d`), and the registered run started after
+20:20:39 UTC from commit `619b1c3`; `git log` is authoritative.  Nothing else in the addendum was changed.*
 
 *The text above is the protocol as frozen in Phase II (commit `8d6bb08`) and is not changed.  This
 addendum fixes what that text left open, resolves one inconsistency in it, and records a warning.  It
