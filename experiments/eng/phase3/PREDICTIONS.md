@@ -167,3 +167,42 @@ The ends of the likelihood-ratio intervals rest on a lower estimate of an infimu
 fixed distance of the iterate.  A proven floor is derived in Phase III (third cumulant at most
 oscillation times variance).  **PF1**: on all draws of experiment A the proven ends differ from the
 Phase II ends by less than `10⁻⁶`; that is, no Phase II number depends on the unproven step.
+
+## Dated notes (changes after the first runs)
+
+**2026-11-28, about 20:37 UTC** — after smoke tests of `exp_ab.py` (6 repetitions per cell), `exp_c.py` (4
+repetitions) and `exp_d.py` (6 repetitions at one tenth of the chain length), and before any full run.
+Nothing above is changed; two arms are added and are post hoc.
+
+* *Experiment D, arm `IIDR`.*  The smoke test showed that the trapped target chain of D2 also has a larger
+  statistical inefficiency than the jumping chain of D1 (about 94 against 25), hence fewer retained
+  target draws: PD4 ("D1 times 1.38 within 10 %") confounds two effects.  PD4 is left as written and
+  will be judged as written.  The added arm draws independent samples with the retained counts of D2,
+  the target from its law restricted to the left well — the law the trapped chain approximates.
+  **PD6 (added)**: D2 and `IIDR` agree within 20 % in the logarithm of the median ratio for `barrier`,
+  and `IIDR` is wrong for `right` in at least 95 % of the runs.
+* *Experiment C, arms `C-cert` and `C-cert-ora`.*  The smoke test showed that the variance-optimal
+  allocation spreads over eleven states on both sides of the barrier (asymptotic variance 70 against 83
+  for equal allocation and 93 for the left ladder), while the certificate is tighter on the left ladder
+  alone: the width of the region grows with the number of states.  The added rule minimises
+  `(ln(1/α_f) + |S| − 1) × variance` over ladders `S` (the target with consecutive windows ending at
+  the barrier from the left or from the right, or all states) with fractions optimised inside `S`,
+  from the pilot (`C-cert`) or from the exact model (`C-cert-ora`).
+  **PC5 (added)**: both are within 5 % of `C-geo` in the logarithm of the median ratio, and `C-cert`
+  chooses a left ladder in at least 90 % of the runs.  That is, a rule that knows what the certificate
+  pays for finds the geometric design again, and gains nothing material over it.
+
+**2026-11-28, about 20:55 UTC** — after reading Division 9's supplementary protocol (its branch at
+`cb05726`, `docs/mbar/phase3/PROTOCOL_SUPPLEMENT.md`, section S3-W), while experiments A–D were running and
+before any of their results was looked at.
+
+* *Experiment G (added): Division 9's sparse design with our code* (`exp_g.py`).  Its design B — the target
+  and **one** window at 0.50 with a quarter of the stiffness of our ladder — on R10 and R14 at
+  `N = 4·10⁴` and `2·10⁵`, 300 repetitions, the methods of experiment A.  We computed nothing about this
+  design in advance.  The hypothesis under test is Division 9's own registered prediction W1: the median
+  of `log(certified/exact)` is 0.47 times that of our six-window ladder at the same `N`, within ±25 %
+  relative.  **PG1**: W1 holds with our implementation in all four cells (that is, medians near 1.19 and
+  1.08 on R10 and near 1.22 and 1.10 on R14), with no wrong bound.  **PG2**: on this design MBAR-asym is
+  also tighter than on the ladder, so the certificate remains two to four times wider than the standard
+  interval in logarithm.  If PG1 holds, the answer to priority 5 is that the *choice of the windows*
+  matters far more than the allocation among given windows (experiment C).
