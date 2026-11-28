@@ -51,6 +51,28 @@ Pilot fits that fell back to equal steps: 5 of 18000.  Median time of the design
 | stored run | repeated as | largest relative change of any mean-square error or ratio | failed replicates |
 |---|---|---|---|
 | T2 of Phase II (eight systems, seven methods) | `allocation_benchmark_2000_finalcode.json` | 7.5e-06 | 0 |
+| T3 of Phase II (two systems, nine methods) | `allocation_benchmark_costpilot2_finalcode.json` | 1.3e-06 | 0 |
+
+## P3-T5. Frozen local controls, secondary endpoints: region of Theorem B2 and ±1.96 se on thinned trajectories (300 replicates per cell)
+*No theorem covers the region on correlated draws.  Cells: coverage of the end-to-end contrast by the region / joint coverage of all free energies / coverage of ±1.96 se; median width region, asymptotic.  `spectral`: stride with `|λ₂|^stride ≤ 0.01`.*
+
+| cell | thinning by ĝ | by 2ĝ | by 3ĝ | spectral stride |
+|---|---|---|---|---|
+| bottleneck / L / aligned | 1.000 / 0.997 / 0.923; 0.899, 0.376 | 1.000 / 1.000 / 0.967; 1.192, 0.521 | 1.000 / 1.000 / 0.943; 1.446, 0.634 | 1.000 / 1.000 / 0.950; 1.253, 0.553 |
+| bottleneck / L / reversed | 1.000 / 1.000 / 0.940; 0.902, 0.377 | 1.000 / 1.000 / 0.947; 1.216, 0.522 | 1.000 / 0.997 / 0.957; 1.481, 0.637 | 1.000 / 1.000 / 0.953; 1.258, 0.553 |
+| bottleneck / L / flat | 1.000 / 0.997 / 0.923; 0.868, 0.402 | 1.000 / 1.000 / 0.967; 1.144, 0.561 | 1.000 / 1.000 / 0.950; 1.400, 0.683 | 1.000 / 0.997 / 0.953; 1.202, 0.591 |
+| bottleneck / M / aligned | 1.000 / 0.997 / 0.883; 0.957, 0.385 | 1.000 / 1.000 / 0.927; 1.248, 0.537 | 1.000 / 1.000 / 0.960; 1.502, 0.655 | 1.000 / 1.000 / 0.933; 1.692, 0.715 |
+| bottleneck / M / reversed | 1.000 / 0.990 / 0.833; 0.964, 0.385 | 1.000 / 1.000 / 0.917; 1.257, 0.536 | 1.000 / 0.997 / 0.933; 1.508, 0.653 | 1.000 / 1.000 / 0.917; 1.681, 0.714 |
+| bottleneck / M / flat | 0.993 / 0.993 / 0.860; 0.901, 0.401 | 0.997 / 0.997 / 0.933; 1.153, 0.559 | 1.000 / 1.000 / 0.973; 1.380, 0.681 | 1.000 / 1.000 / 0.950; 1.531, 0.750 |
+| widths / L / aligned | 1.000 / 1.000 / 0.933; 0.449, 0.144 | 1.000 / 1.000 / 0.933; 0.610, 0.189 | 1.000 / 1.000 / 0.927; 0.751, 0.224 | 1.000 / 1.000 / 0.930; 0.591, 0.141 |
+| widths / L / reversed | 1.000 / 1.000 / 0.913; 0.589, 0.204 | 1.000 / 0.997 / 0.900; 0.787, 0.285 | 1.000 / 1.000 / 0.940; 0.977, 0.345 | 1.000 / 1.000 / 0.947; 0.838, 0.299 |
+| widths / L / flat | 1.000 / 1.000 / 0.910; 0.455, 0.196 | 1.000 / 1.000 / 0.960; 0.606, 0.273 | 1.000 / 1.000 / 0.970; 0.736, 0.333 | 1.000 / 1.000 / 0.937; 0.640, 0.289 |
+| widths / M / aligned | 1.000 / 1.000 / 0.933; 0.508, 0.173 | 1.000 / 1.000 / 0.950; 0.691, 0.239 | 1.000 / 1.000 / 0.937; 0.839, 0.291 | 1.000 / 1.000 / 0.943; 0.950, 0.299 |
+| widths / M / reversed | 1.000 / 1.000 / 0.867; 0.610, 0.214 | 1.000 / 1.000 / 0.947; 0.815, 0.299 | 1.000 / 0.993 / 0.940; 0.986, 0.364 | 1.000 / 1.000 / 0.950; 1.138, 0.400 |
+| widths / M / flat | 1.000 / 0.997 / 0.850; 0.466, 0.196 | 1.000 / 1.000 / 0.903; 0.615, 0.273 | 1.000 / 1.000 / 0.950; 0.727, 0.333 | 1.000 / 1.000 / 0.953; 0.803, 0.366 |
+| homogeneous / L / aligned | 1.000 / 1.000 / 0.923; 0.548, 0.209 | 1.000 / 1.000 / 0.933; 0.749, 0.291 | 1.000 / 1.000 / 0.940; 0.918, 0.353 | 1.000 / 1.000 / 0.957; 0.778, 0.301 |
+
+Pooled over the cells run: joint coverage of the region ghat 0.998; 2ghat 0.999; 3ghat 0.999; spectral 1.000.  Coverage of ±1.96 se: ghat 0.899; 2ghat 0.937; 3ghat 0.948; spectral 0.944.
 
 ## P3-T7. The composed rare-event certificate: reproduction with independent code (their ladders)
 *Median of certified value / exact probability.  `split`: region on the validation half, plug-in from the pilot (their construction); `8 batches`: region of Theorem B2 on all draws; `asymptotic`: MBAR estimate times exp(1.645 se/p̂), uncertified.  Level 0.05.*

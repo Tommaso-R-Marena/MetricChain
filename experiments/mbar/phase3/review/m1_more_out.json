@@ -1,0 +1,157 @@
+{
+ "a_author": [
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 2319,
+   "fail": 35,
+   "nontrivial": 2319,
+   "notcover": 0,
+   "status": {
+    "OK": 2319
+   },
+   "median_value_over_truth": 3.6852077851722274,
+   "min_value_over_truth": 0.9324127385305445,
+   "wilson95": [
+    0.010871992588075884,
+    0.02091734681414595
+   ]
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 2287,
+   "fail": 54,
+   "nontrivial": 2287,
+   "notcover": 0,
+   "status": {
+    "OK": 2287
+   },
+   "median_value_over_truth": 3.7062542199033994,
+   "min_value_over_truth": 0.9408940666064196,
+   "wilson95": [
+    0.01814172633727792,
+    0.030679457982056946
+   ]
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 366,
+   "fail": 0,
+   "nontrivial": 366,
+   "notcover": 0,
+   "status": {
+    "OK": 366
+   },
+   "median_value_over_truth": 13.424991607813487,
+   "min_value_over_truth": 12.320927014427085
+  }
+ ],
+ "b_referee": [
+  {
+   "n": [
+    800,
+    16
+   ],
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 2405,
+   "ok": 2405,
+   "fail": 44,
+   "rate": 0.018295218295218296,
+   "wilson95": [
+    0.013656643359959334,
+    0.024470230569816703
+   ]
+  },
+  {
+   "n": [
+    780,
+    16
+   ],
+   "bound_factor": 1.01,
+   "bets": [
+    0.9999
+   ],
+   "reps": 1709,
+   "ok": 1709,
+   "fail": 27,
+   "rate": 0.01579871269748391,
+   "wilson95": [
+    0.010880254331331128,
+    0.02288912632826985
+   ]
+  },
+  {
+   "n": [
+    740,
+    16
+   ],
+   "bound_factor": 1.01,
+   "bets": [
+    0.9999
+   ],
+   "reps": 1698,
+   "ok": 1698,
+   "fail": 39,
+   "rate": 0.022968197879858657,
+   "wilson95": [
+    0.016846729101152376,
+    0.031243292907946474
+   ]
+  },
+  {
+   "n": [
+    720,
+    40
+   ],
+   "bound_factor": 1.01,
+   "bets": [
+    0.9999
+   ],
+   "reps": 1697,
+   "ok": 1696,
+   "fail": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0022586465429820153
+   ]
+  }
+ ],
+ "c_product_test_true_ratio": {
+  "max_probability": 0.027882495398416668,
+  "at": {
+   "validation_draws_target": 356,
+   "validation_draws_other": 8,
+   "bound_factor": 1.0
+  },
+  "delta": 0.03
+ },
+ "seconds": 124.35867500305176
+}

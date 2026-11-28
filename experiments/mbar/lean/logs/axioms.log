@@ -48,3 +48,5 @@
 'MBAR.cut_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MBAR.free_energy_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MBAR.contrast_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBAR.Model.joint_evalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBAR.Model.joint_evalue_betting' depends on axioms: [propext, Classical.choice, Quot.sound]

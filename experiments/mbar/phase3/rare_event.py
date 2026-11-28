@@ -200,7 +200,34 @@ def product_bound(nv, z_event, z_off, event, B, delta, bets=None):
     return float(np.exp(b))
 
 
-def certify(model, idx_by_state, alpha_f=0.02, delta=0.03, region="LR2val", k=0, bound_factor=4.0):
+def product_bound_mass(nv, z_event, event, B, delta, bets=None):
+    """The product test with the summand  zbar_tau = U 1_A - tau  (Proposition E5 of MATHEMATICS_PHASE3.md):
+    because E_m[p_k/m] = 1 exactly, a draw outside the event contributes the constant -tau, and only the
+    upper envelope ON the event is needed.  Same hypotheses as product_bound; B >= sup_A U."""
+    target = np.log(1.0 / delta)
+    bets = BETS if bets is None else bets
+    ne, n_off = nv[event], float(nv[~event].sum())
+    ue = z_event[event]
+
+    def logwealth(tau):
+        lw = np.array([ne @ np.log1p(-(b / B) * (ue - tau)) + n_off * np.log1p((b / B) * tau) for b in bets])
+        return logsumexp(lw) - np.log(len(bets))
+
+    if logwealth(1.0) < target:
+        return 1.0
+    a, b = -40.0, 0.0
+    if logwealth(np.exp(a)) >= target:
+        return float(np.exp(a))
+    for _ in range(80):
+        mid = 0.5 * (a + b)
+        if logwealth(np.exp(mid)) >= target:
+            b = mid
+        else:
+            a = mid
+    return float(np.exp(b))
+
+
+def certify(model, idx_by_state, alpha_f=0.02, delta=0.03, region="LR2val", k=0, bound_factor=4.0, mass=False, bets=None):
     """Upper confidence bound for P_k(event) at level alpha_f + delta (Theorem M1(c), Gamma = 1, no
     measured averages, all states pooled).  idx_by_state[j]: the draws of state j (grid indices) in the
     order drawn; the first half of each is the pilot, the second half the validation part.
@@ -244,7 +271,8 @@ def certify(model, idx_by_state, alpha_f=0.02, delta=0.03, region="LR2val", k=0,
     out["B"] = B
     if float(np.max(U[A])) > B:
         return dict(out, status="ABSTAIN_BOUND")
-    out["value"] = product_bound(val.sum(axis=0).astype(float), U, L, A, B, delta)
+    nv = val.sum(axis=0).astype(float)
+    out["value"] = product_bound_mass(nv, U, A, B, delta, bets) if mass else product_bound(nv, U, L, A, B, delta, bets)
     return out
 
 

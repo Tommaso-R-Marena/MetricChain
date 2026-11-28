@@ -1,0 +1,10 @@
+a. author's certify, model F n=[800,16], bet 0.999/B, bound_factor 1.05, LR8all: 2319 replicates, failures 35: 0.0151, 95% interval [0.0109, 0.0209]; region misses truth 0; {'OK': 2319}
+a. author's certify, model F n=[800,16], bet 0.999/B, bound_factor 1.05, LR2val: 2287 replicates, failures 54: 0.0236, 95% interval [0.0181, 0.0307]; region misses truth 0; {'OK': 2287}
+a. the same design with the author's DEFAULT parameters, LR8all: 366 replicates, failures 0, min value/truth 12.320927014427085
+b. referee's implementation, model F n=[800, 16], bound_factor 1.05, bet [0.999]/B: 2405 replicates (OK 2405), failures 44: 0.0183, 95% interval [0.0137, 0.0245]
+b. referee's implementation, model F n=[780, 16], bound_factor 1.01, bet [0.9999]/B: 1709 replicates (OK 1709), failures 27: 0.0158, 95% interval [0.0109, 0.0229]
+b. referee's implementation, model F n=[740, 16], bound_factor 1.01, bet [0.9999]/B: 1698 replicates (OK 1698), failures 39: 0.0230, 95% interval [0.0168, 0.0312]
+b. referee's implementation, model F n=[720, 40], bound_factor 1.01, bet [0.9999]/B: 1697 replicates (OK 1696), failures 0: 0.0000, 95% interval [0.0000, 0.0023]
+c. product test with the TRUE ratio, one bet, model F, exact binomial computation over validation sizes 300..458: max P(wealth at the true probability >= 1/delta) = 0.0279 at {'validation_draws_target': 356, 'validation_draws_other': 8, 'bound_factor': 1.0}  (Markov bound: delta = 0.03)
+done in 124.4 s
+exit 0

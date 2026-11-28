@@ -1,0 +1,11 @@
+D2 (300 instances, half non-reversible): largest relative violation of  W<=member: -1.2e-04 | W_c<=W: 2.6e+02 | convexity of W: -7.0e-07 | joint convexity: -6.7e-03 | G_k psd: 4.6e-16 | monotone: -7.2e-03 | instances whose best combination has a negative weight: 298
+D2(c) budget identity, two independent minimisations on 24 instances: (min_n W - cone value)/cone value in [-1.0e+00, -8.3e-15]
+D3(b) (600 lazy instances): min J/V_c(n/g) = 0.910548 (>= 1 claimed); max J/[(kmax/kmin) V_c(n/g)] = 0.9466 (<= 1 claimed)
+D3(d): thinning by t = ceil(g): loss t*g'/g against weights n/g: sup = 1.9998 (at g = 1.0001); note claims <= coth(1) = 1.3130. sup over g >= 2, 5, 10, 50, 100: [1.6154, 1.431, 1.3719, 1.3248, 1.3189].  Residual inefficiency g' <= 1.3130 (claim correct).
+       table g: (loss, g')  {'1.01': [1.9803, 1.0], '1.2': [1.6944, 1.0167], '1.5': [1.4444, 1.0833], '2.0': [1.25, 1.25], '2.01': [1.6097, 1.0785], '5.5': [1.3609, 1.2474], '10.0': [1.3106, 1.3106], '10.01': [1.3712, 1.2478], '50.5': [1.3188, 1.3059], '150.2': [1.3162, 1.3092]}
+       400 heterogeneous lazy instances (exact): max Var(thinned)/V_c(n/g) = 1.9813; true/reported variance of the thinned estimator in [1.0000, 1.3110]
+D4 (200 random reversible instances, 3 starts each): plain iteration converged in 200, failed in 0 (max 174 iterations, median 10.0); identity (b) J(n,w) = V_c(w) at the fixed point: max rel. error 1.2e-04; distance between fixed points from different starts: 5.0e-12; g(z_w) at the fixed points in [1.194, 265.1]
+D4 'exactly when': weights n/gtilde with gtilde = [204.766, 22.175, 2.804] although g(z_w) = [102.382, 22.453, 2.804] (ratios [2.0, 0.988, 1.0]): true variance J = 6.629330, i.i.d. formula at the effective counts V_c(w) = 6.629330 -> the error bar is exactly right with the WRONG inefficiencies (errors cancel)
+E4(a) (500 chains, g = 1..40): max beta(g)/[0.5 sqrt(J) slem^g] = 0.7234; max pointwise TV/[0.5 slem^g sqrt((1-pi)/pi)] = 1.0000; lazy: max beta(g)/rho^g = 0.8631; exact TV(joint law of n' thinned draws, product law)/[(n'-1) beta(g)]: reversible 1.0000, lazy 1.0000  (all must be <= 1)
+done in 6.9 s
+exit 0

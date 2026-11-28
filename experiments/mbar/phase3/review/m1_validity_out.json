@@ -1,0 +1,619 @@
+{
+ "1_crosscheck": {
+  "samples": 480,
+  "status_mismatches": 0,
+  "both_ok": 287,
+  "nontrivial": 187,
+  "max_abs_log_difference_value_or_B": 4.152891603936837e-07,
+  "seconds_per_pair": 0.018080367147922514
+ },
+ "2_B_depends_on_pilot_only": {
+  "distinct_values_of_B_over_25_validation_redraws": 1
+ },
+ "3_K3_intervals_vs_bruteforce": {
+  "samples": 6,
+  "max_discrepancy_in_grid_steps": 0.8995244653546421,
+  "ends_narrower_than_bruteforce": 0
+ },
+ "4_default": [
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    40,
+    40
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 374,
+   "fail": 0,
+   "nontrivial": 20,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 353,
+    "OK": 21
+   },
+   "median_value_over_truth": 197.69964903318177,
+   "min_value_over_truth": 25.172197075921517
+  },
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    40,
+    40
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 247,
+   "fail": 0,
+   "nontrivial": 13,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 234,
+    "OK": 13
+   },
+   "median_value_over_truth": 102.21113923878295,
+   "min_value_over_truth": 19.64316134304552
+  },
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    200,
+    200
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 269,
+   "fail": 0,
+   "nontrivial": 110,
+   "notcover": 0,
+   "status": {
+    "OK": 110,
+    "ABSTAIN_BOUND": 159
+   },
+   "median_value_over_truth": 10.217934830263989,
+   "min_value_over_truth": 3.137547735419884
+  },
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    200,
+    200
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 169,
+   "fail": 0,
+   "nontrivial": 98,
+   "notcover": 0,
+   "status": {
+    "OK": 98,
+    "ABSTAIN_BOUND": 71
+   },
+   "median_value_over_truth": 9.478218173733637,
+   "min_value_over_truth": 3.377010972285114
+  },
+  {
+   "model": "B: K=3 J=12, weak overlap",
+   "n": [
+    240,
+    240,
+    240
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 102,
+   "fail": 0,
+   "nontrivial": 7,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 95,
+    "OK": 7
+   },
+   "median_value_over_truth": 29.725320397328236,
+   "min_value_over_truth": 7.787258731085517
+  },
+  {
+   "model": "B: K=3 J=12, weak overlap",
+   "n": [
+    240,
+    240,
+    240
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 86,
+   "fail": 0,
+   "nontrivial": 7,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 79,
+    "OK": 7
+   },
+   "median_value_over_truth": 18.033495270964945,
+   "min_value_over_truth": 13.932019168607086
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    16,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 404,
+   "fail": 0,
+   "nontrivial": 25,
+   "notcover": 0,
+   "status": {
+    "OK": 130,
+    "ABSTAIN_BOUND": 274
+   },
+   "median_value_over_truth": 42.62651703834673,
+   "min_value_over_truth": 26.965152711749717
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    16,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 226,
+   "fail": 0,
+   "nontrivial": 77,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 113,
+    "OK": 113
+   },
+   "median_value_over_truth": 41.18186989784938,
+   "min_value_over_truth": 20.287385859801
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    64,
+    64
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 201,
+   "fail": 0,
+   "nontrivial": 186,
+   "notcover": 0,
+   "status": {
+    "OK": 186,
+    "ABSTAIN_BOUND": 15
+   },
+   "median_value_over_truth": 9.33053801081354,
+   "min_value_over_truth": 5.840945980398211
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    64,
+    64
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 149,
+   "fail": 0,
+   "nontrivial": 148,
+   "notcover": 0,
+   "status": {
+    "OK": 148,
+    "ABSTAIN_BOUND": 1
+   },
+   "median_value_over_truth": 8.245000933262407,
+   "min_value_over_truth": 5.1551905274351215
+  },
+  {
+   "model": "D: K=2 J=6, two event points, ratio differs 600-fold",
+   "n": [
+    100,
+    100
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 209,
+   "fail": 0,
+   "nontrivial": 150,
+   "notcover": 1,
+   "status": {
+    "OK": 150,
+    "ABSTAIN_BOUND": 59
+   },
+   "median_value_over_truth": 16.12241426131163,
+   "min_value_over_truth": 8.524897314213076
+  },
+  {
+   "model": "D: K=2 J=6, two event points, ratio differs 600-fold",
+   "n": [
+    100,
+    100
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 152,
+   "fail": 0,
+   "nontrivial": 149,
+   "notcover": 0,
+   "status": {
+    "OK": 149,
+    "ABSTAIN_BOUND": 3
+   },
+   "median_value_over_truth": 14.029833146735939,
+   "min_value_over_truth": 8.180311008553216
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    160,
+    160
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 187,
+   "fail": 0,
+   "nontrivial": 187,
+   "notcover": 0,
+   "status": {
+    "OK": 187
+   },
+   "median_value_over_truth": 15.92212608875292,
+   "min_value_over_truth": 14.610559697347654
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    160,
+    160
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 145,
+   "fail": 0,
+   "nontrivial": 145,
+   "notcover": 0,
+   "status": {
+    "OK": 145
+   },
+   "median_value_over_truth": 15.402434447858267,
+   "min_value_over_truth": 13.915675528410372
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    152,
+    8
+   ],
+   "region": "LR2val",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 182,
+   "fail": 0,
+   "nontrivial": 182,
+   "notcover": 0,
+   "status": {
+    "OK": 182
+   },
+   "median_value_over_truth": 15.561738492824741,
+   "min_value_over_truth": 14.204656186706167
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    152,
+    8
+   ],
+   "region": "LR8all",
+   "bound_factor": 4.0,
+   "bets": "default",
+   "reps": 147,
+   "fail": 0,
+   "nontrivial": 147,
+   "notcover": 0,
+   "status": {
+    "OK": 147
+   },
+   "median_value_over_truth": 15.176810928650687,
+   "min_value_over_truth": 14.033291768229738
+  }
+ ],
+ "5_aggressive": [
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    152,
+    8
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 349,
+   "fail": 0,
+   "nontrivial": 349,
+   "notcover": 0,
+   "status": {
+    "OK": 349
+   },
+   "median_value_over_truth": 2.9115886997452365,
+   "min_value_over_truth": 1.062423467413832
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    152,
+    8
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 258,
+   "fail": 0,
+   "nontrivial": 258,
+   "notcover": 0,
+   "status": {
+    "OK": 258
+   },
+   "median_value_over_truth": 3.2488729385247543,
+   "min_value_over_truth": 1.0350922182700206
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    160,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 347,
+   "fail": 0,
+   "nontrivial": 347,
+   "notcover": 0,
+   "status": {
+    "OK": 347
+   },
+   "median_value_over_truth": 3.237528652123332,
+   "min_value_over_truth": 1.0190947587452313
+  },
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    160,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 268,
+   "fail": 3,
+   "nontrivial": 268,
+   "notcover": 0,
+   "status": {
+    "OK": 268
+   },
+   "median_value_over_truth": 3.147784429835583,
+   "min_value_over_truth": 0.9884180347648669
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    742,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 358,
+   "fail": 0,
+   "nontrivial": 358,
+   "notcover": 0,
+   "status": {
+    "OK": 358
+   },
+   "median_value_over_truth": 3.3264598783418,
+   "min_value_over_truth": 1.0159046290115776
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    742,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 262,
+   "fail": 0,
+   "nontrivial": 262,
+   "notcover": 0,
+   "status": {
+    "OK": 262
+   },
+   "median_value_over_truth": 3.943495252793536,
+   "min_value_over_truth": 1.0086253503949927
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 358,
+   "fail": 5,
+   "nontrivial": 358,
+   "notcover": 0,
+   "status": {
+    "OK": 358
+   },
+   "median_value_over_truth": 3.0916710398151492,
+   "min_value_over_truth": 0.9409912419254439
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    800,
+    16
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 258,
+   "fail": 9,
+   "nontrivial": 258,
+   "notcover": 0,
+   "status": {
+    "OK": 258
+   },
+   "median_value_over_truth": 3.6975297448376736,
+   "min_value_over_truth": 0.9343141869754978
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    64,
+    64
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 638,
+   "fail": 0,
+   "nontrivial": 0,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 638
+   },
+   "median_value_over_truth": null,
+   "min_value_over_truth": null
+  },
+  {
+   "model": "C: K=2 J=4, strong overlap",
+   "n": [
+    64,
+    64
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 400,
+   "fail": 0,
+   "nontrivial": 0,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 400
+   },
+   "median_value_over_truth": null,
+   "min_value_over_truth": null
+  },
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    200,
+    200
+   ],
+   "region": "LR2val",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 613,
+   "fail": 0,
+   "nontrivial": 0,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 613
+   },
+   "median_value_over_truth": null,
+   "min_value_over_truth": null
+  },
+  {
+   "model": "A: K=2 J=10, uneven ratio on the event",
+   "n": [
+    200,
+    200
+   ],
+   "region": "LR8all",
+   "bound_factor": 1.05,
+   "bets": [
+    0.999
+   ],
+   "reps": 382,
+   "fail": 0,
+   "nontrivial": 0,
+   "notcover": 0,
+   "status": {
+    "ABSTAIN_BOUND": 382
+   },
+   "median_value_over_truth": null,
+   "min_value_over_truth": null
+  }
+ ],
+ "5b_referee_implementation": [
+  {
+   "model": "E: K=2 J=3, target dominates the mixture on the event",
+   "n": [
+    152,
+    8
+   ],
+   "reps": 2131,
+   "ok": 2131,
+   "fail": 0,
+   "rate": 0.0,
+   "se": 0.0004692632566870014
+  },
+  {
+   "model": "F: as E with p = 0.01",
+   "n": [
+    742,
+    16
+   ],
+   "reps": 2145,
+   "ok": 2145,
+   "fail": 0,
+   "rate": 0.0,
+   "se": 0.0004662004662004662
+  }
+ ],
+ "seconds": 154.34716653823853
+}

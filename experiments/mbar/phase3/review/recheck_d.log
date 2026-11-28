@@ -1,0 +1,14 @@
+D2 robust (400 instances, half non-reversible): max (W_c - W)/W = 2.7e-01 [violations beyond 1e-8: 1]; max (W - best member)/W = -4.9e-03; convexity defect of W: -3.0e-05.  The normal-equation formula used in the first script: max relative error 2.7e-01 (cond(Sigma) = 2.3e+16), apparent violations of W_c <= W: 1
+D2(c) robust (40 instances): |W(n*) - cone value|/cone value <= 2.3e-04; min over 4000 other allocations of W(n)/cone value = 0.999514 (>= 1 needed)
+D3(b) robust (3000 lazy instances): min J/V_c(n/g) = 1.0000002629, violations 0; with the naive formulas of the first script: min 0.9366, apparent violations 44 (rounding);  max J/[(kmax/kmin) V_c(n/g)] = 0.9988
+D3(d) robust (1000 heterogeneous lazy instances): max Var(MBAR on thinned samples)/V_c(n/g) = 1.9772 (note: at most 1.313); true/reported variance of the thinned estimator in [1.0002, 1.3083]
+D4 robust (150 reversible instances, 2 starts): converged 150; identity (b) at the fixed point: max rel. error 9.4e-15; fixed points from different starts differ by at most 6.8e-14 (log scale)
+D4 'exactly when' (balanced example): inefficiencies used [2.963, 33.848, 9.538], inefficiency of the potential z_w [3.574, 22.608, 9.521], ratio used/true [0.829, 1.497, 1.002]: true variance J = 15.51645811 = i.i.d. formula at the effective counts 15.51645811
+     (same example with only state 1 overestimated by 1.5: true/reported = 0.8735, i.e. error bars too LARGE)
+D1 foundations instance (own code) at s, mid, t: raw [69.0, 183.79, 163.97] (note: 69.0, 183.8, 164.0) | fixed weights s/C [6.15, 8.7, 26.84] (note: 6.15, 8.70, 26.84) | weights n/C [6.15, 7.9, 13.04] (note: 6.15, 7.90, 13.04)
+E2: min over the training fraction of the display (log(1/alpha_f) + D/phi)/(1 - phi), D = (K-1)/2, alpha_f = 0.02, against the criterion (sqrt(log 1/alpha_f) + sqrt(D))^2:
+     K = 2: display minimum 7.883 (= (sqrt(a+D)+sqrt(D))^2 = 7.883, at phi = 0.252) | criterion 7.209
+     K = 3: display minimum 10.345 (= (sqrt(a+D)+sqrt(D))^2 = 10.345, at phi = 0.311) | criterion 8.868
+     K = 7: display minimum 19.019 (= (sqrt(a+D)+sqrt(D))^2 = 19.019, at phi = 0.397) | criterion 13.764
+done in 3.6 s
+exit 0

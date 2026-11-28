@@ -62,3 +62,6 @@ open MBAR MBAR.Model
 #print axioms MBAR.cut_localization
 #print axioms MBAR.free_energy_envelope
 #print axioms MBAR.contrast_composition
+-- Phase III: the joint e-value (Theorem E1 of docs/mbar/phase3/MATHEMATICS_PHASE3.md)
+#print axioms MBAR.Model.joint_evalue
+#print axioms MBAR.Model.joint_evalue_betting

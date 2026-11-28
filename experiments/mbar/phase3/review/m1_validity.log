@@ -1,0 +1,37 @@
+1. author's certify vs referee's independent K=2 implementation on 480 samples: status mismatches 0; both OK 287 (non-trivial 187); max |log value_author - log value_referee| (and B): 4.15e-07; 18.1 ms per pair
+2. pilot fixed, validation half redrawn 25 times, both regions: distinct values of B: 1 (1 = fixed by the pilot)
+3. K=3 (model B), 6 samples: author's interval ends vs brute-force projection of {Phi <= level} on a 500x500 grid: max discrepancy 0.90 grid steps; ends strictly inside the brute-force projection (would be invalid): 0
+4. default parameters (alpha_f = 0.02, delta = 0.03, bound_factor = 4, the author's bets); failure = OK status and value < exact probability
+   A: K=2 J=10, uneven ratio on the event                  n=[40, 40]        LR2val reps  374 | fail   0 | non-trivial   20 | region misses truth   0 | median value/truth 197.7 | min 25.172 | {'ABSTAIN_BOUND': 353, 'OK': 21}
+   A: K=2 J=10, uneven ratio on the event                  n=[40, 40]        LR8all reps  247 | fail   0 | non-trivial   13 | region misses truth   0 | median value/truth 102.21 | min 19.643 | {'ABSTAIN_BOUND': 234, 'OK': 13}
+   A: K=2 J=10, uneven ratio on the event                  n=[200, 200]      LR2val reps  269 | fail   0 | non-trivial  110 | region misses truth   0 | median value/truth 10.22 | min 3.138 | {'OK': 110, 'ABSTAIN_BOUND': 159}
+   A: K=2 J=10, uneven ratio on the event                  n=[200, 200]      LR8all reps  169 | fail   0 | non-trivial   98 | region misses truth   0 | median value/truth 9.48 | min 3.377 | {'OK': 98, 'ABSTAIN_BOUND': 71}
+   B: K=3 J=12, weak overlap                               n=[240, 240, 240] LR2val reps  102 | fail   0 | non-trivial    7 | region misses truth   0 | median value/truth 29.73 | min 7.787 | {'ABSTAIN_BOUND': 95, 'OK': 7}
+   B: K=3 J=12, weak overlap                               n=[240, 240, 240] LR8all reps   86 | fail   0 | non-trivial    7 | region misses truth   0 | median value/truth 18.03 | min 13.932 | {'ABSTAIN_BOUND': 79, 'OK': 7}
+   C: K=2 J=4, strong overlap                              n=[16, 16]        LR2val reps  404 | fail   0 | non-trivial   25 | region misses truth   0 | median value/truth 42.63 | min 26.965 | {'OK': 130, 'ABSTAIN_BOUND': 274}
+   C: K=2 J=4, strong overlap                              n=[16, 16]        LR8all reps  226 | fail   0 | non-trivial   77 | region misses truth   0 | median value/truth 41.18 | min 20.287 | {'ABSTAIN_BOUND': 113, 'OK': 113}
+   C: K=2 J=4, strong overlap                              n=[64, 64]        LR2val reps  201 | fail   0 | non-trivial  186 | region misses truth   0 | median value/truth 9.33 | min 5.841 | {'OK': 186, 'ABSTAIN_BOUND': 15}
+   C: K=2 J=4, strong overlap                              n=[64, 64]        LR8all reps  149 | fail   0 | non-trivial  148 | region misses truth   0 | median value/truth 8.25 | min 5.155 | {'OK': 148, 'ABSTAIN_BOUND': 1}
+   D: K=2 J=6, two event points, ratio differs 600-fold    n=[100, 100]      LR2val reps  209 | fail   0 | non-trivial  150 | region misses truth   1 | median value/truth 16.12 | min 8.525 | {'OK': 150, 'ABSTAIN_BOUND': 59}
+   D: K=2 J=6, two event points, ratio differs 600-fold    n=[100, 100]      LR8all reps  152 | fail   0 | non-trivial  149 | region misses truth   0 | median value/truth 14.03 | min 8.18 | {'OK': 149, 'ABSTAIN_BOUND': 3}
+   E: K=2 J=3, target dominates the mixture on the event   n=[160, 160]      LR2val reps  187 | fail   0 | non-trivial  187 | region misses truth   0 | median value/truth 15.92 | min 14.611 | {'OK': 187}
+   E: K=2 J=3, target dominates the mixture on the event   n=[160, 160]      LR8all reps  145 | fail   0 | non-trivial  145 | region misses truth   0 | median value/truth 15.4 | min 13.916 | {'OK': 145}
+   E: K=2 J=3, target dominates the mixture on the event   n=[152, 8]        LR2val reps  182 | fail   0 | non-trivial  182 | region misses truth   0 | median value/truth 15.56 | min 14.205 | {'OK': 182}
+   E: K=2 J=3, target dominates the mixture on the event   n=[152, 8]        LR8all reps  147 | fail   0 | non-trivial  147 | region misses truth   0 | median value/truth 15.18 | min 14.033 | {'OK': 147}
+5. legal but aggressive parameters: one bet 0.999/B, bound_factor 1.05
+   E: K=2 J=3, target dominates the mixture on the event   n=[152, 8]        LR2val reps  349 | fail   0 (0.0000) | non-trivial  349 | region misses truth   0 | min value/truth 1.062 | {'OK': 349}
+   E: K=2 J=3, target dominates the mixture on the event   n=[152, 8]        LR8all reps  258 | fail   0 (0.0000) | non-trivial  258 | region misses truth   0 | min value/truth 1.035 | {'OK': 258}
+   E: K=2 J=3, target dominates the mixture on the event   n=[160, 16]       LR2val reps  347 | fail   0 (0.0000) | non-trivial  347 | region misses truth   0 | min value/truth 1.019 | {'OK': 347}
+   E: K=2 J=3, target dominates the mixture on the event   n=[160, 16]       LR8all reps  268 | fail   3 (0.0112) | non-trivial  268 | region misses truth   0 | min value/truth 0.988 | {'OK': 268}
+   F: as E with p = 0.01                                   n=[742, 16]       LR2val reps  358 | fail   0 (0.0000) | non-trivial  358 | region misses truth   0 | min value/truth 1.016 | {'OK': 358}
+   F: as E with p = 0.01                                   n=[742, 16]       LR8all reps  262 | fail   0 (0.0000) | non-trivial  262 | region misses truth   0 | min value/truth 1.009 | {'OK': 262}
+   F: as E with p = 0.01                                   n=[800, 16]       LR2val reps  358 | fail   5 (0.0140) | non-trivial  358 | region misses truth   0 | min value/truth 0.941 | {'OK': 358}
+   F: as E with p = 0.01                                   n=[800, 16]       LR8all reps  258 | fail   9 (0.0349) | non-trivial  258 | region misses truth   0 | min value/truth 0.934 | {'OK': 258}
+   C: K=2 J=4, strong overlap                              n=[64, 64]        LR2val reps  638 | fail   0 (0.0000) | non-trivial    0 | region misses truth   0 | min value/truth None | {'ABSTAIN_BOUND': 638}
+   C: K=2 J=4, strong overlap                              n=[64, 64]        LR8all reps  400 | fail   0 (0.0000) | non-trivial    0 | region misses truth   0 | min value/truth None | {'ABSTAIN_BOUND': 400}
+   A: K=2 J=10, uneven ratio on the event                  n=[200, 200]      LR2val reps  613 | fail   0 (0.0000) | non-trivial    0 | region misses truth   0 | min value/truth None | {'ABSTAIN_BOUND': 613}
+   A: K=2 J=10, uneven ratio on the event                  n=[200, 200]      LR8all reps  382 | fail   0 (0.0000) | non-trivial    0 | region misses truth   0 | min value/truth None | {'ABSTAIN_BOUND': 382}
+5b. referee's implementation, aggressive parameters, E: K=2 J=3, target dominates the mixture on the event n=[152, 8]: 2131 replicates, OK 2131, failures 0: rate 0.0000 +- 0.0005 (bound: 0.05; delta alone: 0.03)
+5b. referee's implementation, aggressive parameters, F: as E with p = 0.01 n=[742, 16]: 2145 replicates, OK 2145, failures 0: rate 0.0000 +- 0.0005 (bound: 0.05; delta alone: 0.03)
+done in 154.3 s
+exit 0
