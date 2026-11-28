@@ -263,13 +263,14 @@ def main():
     ap.add_argument("--pilot", type=float, default=0.2)
     ap.add_argument("--procs", type=int, default=3)
     ap.add_argument("--only", default="")
+    ap.add_argument("--seed-base", type=int, default=5150, help="5150 reproduces the stored runs; any other value gives fresh seeds")
     ap.add_argument("--first-run-stream", action="store_true",
                     help="skip the post hoc variants PILOT2C/PILOT2CE so that NEYMAN1 and RESIST see the random "
                          "numbers of the runs made before those variants existed (regression checks)")
     ap.add_argument("--out", default=os.path.join(HERE, "..", "results", "allocation_benchmark.json"))
     a = ap.parse_args()
     syss = systems()
-    report = dict(reps=a.reps, pilot_fraction=a.pilot, seed_base=5150, first_run_stream=bool(a.first_run_stream), systems=[])
+    report = dict(reps=a.reps, pilot_fraction=a.pilot, seed_base=a.seed_base, first_run_stream=bool(a.first_run_stream), systems=[])
     for si, sysm in enumerate(syss):
         if a.only and sysm["name"] not in a.only.split(","):
             continue
@@ -277,7 +278,7 @@ def main():
         prep = prepare(si, B)
         oc = integer_counts(prep["oracle"], B, sysm["cost"])
         with Pool(a.procs, initializer=_init, initargs=({si: oc}, a.first_run_stream)) as pool:
-            rows = pool.map(one_rep, [(si, 5150 + 100000 * si + r, B, a.pilot) for r in range(a.reps)], chunksize=4)
+            rows = pool.map(one_rep, [(si, a.seed_base + 100000 * si + r, B, a.pilot) for r in range(a.reps)], chunksize=4)
         failed = [r for r in rows if "FAILED" in r]
         rows = [r for r in rows if "FAILED" not in r]
         methods = {}
