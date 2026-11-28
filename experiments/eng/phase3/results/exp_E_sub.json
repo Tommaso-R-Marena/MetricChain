@@ -1,0 +1,577 @@
+{
+ "runs": [
+  {
+   "c": 0.0,
+   "reference_umbrella_centre": -180.0,
+   "events": {
+    "eclipsed 0": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      -165.0,
+      20.0
+     ],
+     "states": 17,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 1.5050414156839111e-06,
+     "asymptotic_upper": 2.2823205505328192e-06,
+     "half_width_max": 5.9778862586608295,
+     "certified": [
+      0.0005455018219285646,
+      "certified"
+     ],
+     "certified_over_estimate": 362.4497081900442
+    },
+    "eclipsed 120": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      90.0,
+      100.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      0.018168392029015743,
+      "certified"
+     ],
+     "estimate": 0.00023302811559029396,
+     "asymptotic_upper": 0.00030299343739952685,
+     "half_width_max": 2.073259679384756,
+     "certified": [
+      0.0023401230378582655,
+      "certified"
+     ],
+     "certified_over_estimate": 10.042234740346224
+    },
+    "eclipsed -120": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      145.0,
+      165.0,
+      -165.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 1.4216124297147283e-05,
+     "asymptotic_upper": 1.9755303077413735e-05,
+     "half_width_max": 3.0466533857983755,
+     "certified": [
+      0.0008029645625871121,
+      "certified"
+     ],
+     "certified_over_estimate": 56.48266333379212
+    },
+    "well (15, 105)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      45.0,
+      70.0,
+      90.0,
+      100.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      20.0,
+      120.0
+     ],
+     "states": 18,
+     "full_ladder": [
+      0.3314603591723363,
+      "certified"
+     ],
+     "estimate": 0.005591034564692608,
+     "asymptotic_upper": 0.00802929623959136,
+     "half_width_max": 4.760904665966221,
+     "certified": [
+      0.18508343187779536,
+      "certified"
+     ],
+     "certified_over_estimate": 33.1036107425623
+    },
+    "well (135, 225)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      1.0,
+      "trivial"
+     ],
+     "estimate": 0.8619840656521878,
+     "asymptotic_upper": 0.9112928901220281,
+     "half_width_max": 1.596258968653883,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 1.1601142525104424
+    },
+    "well (-105, -15)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      5.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 18,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 0.13217615050181555,
+     "asymptotic_upper": 0.18896762955273136,
+     "half_width_max": 5.3236578534974335,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 7.5656614011183825
+    }
+   }
+  },
+  {
+   "c": 1.0,
+   "reference_umbrella_centre": -180.0,
+   "events": {
+    "eclipsed 0": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      -165.0,
+      20.0
+     ],
+     "states": 17,
+     "full_ladder": [
+      0.0016566121795049864,
+      "certified"
+     ],
+     "estimate": 2.359577141034498e-06,
+     "asymptotic_upper": 4.618915361077433e-06,
+     "half_width_max": 7.698918761238759,
+     "certified": [
+      0.011776301236933687,
+      "certified"
+     ],
+     "certified_over_estimate": 4990.852399837481
+    },
+    "eclipsed 120": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      90.0,
+      100.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      0.06093557770111478,
+      "certified"
+     ],
+     "estimate": 0.00032830142252000106,
+     "asymptotic_upper": 0.0005222650450752015,
+     "half_width_max": 2.6064306892550166,
+     "certified": [
+      0.008202828719093629,
+      "certified"
+     ],
+     "certified_over_estimate": 24.98566304138962
+    },
+    "eclipsed -120": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      145.0,
+      165.0,
+      -165.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 1.1270987406745306e-05,
+     "asymptotic_upper": 1.7815659348249367e-05,
+     "half_width_max": 2.873282126712016,
+     "certified": [
+      0.0010711234378070018,
+      "certified"
+     ],
+     "certified_over_estimate": 95.0336824230653
+    },
+    "well (15, 105)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      45.0,
+      70.0,
+      90.0,
+      100.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      20.0,
+      120.0
+     ],
+     "states": 18,
+     "full_ladder": [
+      1.0,
+      "trivial"
+     ],
+     "estimate": 0.00941312392464546,
+     "asymptotic_upper": 0.01716444724537881,
+     "half_width_max": 6.221049390901596,
+     "certified": [
+      0.9891180297080354,
+      "certified"
+     ],
+     "certified_over_estimate": 105.07861551873599
+    },
+    "well (135, 225)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      1.0,
+      "trivial"
+     ],
+     "estimate": 0.8576701193311513,
+     "asymptotic_upper": 0.9354911303538571,
+     "half_width_max": 1.9211854741165002,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 1.1659494454346198
+    },
+    "well (-105, -15)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      5.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 18,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 0.13257482475713425,
+     "asymptotic_upper": 0.2285466431632996,
+     "half_width_max": 6.754736217265101,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 7.542910215660586
+    }
+   }
+  },
+  {
+   "c": 3.0,
+   "reference_umbrella_centre": -180.0,
+   "events": {
+    "eclipsed 0": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      -165.0,
+      20.0
+     ],
+     "states": 17,
+     "full_ladder": [
+      0.019648141227868947,
+      "certified"
+     ],
+     "estimate": 2.7006997976075605e-06,
+     "asymptotic_upper": 7.853346105210217e-06,
+     "half_width_max": 10.861742225428982,
+     "certified": [
+      0.5537236593217036,
+      "certified"
+     ],
+     "certified_over_estimate": 205029.6963076847
+    },
+    "eclipsed 120": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      90.0,
+      100.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      0.2565277080656505,
+      "certified"
+     ],
+     "estimate": 0.0001373206056677061,
+     "asymptotic_upper": 0.0002897865151118069,
+     "half_width_max": 3.5005892424728344,
+     "certified": [
+      0.055544733118217386,
+      "certified"
+     ],
+     "certified_over_estimate": 404.48942711938474
+    },
+    "eclipsed -120": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      145.0,
+      165.0,
+      -165.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 1.2119425710961486e-05,
+     "asymptotic_upper": 2.4731808647691686e-05,
+     "half_width_max": 4.0969275163146275,
+     "certified": [
+      0.011020998495012674,
+      "certified"
+     ],
+     "certified_over_estimate": 909.3663972084639
+    },
+    "well (15, 105)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      0.0,
+      5.0,
+      15.0,
+      30.0,
+      45.0,
+      70.0,
+      90.0,
+      100.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      20.0,
+      120.0
+     ],
+     "states": 18,
+     "full_ladder": [
+      1.0,
+      "trivial"
+     ],
+     "estimate": 0.005323883001644478,
+     "asymptotic_upper": 0.014057717742993189,
+     "half_width_max": 8.25099706961431,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 187.83282797370137
+    },
+    "well (135, 225)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      115.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 10,
+     "full_ladder": [
+      1.0,
+      "trivial"
+     ],
+     "estimate": 0.8414810417569918,
+     "asymptotic_upper": 0.9847074306172299,
+     "half_width_max": 3.214131526884935,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 1.1883809026903618
+    },
+    "well (-105, -15)": {
+     "pool_centres": [
+      -180.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      5.0,
+      130.0,
+      145.0,
+      165.0,
+      -165.0,
+      120.0
+     ],
+     "states": 18,
+     "full_ladder": [
+      1.0,
+      "abstain:bound"
+     ],
+     "estimate": 0.1530429345101874,
+     "asymptotic_upper": 0.35857172542611454,
+     "half_width_max": 9.8151937534441,
+     "certified": [
+      1.0,
+      "trivial"
+     ],
+     "certified_over_estimate": 6.534114124252069
+    }
+   }
+  }
+ ]
+}

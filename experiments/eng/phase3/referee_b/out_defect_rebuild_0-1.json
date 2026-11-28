@@ -1,0 +1,26 @@
+{
+ "none (pre-repair)": {
+  "rep3": {
+   "rep": 3,
+   "min_hi": 1.9483486947482709,
+   "max_lo": 9.602877094378115,
+   "lo_gt_hi": false,
+   "nonfinite": 0
+  },
+  "n_lo_gt_hi": 0,
+  "n_min_hi_below_minus1e3": 0,
+  "n_with_nonfinite": 0
+ },
+ "all (= author)": {
+  "rep3": {
+   "rep": 3,
+   "min_hi": 1.9483755601327983,
+   "max_lo": 9.602875526273994,
+   "lo_gt_hi": false,
+   "nonfinite": 0
+  },
+  "n_lo_gt_hi": 0,
+  "n_min_hi_below_minus1e3": 0,
+  "n_with_nonfinite": 0
+ }
+}

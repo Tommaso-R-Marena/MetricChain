@@ -1,0 +1,21 @@
+== stride factor c=0: inefficiency median 1.7 max 7.8; retained validation per umbrella median 251 min 251; half-width median 4.115544312873262 max 4.697394926909215 unbounded 0
+   eclipsed 0        estimate 1.505e-06 (n in event  1066) asym <= 2.282e-06 boot <= 2.256e-06 plug-in test <= 1.905e-06 [certified] certified <= 1.000e+00 [abstain:bound] = x6.64e+05
+   eclipsed 120      estimate 2.330e-04 (n in event  1238) asym <= 3.030e-04 boot <= 3.195e-04 plug-in test <= 2.719e-04 [certified] certified <= 1.817e-02 [certified] = x78
+   eclipsed -120     estimate 1.422e-05 (n in event   589) asym <= 1.976e-05 boot <= 1.994e-05 plug-in test <= 1.708e-05 [certified] certified <= 1.000e+00 [abstain:bound] = x7.03e+04
+   well (15, 105)    estimate 5.591e-03 (n in event  3397) asym <= 8.029e-03 boot <= 8.315e-03 plug-in test <= 6.294e-03 [certified] certified <= 3.315e-01 [certified] = x59.3
+   well (135, 225)   estimate 8.620e-01 (n in event  3242) asym <= 9.113e-01 boot <= 9.016e-01 plug-in test <= 8.771e-01 [certified] certified <= 1.000e+00 [trivial] = x1.16
+   well (-105, -15)  estimate 1.322e-01 (n in event  3494) asym <= 1.890e-01 boot <= 1.901e-01 plug-in test <= 1.485e-01 [certified] certified <= 1.000e+00 [abstain:bound] = x7.57
+== stride factor c=1: inefficiency median 1.7 max 7.8; retained validation per umbrella median 126 min 32; half-width median 4.6282732603622065 max 5.660829362835659 unbounded 0
+   eclipsed 0        estimate 2.360e-06 (n in event   771) asym <= 4.619e-06 boot <= 4.205e-06 plug-in test <= 3.284e-06 [certified] certified <= 1.657e-03 [certified] = x702
+   eclipsed 120      estimate 3.283e-04 (n in event   762) asym <= 5.223e-04 boot <= 4.910e-04 plug-in test <= 4.062e-04 [certified] certified <= 6.094e-02 [certified] = x186
+   eclipsed -120     estimate 1.127e-05 (n in event   201) asym <= 1.782e-05 boot <= 1.697e-05 plug-in test <= 1.524e-05 [certified] certified <= 1.000e+00 [abstain:bound] = x8.87e+04
+   well (15, 105)    estimate 9.413e-03 (n in event  1139) asym <= 1.716e-02 boot <= 1.567e-02 plug-in test <= 1.211e-02 [certified] certified <= 1.000e+00 [trivial] = x106
+   well (135, 225)   estimate 8.577e-01 (n in event  1890) asym <= 9.355e-01 boot <= 9.159e-01 plug-in test <= 8.794e-01 [certified] certified <= 1.000e+00 [trivial] = x1.17
+   well (-105, -15)  estimate 1.326e-01 (n in event  1652) asym <= 2.285e-01 boot <= 2.167e-01 plug-in test <= 1.574e-01 [certified] certified <= 1.000e+00 [abstain:bound] = x7.54
+== stride factor c=3: inefficiency median 1.7 max 7.8; retained validation per umbrella median 46 min 11; half-width median 6.038740412358135 max 7.375352163815338 unbounded 0
+   eclipsed 0        estimate 2.701e-06 (n in event   279) asym <= 7.853e-06 boot <= 6.630e-06 plug-in test <= 4.461e-06 [certified] certified <= 1.965e-02 [certified] = x7.28e+03
+   eclipsed 120      estimate 1.373e-04 (n in event   263) asym <= 2.898e-04 boot <= 2.568e-04 plug-in test <= 2.030e-04 [certified] certified <= 2.565e-01 [certified] = x1.87e+03
+   eclipsed -120     estimate 1.212e-05 (n in event    72) asym <= 2.473e-05 boot <= 2.266e-05 plug-in test <= 1.976e-05 [certified] certified <= 1.000e+00 [abstain:bound] = x8.25e+04
+   well (15, 105)    estimate 5.324e-03 (n in event   418) asym <= 1.406e-02 boot <= 1.136e-02 plug-in test <= 8.141e-03 [certified] certified <= 1.000e+00 [trivial] = x188
+   well (135, 225)   estimate 8.415e-01 (n in event   782) asym <= 9.847e-01 boot <= 9.274e-01 plug-in test <= 8.766e-01 [certified] certified <= 1.000e+00 [trivial] = x1.19
+   well (-105, -15)  estimate 1.530e-01 (n in event   704) asym <= 3.586e-01 boot <= 3.296e-01 plug-in test <= 1.955e-01 [certified] certified <= 1.000e+00 [abstain:bound] = x6.53

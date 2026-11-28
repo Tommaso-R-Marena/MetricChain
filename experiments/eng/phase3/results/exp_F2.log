@@ -1,0 +1,21 @@
+== R10 full N=40000 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -1.28e-07, inside by at most 2.86e-05; seconds per run phase2 0.32 proven 0.07
+   L-all: phase2 x1.4551 (wrong 0.000, unusable 0.00) | proven x1.4551 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.99999, 1.00000]
+   L-mass: phase2 x1.3631 (wrong 0.000, unusable 0.00) | proven x1.3631 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [1.00000, 1.00000]
+== R10 full N=200000 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -2.33e-08, inside by at most 1.41e-02; seconds per run phase2 0.28 proven 0.07
+   L-all: phase2 x1.1867 (wrong 0.000, unusable 0.00) | proven x1.1750 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.98744, 1.00005]
+   L-mass: phase2 x1.1537 (wrong 0.000, unusable 0.00) | proven x1.1405 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.98739, 1.00000]
+== R14 full N=40000 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -4.36e-08, inside by at most 3.11e-05; seconds per run phase2 0.32 proven 0.09
+   L-all: phase2 x1.5348 (wrong 0.000, unusable 0.00) | proven x1.5348 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.99999, 1.00000]
+   L-mass: phase2 x1.4500 (wrong 0.000, unusable 0.00) | proven x1.4500 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [1.00000, 1.00000]
+== R14 full N=200000 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -5.65e-08, inside by at most 1.59e-02; seconds per run phase2 0.38 proven 0.12
+   L-all: phase2 x1.2311 (wrong 0.000, unusable 0.00) | proven x1.2200 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.98535, 1.00000]
+   L-mass: phase2 x1.1961 (wrong 0.000, unusable 0.00) | proven x1.1873 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.98538, 1.00006]
+== R10 full N=2800 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -2.03e-06, inside by at most 1.45e-03; seconds per run phase2 0.41 proven 0.08
+   L-all: phase2 x4.6965 (wrong 0.000, unusable 0.02) | proven x4.6947 (wrong 0.000, unusable 0.02) | certified value proven/phase2 in [0.99954, 0.99991]
+   L-mass: phase2 x3.8242 (wrong 0.000, unusable 0.02) | proven x3.8241 (wrong 0.000, unusable 0.02) | certified value proven/phase2 in [0.99993, 0.99999]
+== R10 gap1 N=2800 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -5.36e-07, inside by at most 1.44e-03; seconds per run phase2 0.32 proven 0.06
+   L-all: phase2 x5.3002 (wrong 0.000, unusable 0.02) | proven x5.2997 (wrong 0.000, unusable 0.02) | certified value proven/phase2 in [0.99949, 0.99994]
+   L-mass: phase2 x4.4167 (wrong 0.000, unusable 0.02) | proven x4.4166 (wrong 0.000, unusable 0.02) | certified value proven/phase2 in [0.99958, 1.00000]
+== R10 gap2 N=2800 reps=60: infinite ends phase2 0 proven 0; proven end outside the Phase II end by at most -2.91e-07, inside by at most 9.09e-04; seconds per run phase2 0.25 proven 0.05
+   L-all: phase2 x5.1059 (wrong 0.000, unusable 0.00) | proven x5.1054 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.99969, 0.99996]
+   L-mass: phase2 x4.3183 (wrong 0.000, unusable 0.00) | proven x4.3182 (wrong 0.000, unusable 0.00) | certified value proven/phase2 in [0.99987, 1.00000]

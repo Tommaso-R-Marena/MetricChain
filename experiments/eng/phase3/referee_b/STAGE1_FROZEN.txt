@@ -1,0 +1,7 @@
+Referee B stage 1 frozen 2026-11-28T20:28Z before opening any author code (multistate.py, phase2_mbar/*.py, test_certinf_multistate.py).
+Self-test output: out_selftest_stage1.json (60 instances, 0 bracket violations vs SLSQP; envelope encloses; certificate 1/200 wrong at delta=0.05).
+9b32cfab4e72acce24d38dbb38db614129ddbbcd916f92ae270a95affbdf50f2  ref_mbar.py
+391a3b93a017281be72c6841bb87f917b6e3b9c18de6fed7f3fa35ac4b60626e  selftest_stage1.py
+
+Post-freeze amendments (made in stage 2, after the author's code had been opened; they concern only the search over the multiplier in the referee's own reference, not the proof of the outer bound nor functions (a)-(d)): reparametrised multiplier search (v_k computed directly), golden-section minimisation of the dual bound, exact line-search improvement of the inner value, and a 'fast' Illinois mode for stage 3. Self-test rerun after the amendments: 0 failures (out_selftest_stage1.json). Final hash:
+1900174d626624a752ad0e6ab0aa41a41e003e83e334b8e244be162e47513f9e  ref_mbar.py

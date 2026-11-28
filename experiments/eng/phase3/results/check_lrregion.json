@@ -1,0 +1,17 @@
+{
+ "ends": 604,
+ "infinite": 0,
+ "violations": 0,
+ "largest_outer_minus_inner": 0.0013645807867206372,
+ "phase2_minus_new_max": 0.39164953643870604,
+ "phase2_tighter": 0,
+ "phase2_infinite_where_new_finite": 0,
+ "referee_compared": 70,
+ "new_minus_referee_max": 0.0,
+ "referee_minus_new_max": 8.027021342615903e-07,
+ "new_below_referee_inner": 0,
+ "seconds_new": 1.213245153427124,
+ "seconds_phase2": 5.891144514083862,
+ "seconds_referee": 78.03958559036255,
+ "referee_loose_case_file": "referee_b/out_loose_case.json"
+}

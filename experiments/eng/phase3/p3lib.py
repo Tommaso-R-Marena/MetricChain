@@ -20,7 +20,11 @@ from scipy.special import logsumexp
 from scipy.stats import beta as _beta
 
 from metricchain_eng.certinf.multistate import (_label_objective, _log_wealth_w, _min_tilted, certify_upper_pooled,
-                                                lr_intervals, weight_envelopes)
+                                                weight_envelopes)
+# The registered experiments A-D, G and the post hoc H, B2 were run with the Phase II interval routine; it is kept
+# under this name in the library so that they can be reproduced (the library's ``lr_intervals`` is now the proven
+# routine of ``lrregion``; pass ``intervals=lrregion.lr_intervals`` to ``prepare`` to use it).
+from metricchain_eng.certinf.multistate import lr_intervals_phase2 as lr_intervals
 
 M = 1000
 SEED = 20261129

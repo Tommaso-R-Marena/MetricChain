@@ -246,3 +246,41 @@ before any result of B or E existed.  Nothing above is changed.
   and the one-sided versions.  **PD7 (added, post hoc)**: on the chains at `c = 0`, ORACLE is wrong for
   `barrier` in more than 15 % of the runs and L-centre in more than 5 %; on independent draws both are
   wrong in at most 5 %; at `c = 1` on the chains both are wrong in at most 10 %.
+
+**2026-11-28, about 23:10 UTC** — after the full results of B and H had been read, and after both referee
+reports; before any run of the experiment added here.
+
+* *Experiment B2 (added, post hoc): nearly broken overlap* (`exp_b2.py`).  PB2 was refuted: on the gap
+  ladders the standard intervals stayed calibrated (4–6 % wrong at `N = 2 800`), and the certificate was
+  usable there, at 5 times the exact value.  So experiment B contains no case in which the guarantee was
+  needed.  B2 looks for one: R10, the target and **one stiff window** at 0.50 (Phase II stiffness; the two
+  states share `8.7·10⁻⁴` of their mass), `N ∈ {2 000, 8 000, 40 000}` split equally, so that the overlap
+  is carried by 0.9, 3.5 and 17 expected draws per state; `barrier`, `Γ = 1`; CP, L-all, L-mass, ORACLE,
+  MBAR-asym, MBAR-boot; 300 repetitions; nothing was computed about this design beyond the overlap.
+  **PB4 (added, post hoc)**: at `N = 2 000` MBAR-asym or MBAR-boot returns a wrong upper limit in more than
+  15 % of the runs; L-all and L-mass return none in any cell, and at `N = 2 000` they are unusable or above
+  CP in more than half of the runs; at `N = 40 000` MBAR-asym is wrong in at most 9 %.  If PB4 fails at
+  `N = 2 000`, the conclusion stands that no case was found in which the guarantee was needed.
+* *Experiment E restarted a second time* (same note, about 23:10 UTC).  The restarted run again produced
+  nothing in 16 minutes; the cause was found: the fitting routine of `p3lib` can spend minutes in its line
+  search when a bootstrap resample brings it to the rounding floor (this costs time, not correctness, and
+  explains the long bootstrap times of experiments A and B).  No result of E was produced or seen.  The
+  script now fits with the Newton iteration of the new module `lrregion`, takes the intervals from that
+  module (`lrregion.lr_intervals`: the same region with proven outer ends; on these data at `c = 0` it
+  returned the same half-widths as the Phase II routine, 1.3 to 4.7, which was seen before this restart),
+  and records two diagnostics: the largest difference between the fits of the two halves, and the regret
+  of the pilot fit.  PE1 and PE2 stay as written.  Known before this restart, from the timing test of the
+  interval routines: at `c = 0` the fits of the first and second halves of the series differ by up to
+  2.4, and the half-widths relative to the first umbrella are 1.3 to 4.7 — so PE1 is no longer a blind
+  prediction.
+
+**2026-11-28, about 23:20 UTC** — after the results of E, B2 and the post hoc arms of D had been read; before
+any run of the arm added here.
+
+* *Experiment E, post hoc arm: a sub-ladder chosen by the pilot* (`exp_e_sub.py`).  On the public data the
+  certificate with all 26 umbrellas is 78 to 7 000 times the estimate or abstains (PE1 held, far beyond
+  its factor 5).  Is that the price of 25 nuisance free energies?  The arm pools, for each event, only the
+  umbrellas on the shorter arc between the event and the densest part of the unbiased ensemble (rule in
+  the script; geometry and pilot only), with the region of that subset.  **Expectation, not a blind
+  prediction**: the certified bound falls by a factor 3 to 30 where the full ladder gave a value, and is
+  still more than 5 times the estimate for every eclipsed region at every stride.

@@ -1,0 +1,210 @@
+{
+ "seed": 20261129,
+ "design": "R10: target + one stiff window at 0.50",
+ "cells": [
+  {
+   "N": 2000,
+   "reps": 300,
+   "truth": 3.7863831553042997e-05,
+   "shared_mass": 0.000868471099808928,
+   "expected_shared_draws_per_state": 0.868471099808928,
+   "half_width_median": 4.702849778932023,
+   "half_width_finite": 1.0,
+   "target_draws_in_overlap_median": 3.5,
+   "runs_without_target_draw_in_overlap": 0.02,
+   "mbar_estimate_over_truth_quantiles": [
+    0.08207243579555423,
+    0.2734276691027434,
+    0.8862478473943418,
+    1.8711533205127704,
+    3.9128656071313053
+   ],
+   "table": {
+    "CP": {
+     "median_ratio": 39.529673405912746,
+     "q90_ratio": 39.529673405912746,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 39.529673405912746,
+     "runs": 300
+    },
+    "L-all": {
+     "median_ratio": 145.95872638065214,
+     "q90_ratio": 850.3911669140917,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 145.95872638065214,
+     "runs": 300
+    },
+    "L-mass": {
+     "median_ratio": 144.70866331370667,
+     "q90_ratio": 844.7096124515335,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 144.70866331370667,
+     "runs": 300
+    },
+    "ORACLE": {
+     "median_ratio": 1.1849875408401127,
+     "q90_ratio": 1.2253163924386612,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 1.1849875408401127,
+     "runs": 300
+    },
+    "MBAR-asym": {
+     "median_ratio": 7.947761104759913,
+     "q90_ratio": 16.833790654796577,
+     "wrong": 0.03666666666666667,
+     "unusable": 0.0,
+     "median_ratio_usable": 7.947761104759913,
+     "runs": 300
+    },
+    "MBAR-boot": {
+     "median_ratio": 2.0447419472372386,
+     "q90_ratio": 9.309333494967836,
+     "wrong": 0.3233333333333333,
+     "unusable": 0.0,
+     "median_ratio_usable": 2.0447419472372386,
+     "runs": 300
+    }
+   }
+  },
+  {
+   "N": 8000,
+   "reps": 300,
+   "truth": 3.7863831553042997e-05,
+   "shared_mass": 0.000868471099808928,
+   "expected_shared_draws_per_state": 3.473884399235712,
+   "half_width_median": 2.5673775220477117,
+   "half_width_finite": 1.0,
+   "target_draws_in_overlap_median": 14.0,
+   "runs_without_target_draw_in_overlap": 0.0,
+   "mbar_estimate_over_truth_quantiles": [
+    0.3034407979212127,
+    0.6322004375004515,
+    0.9069094772664821,
+    1.3470759097490999,
+    2.2547165213175764
+   ],
+   "table": {
+    "CP": {
+     "median_ratio": 9.887969996589826,
+     "q90_ratio": 15.657272535435293,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 9.887969996589826,
+     "runs": 300
+    },
+    "L-all": {
+     "median_ratio": 9.60740225026894,
+     "q90_ratio": 17.589137701556613,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 9.60740225026894,
+     "runs": 300
+    },
+    "L-mass": {
+     "median_ratio": 9.474301263471373,
+     "q90_ratio": 17.195990763961454,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 9.474301263471373,
+     "runs": 300
+    },
+    "ORACLE": {
+     "median_ratio": 1.0890059834190917,
+     "q90_ratio": 1.1060313092346088,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 1.0890059834190917,
+     "runs": 300
+    },
+    "MBAR-asym": {
+     "median_ratio": 2.5115791044254725,
+     "q90_ratio": 4.57007860245327,
+     "wrong": 0.06,
+     "unusable": 0.0,
+     "median_ratio_usable": 2.5115791044254725,
+     "runs": 300
+    },
+    "MBAR-boot": {
+     "median_ratio": 2.1112642690513006,
+     "q90_ratio": 3.8653173572508517,
+     "wrong": 0.10666666666666667,
+     "unusable": 0.0,
+     "median_ratio_usable": 2.1112642690513006,
+     "runs": 300
+    }
+   }
+  },
+  {
+   "N": 40000,
+   "reps": 300,
+   "truth": 3.7863831553042997e-05,
+   "shared_mass": 0.000868471099808928,
+   "expected_shared_draws_per_state": 17.369421996178563,
+   "half_width_median": 1.1370216591332714,
+   "half_width_finite": 1.0,
+   "target_draws_in_overlap_median": 74.0,
+   "runs_without_target_draw_in_overlap": 0.0,
+   "mbar_estimate_over_truth_quantiles": [
+    0.6009354296008056,
+    0.8034853652873718,
+    0.9785832695154568,
+    1.1620701006481222,
+    1.465756111273388
+   ],
+   "table": {
+    "CP": {
+     "median_ratio": 3.1320407396603316,
+     "q90_ratio": 5.119130508586744,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 3.1320407396603316,
+     "runs": 300
+    },
+    "L-all": {
+     "median_ratio": 2.9424007025586287,
+     "q90_ratio": 4.655372024272828,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 2.9424007025586287,
+     "runs": 300
+    },
+    "L-mass": {
+     "median_ratio": 2.883168956241763,
+     "q90_ratio": 4.557155635993537,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 2.883168956241763,
+     "runs": 300
+    },
+    "ORACLE": {
+     "median_ratio": 1.038049366632692,
+     "q90_ratio": 1.0462747230385694,
+     "wrong": 0.0,
+     "unusable": 0.0,
+     "median_ratio_usable": 1.038049366632692,
+     "runs": 300
+    },
+    "MBAR-asym": {
+     "median_ratio": 1.510028435776073,
+     "q90_ratio": 2.0929906747074094,
+     "wrong": 0.06,
+     "unusable": 0.0,
+     "median_ratio_usable": 1.510028435776073,
+     "runs": 300
+    },
+    "MBAR-boot": {
+     "median_ratio": 1.4736192550142369,
+     "q90_ratio": 1.9957054067293656,
+     "wrong": 0.08,
+     "unusable": 0.0,
+     "median_ratio_usable": 1.4736192550142369,
+     "runs": 300
+    }
+   }
+  }
+ ]
+}

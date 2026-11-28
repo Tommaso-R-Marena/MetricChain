@@ -8,6 +8,12 @@ enlargement of the envelope).  Also: the exact effect of an energy error shared 
 free-energy difference (Proposition M2).
 
 Written from the mathematics; no code of another division is used or imported.
+
+Phase III (docs/engineering/phase3/VERIFICATION.md) changed four things here after two independent reviews:
+``lr_intervals`` now delegates to ``lrregion`` (proven outer ends; the Phase II routine is kept as
+``lr_intervals_phase2`` so that the registered tables can be reproduced); ``weight_envelopes`` works in logarithms
+(no 0 x inf); ``mbar_fit`` reports a fit that did not converge as not finite; and ``certify_upper_event`` is the
+one-sided product test of Theorem M1''.
 """
 from __future__ import annotations
 
@@ -19,8 +25,9 @@ from scipy.special import logsumexp
 
 from .certify import Bound, _smallest_tau
 
-__all__ = ["kl_bounds", "mbar_fit", "bridge_intervals", "closure", "lr_intervals", "weight_envelopes",
-           "certify_upper_pooled", "shared_error_extremes", "shared_error_bound", "total_variation"]
+__all__ = ["kl_bounds", "mbar_fit", "bridge_intervals", "closure", "lr_intervals", "lr_intervals_phase2",
+           "weight_envelopes", "certify_upper_pooled", "certify_upper_event", "shared_error_extremes",
+           "shared_error_bound", "total_variation"]
 
 BETS = 0.9 * 2.0 ** -np.arange(16)          # the fixed bets of ``certify`` (fractions of 1 / big)
 
@@ -88,6 +95,9 @@ def mbar_fit(logq: np.ndarray, counts, weights=None) -> np.ndarray:
         f[act] = 0.0
         return f
     res = minimize(obj, np.zeros(len(act) - 1), jac=True, method="BFGS", options=dict(gtol=1e-9, maxiter=500))
+    resid = obj(res.x)[1]
+    if not (np.all(np.isfinite(res.x)) and np.all(np.isfinite(resid)) and float(np.max(np.abs(resid))) <= 1e-6):
+        return f                                                   # not converged: nan at every state (Phase III, F5)
     f[act] = np.concatenate([[0.0], res.x])
     return f
 
@@ -197,6 +207,20 @@ def _min_tilted(f, d, lq, ls, s, w, iters=200, tol=1e-11, reach=40.0):
 
 def lr_intervals(logq: np.ndarray, counts, f_ref: np.ndarray, alpha: float, k: int, weights=None):
     """Simultaneous intervals  lo[k, j] <= f*_j - f*_k <= hi[k, j]  for all sampled j, failing with probability at
+    most alpha, from the likelihood-ratio region of the label likelihood with a reference f_ref fixed independently
+    of these draws (counts fixed before the draws; proportions those of these draws).  Every finite end is a proven
+    outer bound of the region: see ``lrregion`` (Lemma F of docs/engineering/phase3/VERIFICATION.md)."""
+    from .lrregion import lr_intervals as _proven
+    return _proven(logq, counts, f_ref, alpha, k, weights)
+
+
+def lr_intervals_phase2(logq: np.ndarray, counts, f_ref: np.ndarray, alpha: float, k: int, weights=None):
+    """THE PHASE II ROUTINE, kept unchanged so that the tables of Phase II and the registered experiments of Phase
+    III can be reproduced.  Its ends were never observed to fail, but they are NOT proven outer bounds (the lower
+    estimate of ``_min_tilted`` rests on an unproven assumption) and they can be far too wide, or infinite, on
+    small or weakly overlapping samples (findings F1 and F2 of the Phase III reviews).  Use ``lr_intervals``.
+
+    Simultaneous intervals  lo[k, j] <= f*_j - f*_k <= hi[k, j]  for all sampled j, failing with probability at
     most alpha, from the likelihood-ratio region of the label likelihood
 
         C = { f : l(f) <= l(f_ref) + ln(1/alpha) / N },    l(f) = (1/N) sum_n ln sum_j s_j e^{f_j} q_j(x_n) - s . f,
@@ -283,28 +307,37 @@ def weight_envelopes(logq: np.ndarray, counts, f0: np.ndarray, k: int, lo: np.nd
 
         L(x) <= lam(x) p_k(x) / m(x)      and      ups(x) p_k(x) / m(x) <= U(x),
 
-    m = sum_j s_j p_j the mixture of the sampled states in the proportions s = counts / sum(counts).  f0 is any
-    centre.  With h = f* - f0:  p_k/m = W0 / sum_j omega_j e^{h_j - h_k},  W0 = e^{f0_k} q_k / sum_j s_j e^{f0_j} q_j
-    and omega_j = s_j e^{f0_j} q_j / sum_r s_r e^{f0_r} q_r.  U <= sup(ups) / s_k always."""
+    m = sum_j s_j p_j the mixture of the sampled states in the proportions s = counts / sum(counts).  Since
+    p_k/m = q_k / sum_j s_j e^{f*_j - f*_k} q_j, the bounds are
+
+        U = ups q_k / sum_j s_j e^{lo[k, j]} q_j ,        L = lam q_k / sum_j s_j e^{hi[k, j]} q_j ,
+
+    which are W0 rho_hi and W0 rho_lo of Theorem M1 for every centre (the centre cancels; ``f0`` is kept in the
+    signature for compatibility and is not used).  Computed in logarithms in one step, so that no product 0 x inf
+    can arise (Phase III, referee B's finding F3).  Unbounded ends are allowed: a term with lo = -inf drops out of
+    U, a term with hi = +inf makes L zero where that state has density.  U <= sup(ups) / s_k always."""
     counts = np.asarray(counts, dtype=float)
     s = counts / counts.sum()
     if not s[k] > 0:
         raise ValueError("the target state must be among the sampled states")
     act = np.flatnonzero(counts > 0)
     kk = int(np.flatnonzero(act == k)[0])
-    la = np.log(s[act]) + f0[act] + np.asarray(logq, dtype=float)[:, act]
-    lom = la - logsumexp(la, axis=1)[:, None]                     # ln omega_j(x)
-    w0 = np.exp(lom[:, kk]) / s[k]
-    d0 = f0[act] - f0[k]
-    hlo, hhi = lo[k, act] - d0, hi[k, act] - d0                   # h_j - h_k lies in [hlo_j, hhi_j]
-    hlo[kk] = hhi[kk] = 0.0
-    dead = np.isneginf(lom)
+    lq = np.asarray(logq, dtype=float)[:, act]
+    a = np.asarray(lo, dtype=float)[k, act].copy()
+    b = np.asarray(hi, dtype=float)[k, act].copy()
+    a[kk] = b[kk] = 0.0
+    base = np.log(s[act])[None, :] + lq                           # ln(s_j q_j(x)); -inf where q_j(x) = 0
+    dead = np.isneginf(base)
     with np.errstate(invalid="ignore"):
-        t_lo = np.where(dead, -np.inf, lom + hhi[None, :])        # terms of 1 / rho_lo
-        t_hi = np.where(dead | np.isneginf(hlo)[None, :], -np.inf, lom + hlo[None, :])   # terms of 1 / rho_hi
-    rho_lo = np.exp(-logsumexp(t_lo, axis=1))
-    rho_hi = np.exp(-logsumexp(t_hi, axis=1))
-    return w0 * rho_lo * lam, w0 * rho_hi * ups
+        t_hi = np.where(dead | np.isneginf(a)[None, :], -np.inf, base + a[None, :])      # terms of 1 / U
+        t_lo = np.where(dead, -np.inf, base + b[None, :])                                 # terms of 1 / L
+    den_hi, den_lo = logsumexp(t_hi, axis=1), logsumexp(t_lo, axis=1)
+    lqk = lq[:, kk]
+    off = np.isneginf(lqk)                                         # q_k(x) = 0: the density ratio is zero there
+    with np.errstate(invalid="ignore", over="ignore"):
+        U = np.where(off, 0.0, np.exp(np.where(off, 0.0, lqk - den_hi)))
+        L = np.where(off | np.isposinf(den_lo), 0.0, np.exp(np.where(off | np.isposinf(den_lo), 0.0, lqk - den_lo)))
+    return L * lam, U * ups
 
 
 def _log_wealth_w(z: np.ndarray, big: float, w: np.ndarray) -> float:
@@ -362,6 +395,52 @@ def certify_upper_pooled(s0: np.ndarray, L: np.ndarray, U: np.ndarray, big: floa
     if tau is None:
         return Bound(hi_end, "trivial", "the draws certify nothing below the upper end of the bracket", n_valid=n_valid)
     return Bound(float(tau), "certified", "", n_valid=n_valid)
+
+
+def certify_upper_event(f: np.ndarray, U0: np.ndarray, big: float, delta: float, lam: float = 1.0, ups: float = 1.0,
+                        weights=None) -> Bound:
+    """The one-sided product test of Theorem M1'' (docs/engineering/phase3/VERIFICATION.md; for lam = ups = 1 it is
+    Proposition E5 of the certified-MBAR division): an upper bound for the largest probability of an event in the
+    density-ratio class [lam, ups] around the target, from a pooled stratified sample that CONTAINS draws of the
+    target state.  Summand
+
+        z_tau(x) = U0(x) f(x) (ups - (ups - lam) tau) - lam tau ,
+
+    f the indicator of the event and U0 >= p_k / m an upper envelope of the target's density ratio to the sampling
+    mixture (``weight_envelopes(...)[1]`` with ups = 1).  Because p_k / m has mean one under the mixture, the draws
+    outside the event need no envelope.  ``big`` must be fixed independently of these draws and must bound
+    ups U0 f over the whole configuration space (the caller abstains otherwise); a drawn value above it voids the
+    statement.  ``weights``: multiplicities when equal draws are stored once."""
+    f, U0 = np.asarray(f, dtype=float), np.asarray(U0, dtype=float)
+    w = np.ones(f.shape) if weights is None else np.asarray(weights, dtype=float)
+    on = f > 0
+    if not (0.0 < delta < 1.0 and math.isfinite(big) and big > 0 and 0.0 < lam <= ups):
+        return Bound(1.0, "void", "the level, the declared bound or the envelope cannot be used")
+    if w.shape != f.shape or np.any(w < 0) or not np.all(np.isfinite(w)) or not np.all((f == 0) | (f == 1)):
+        return Bound(1.0, "void", "the multiplicities or the indicator cannot be used")
+    if not np.all(np.isfinite(U0[on])) or np.any(U0[on] < 0):
+        return Bound(1.0, "void", "a drawn value is not a finite non-negative number")
+    uf = np.where(on, U0, 0.0)
+    if uf.size and ups * float(np.max(uf)) > big * (1 + 1e-12):
+        return Bound(1.0, "void", "a drawn value exceeds the declared bound")
+    target = math.log(1.0 / delta)
+    n_valid = int(round(float(w.sum())))
+
+    def lw(tau):
+        return _log_wealth_w(uf * (ups - (ups - lam) * tau) - lam * tau, big, w)
+
+    if not lw(1.0) >= target:
+        return Bound(1.0, "trivial", "the draws certify nothing below one", n_valid=n_valid)
+    if lw(0.0) >= target:
+        return Bound(0.0, "certified", "", n_valid=n_valid)
+    a, b = 0.0, 1.0
+    for _ in range(60):
+        mid = 0.5 * (a + b)
+        if lw(mid) >= target:
+            b = mid
+        else:
+            a = mid
+    return Bound(float(b), "certified", "", n_valid=n_valid)
 
 
 # ---------------------------------------------------------------------------------------------

@@ -25,7 +25,9 @@ from scipy.special import logsumexp
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p3lib as L  # noqa: E402
-from metricchain_eng.certinf.multistate import certify_upper_pooled, lr_intervals  # noqa: E402
+from metricchain_eng.certinf import lrregion  # noqa: E402
+from metricchain_eng.certinf.lrregion import lr_intervals  # noqa: E402  (proven ends; dated note of 23:10 UTC)
+from metricchain_eng.certinf.multistate import certify_upper_pooled  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "pymbar_umbrella")
@@ -70,11 +72,23 @@ def envelope(x, s, f0, a, b, centres, spring):
     return -lden, np.exp(-logsumexp(lom + b, axis=1)), np.exp(-logsumexp(lom + a, axis=1))
 
 
+def fit_newton(lq, n, f_init=None):
+    """The multistate fit by the Newton iteration of ``lrregion`` (it stops cleanly at the rounding floor, where
+    ``p3lib.fit`` can spend minutes in its line search); f[0] = 0."""
+    n = np.asarray(n, dtype=float)
+    s = n / n.sum()
+    y0 = np.zeros(len(n)) if f_init is None else np.asarray(f_init, dtype=float)
+    y, _, _, _, ok = lrregion._newton(y0, s, lq, np.log(s), s, np.full(len(lq), 1.0 / len(lq)), int(np.argmax(s)))
+    if not ok:
+        y = L.fit(lq, n, np.ones(len(lq)), f_init)
+    return y - y[0]
+
+
 def estimates(rng, lq, n, fv, boot=200):
     """Multistate estimate of the event probabilities under the unsampled target, standard error of the logarithm
     (target and event as two unsampled states), and the bootstrap 95th percentile."""
     def point(lq_, n_, f_, f_init=None):
-        fh = L.fit(lq_, n_, np.ones(len(lq_)), f_init)
+        fh = fit_newton(lq_, n_, f_init)
         lse = logsumexp(np.log(n_) + fh + lq_, axis=1)
         w = np.exp(-(lse - lse.min()))
         return fh, lse, w, (f_ * w[:, None]).sum(axis=0) / w.sum()
@@ -135,7 +149,13 @@ def run(c, centres, spring, chi, rng):
 
     ok = bool(np.all(n_p > 0) and np.all(n_v > 0))
     if ok:
-        f0 = L.fit(lqp, n_p, np.ones(len(xp)))
+        f0 = fit_newton(lqp, n_p)
+        fval = fit_newton(lqv, n_v, f0)                       # diagnostic only: do the two halves agree?
+        out["pilot_minus_validation_fit_max"] = float(np.max(np.abs((f0 - f0[0]) - (fval - fval[0]))))
+        reg = lrregion.Region(lqv, n_v, f0, L.ALPHA_F)
+        if reg.usable:                                         # N (l(pilot fit) - l(validation fit)): the regret
+            out["regret_of_the_pilot_fit"] = float(reg.gap * n_v.sum() - math.log(1.0 / L.ALPHA_F))
+            out["regret_expected_for_independent_draws"] = 0.5 * (Kst - 1) * (1.0 + float(n_v.sum() / n_p.sum()))
         t0 = time.time()
         lr_v = lr_intervals(lqv, n_v, f0, L.ALPHA_F, 0)
         out["seconds_region_validation"] = time.time() - t0

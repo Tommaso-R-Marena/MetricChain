@@ -1,0 +1,7 @@
+== N=2000 reps=300 expected shared draws per state 0.9; half-width median 4.702849778932023 (finite in 1.00); runs without a target draw in the overlap 0.02; MBAR estimate / truth quantiles [0.082 0.273 0.886 1.871 3.913]
+   CP x39.53 q90 x39.5 w0.000 u0.00 | L-all x146 q90 x850 w0.000 u0.00 | L-mass x144.7 q90 x845 w0.000 u0.00 | ORACLE x1.185 q90 x1.23 w0.000 u0.00 | MBAR-asym x7.948 q90 x16.8 w0.037 u0.00 | MBAR-boot x2.045 q90 x9.31 w0.323 u0.00
+== N=8000 reps=300 expected shared draws per state 3.5; half-width median 2.5673775220477117 (finite in 1.00); runs without a target draw in the overlap 0.00; MBAR estimate / truth quantiles [0.303 0.632 0.907 1.347 2.255]
+   CP x9.888 q90 x15.7 w0.000 u0.00 | L-all x9.607 q90 x17.6 w0.000 u0.00 | L-mass x9.474 q90 x17.2 w0.000 u0.00 | ORACLE x1.089 q90 x1.11 w0.000 u0.00 | MBAR-asym x2.512 q90 x4.57 w0.060 u0.00 | MBAR-boot x2.111 q90 x3.87 w0.107 u0.00
+== N=40000 reps=300 expected shared draws per state 17.4; half-width median 1.1370216591332714 (finite in 1.00); runs without a target draw in the overlap 0.00; MBAR estimate / truth quantiles [0.601 0.803 0.979 1.162 1.466]
+   CP x3.132 q90 x5.12 w0.000 u0.00 | L-all x2.942 q90 x4.66 w0.000 u0.00 | L-mass x2.883 q90 x4.56 w0.000 u0.00 | ORACLE x1.038 q90 x1.05 w0.000 u0.00 | MBAR-asym x1.51 q90 x2.09 w0.060 u0.00 | MBAR-boot x1.474 q90 x2 w0.080 u0.00
+total 187 s

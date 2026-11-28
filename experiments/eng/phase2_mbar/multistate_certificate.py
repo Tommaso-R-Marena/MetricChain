@@ -27,8 +27,11 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import numpy as np
 
-from metricchain_eng.certinf.multistate import (bridge_intervals, certify_upper_pooled, closure, kl_bounds, lr_intervals,
-                                                mbar_fit, weight_envelopes)
+from metricchain_eng.certinf.multistate import (bridge_intervals, certify_upper_pooled, closure, kl_bounds, mbar_fit,
+                                                weight_envelopes)
+# Phase III: the tables of this script were produced with the Phase II interval routine, which the library keeps
+# under this name; the library's ``lr_intervals`` is now the proven routine (docs/engineering/phase3/VERIFICATION.md).
+from metricchain_eng.certinf.multistate import lr_intervals_phase2 as lr_intervals
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 M = 1000
@@ -367,7 +370,9 @@ def main():
         names = ("P-sel(check)", "L-all", "L-sel", "L-pilot")
         print(f"{'model':5s} {'obs':8s} {'G':>3s} {'N':>7s} {'truth':>10s} | " + " | ".join(f"{m:>26s}" for m in names))
         for r in res:
-            row = [f"x{q['median_ratio']:9.3f} +{q['median_excess']:8.2e} w{q['wrong']} a{q['abstain']}" for q in (r["summary"][m] for m in names)]
+            # Phase III (referee B, F4): runs with status "void" are now shown; they are excluded from the medians
+            row = [f"x{q['median_ratio']:9.3f} +{q['median_excess']:8.2e} w{q['wrong']} a{q['abstain']}" + (f" v{q['void']}" if q.get("void") else "")
+                   for q in (r["summary"][m] for m in names)]
             print(f"{r['model']:5s} {r['observable']:8s} {r['gamma']:3.0f} {r['N']:7d} {r['truth']:10.3e} | " + " | ".join(row)
                   + f" | lo-width {r['median_width_lo']:.3f}, pilot {r['pilot_choice']}, {r['seconds']} s")
         print(f"largest relative difference of P-sel between the two runs: {worst}")
