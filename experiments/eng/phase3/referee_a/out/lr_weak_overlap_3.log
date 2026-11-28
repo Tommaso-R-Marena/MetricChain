@@ -1,0 +1,8 @@
+1. fixed reference point: search for the largest P(miss)/alpha
+2. reference point = maximum-likelihood point of the same draws
+3. half pilot (reference = fitted point of the pilot), pilot draws reused in the region
+   chain K=4 d=0.1 pilot 5/state, validation 5/state, alpha=0.05: independent pilot 0.00035 (worst pilot outcome 0.00272); pilot reused 0.00948 = 0.19 alpha
+   chain K=4 d=0.1 pilot 5/state, validation 5/state, alpha=0.2: independent pilot 0.00671 (worst pilot outcome 0.02589); pilot reused 0.06491 = 0.32 alpha
+   chain K=5 d=0.1 pilot 3/state, validation 3/state, alpha=0.05: independent pilot 0.00034 (worst pilot outcome 0.00265); pilot reused 0.01413 = 0.28 alpha
+   chain K=5 d=0.1 pilot 3/state, validation 3/state, alpha=0.2: independent pilot 0.00681 (worst pilot outcome 0.01919); pilot reused 0.09323 = 0.47 alpha
+done in 28 s -> out/lr_weak_overlap_3.json

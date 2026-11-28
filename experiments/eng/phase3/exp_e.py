@@ -15,6 +15,10 @@ import json
 import math
 import os
 import sys
+import time
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):       # before numpy is imported
+    os.environ.setdefault(_v, "1")
 
 import numpy as np
 from scipy.special import logsumexp
@@ -99,14 +103,14 @@ def estimates(rng, lq, n, fv, boot=200):
 
 def run(c, centres, spring, chi, rng):
     Kst = len(centres)
-    g = [L.stat_ineff(wrap(chi[l] - centres[l])) for l in range(Kst)]
+    # The inefficiency, hence the stride and the number of validation snapshots, comes from the FIRST half of each
+    # series only: the validation counts must be fixed before the validation part is looked at (hypothesis (H1)
+    # of Theorem M1; dated note of 2026-11-28, about 22:50 UTC, in PREDICTIONS.md).
+    half = [len(chi[l]) // 2 for l in range(Kst)]
+    g = [L.stat_ineff(wrap(chi[l][:half[l]] - centres[l])) for l in range(Kst)]
     st = [max(1, math.ceil(c * gl)) for gl in g]
-    pil, val = [], []
-    for l in range(Kst):
-        idx = np.arange(0, len(chi[l]), st[l])
-        h = len(idx) // 2
-        pil.append(chi[l][idx[:h]])
-        val.append(chi[l][idx[h:]])
+    pil = [chi[l][0:half[l]:st[l]] for l in range(Kst)]
+    val = [chi[l][half[l]::st[l]] for l in range(Kst)]
     n_p, n_v = np.array([len(v) for v in pil], dtype=float), np.array([len(v) for v in val], dtype=float)
     xp, xv = np.concatenate(pil), np.concatenate(val)
     lqp, lqv = logq(xp, centres, spring), logq(xv, centres, spring)
@@ -119,7 +123,9 @@ def run(c, centres, spring, chi, rng):
     # standard practice: all retained snapshots, multistate estimate, asymptotic and bootstrap limits
     xa = np.concatenate([np.concatenate([pil[l], val[l]]) for l in range(Kst)])
     fa = np.column_stack([EVENTS[e](xa) for e in names]).astype(float)
+    t0 = time.time()
     fh, p, se, boot = estimates(rng, logq(xa, centres, spring), n_p + n_v, fa)
+    print(f"[c={c:g}] estimates and bootstrap {time.time() - t0:.0f} s; retained {int((n_p + n_v).sum())}", file=sys.stderr, flush=True)
 
     # plug-in product test (not a certificate): the full-data fit used as if it were exact, every snapshot a draw
     sa = (n_p + n_v) / (n_p + n_v).sum()
@@ -130,8 +136,13 @@ def run(c, centres, spring, chi, rng):
     ok = bool(np.all(n_p > 0) and np.all(n_v > 0))
     if ok:
         f0 = L.fit(lqp, n_p, np.ones(len(xp)))
+        t0 = time.time()
         lr_v = lr_intervals(lqv, n_v, f0, L.ALPHA_F, 0)
+        out["seconds_region_validation"] = time.time() - t0
+        print(f"[c={c:g}] region of the validation part {time.time() - t0:.0f} s", file=sys.stderr, flush=True)
+        t0 = time.time()
         lr_p = lr_intervals(lqp, n_p, f0, L.ALPHA_F, 0)
+        print(f"[c={c:g}] region of the pilot part {time.time() - t0:.0f} s", file=sys.stderr, flush=True)
         d0 = f0 - f0[0]
         a_v, b_v, a_p = lr_v[0][0] - d0, lr_v[1][0] - d0, lr_p[0][0] - d0
         a_v[0] = b_v[0] = a_p[0] = 0.0

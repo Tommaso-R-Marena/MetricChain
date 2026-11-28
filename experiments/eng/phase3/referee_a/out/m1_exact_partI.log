@@ -1,0 +1,26 @@
+PART I - the theorem as stated (LR intervals and product test on the SAME validation draws)
+  K2 window on the event, Gamma=1, 0.05+0.05     P(wrong)=0.00000 level=0.10 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.003 P(returned)=0.997 med tau_hat/V+=2.65
+  K2 window on the event, Gamma=1, 0.2+0.2       P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00112 P(abstain)=0.008 P(returned)=0.992 med tau_hat/V+=1.70
+  K2 window on the event, Gamma=3, 0.2+0.2       P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00398 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=2.52
+  K2 window on the bulk, Gamma=1, 0.2+0.2        P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=12.98
+  K2 window on the bulk, tau_lo~V+, bet at cap   P(wrong)=0.08573 level=0.80 ratio=0.107 | P(int. fail)=0.00000 P(abstain)=0.001 P(returned)=0.999 med tau_hat/V+=14.13
+  K2 reference point far (+2.5), centre exact    P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=11.86
+  K2 pilot centre far from the truth (+3)        P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=13.59
+  K2 pilot centre far from the truth (-3)        P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=14.66
+  K2 common observable f = x                     P(wrong)=0.00001 level=0.40 ratio=0.000 | P(int. fail)=0.00002 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=1.73
+  (measured average: V+ by linear programming = 0.123529; min over an eta-grid of the root T(eta) = 0.123636 at eta = -0.1750)
+  K2 Gamma=3, measured average, best eta         P(wrong)=0.00003 level=0.40 ratio=0.000 | P(int. fail)=0.00112 P(abstain)=0.008 P(returned)=0.992 med tau_hat/V+=1.53
+  K2 Gamma=3, measured average, poor eta         P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00112 P(abstain)=0.008 P(returned)=0.992 med tau_hat/V+=3.44
+  K2 nearly disjoint supports                    P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00536 P(abstain)=0.062 P(returned)=0.938 med tau_hat/V+=3.55
+  K2 a state with a zero density                 P(wrong)=0.00004 level=0.40 ratio=0.000 | P(int. fail)=0.00222 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=2.05
+  K2 zero draws of the second state              P(wrong)=0.04607 level=0.40 ratio=0.115 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=8.85
+  K2 target is the second state (k = 1)          P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00398 P(abstain)=0.020 P(returned)=0.980 med tau_hat/V+=1.33
+  K2 unequal counts (70, 10)                     P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=8.38
+  K2 exact free energies (alpha_f = 0)           P(wrong)=0.06010 level=0.30 ratio=0.200 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=1.000 med tau_hat/V+=10.37
+  K3 all states pooled, LR box                   P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.020 P(returned)=0.980 med tau_hat/V+=7.04
+  K3 sub-mixture {0,2}, intervals from all       P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.032 P(returned)=0.968 med tau_hat/V+=8.80
+  K3 third state unsampled                       P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.009 P(returned)=0.991 med tau_hat/V+=4.35
+  K1 single state, tau_lo -> V+, bet -> cap      P(wrong)=0.282430 level=0.282430 ratio=0.999999
+  K2 bridge intervals, 0.2+0.2                   P(wrong)=0.00000 level=0.40 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.467 P(returned)=0.533
+  K2 bridge intervals, bulk window, 0.45+0.45    P(wrong)=0.00000 level=0.90 ratio=0.000 | P(int. fail)=0.00000 P(abstain)=0.000 P(returned)=0.711
+done in 327 s -> out/m1_exact_partI.json

@@ -1,0 +1,11 @@
+1. (i): max relative error 7.31e-16; with q = extremal weight, (q_k/q) g equals the tested function of Theorem 5.4 to 5.6e-17
+2. (ii) validity: 600 random null cases (Psi_k >= 0), exact: E prod <= 1 in all; largest P(reject)/delta = 0.5942
+   state that misses part of negative side: E prod = 0.01384, exact P(reject) = 0.0002 (delta = 0.05)
+   state that misses positive side: E prod = 7.662e+08, exact P(reject) = 1.0000 (delta = 0.05)
+3. (ii) allocation: one product with fixed bets is linear in the allocation to 1.1e-14 (6000 random cases).
+   mean over bets, arbitrary fixed menu of 2-3 joint bets: largest [best mixed allocation] - [best single state] of E ln wealth = +0.06538
+     allocation n_A -> E ln wealth: 0:+1.41055, 1:+1.48452, 2:+1.49320, 3:+1.48566, 4:+1.46069, 5:+1.42782
+   mean over bets, geometric menu 0.9*2^-r/B_j, r=0..3, both states: largest [best mixed allocation] - [best single state] of E ln wealth = +0.00130
+     allocation n_A -> E ln wealth: 0:+0.00906, 1:+0.00927, 2:+0.01021, 3:+0.01072, 4:+0.00943
+4. window with full support and 0.95 of its mass on the event: G'(0) = -E Y = +0.0200 > 0, best bet 2.0791 (not zero), growth/draw 1.13e-02 (target state: 9.22e-03); 95% of its factors are below one
+-> out/m3_checks.json

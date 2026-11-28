@@ -1,0 +1,39 @@
+{
+ "fixed_reference_search": [],
+ "same_draw_reference": [],
+ "pilot_reused": [
+  {
+   "K": 4,
+   "d": 0.1,
+   "n_pilot": 5,
+   "n_val": 5,
+   "alpha_0.05": {
+    "independent_pilot": 0.000348885414616068,
+    "worst_pilot_outcome": 0.002721648051702344,
+    "pilot_reused": 0.009483814317086777
+   },
+   "alpha_0.2": {
+    "independent_pilot": 0.006711974823291266,
+    "worst_pilot_outcome": 0.025888865932050316,
+    "pilot_reused": 0.06491275516815163
+   }
+  },
+  {
+   "K": 5,
+   "d": 0.1,
+   "n_pilot": 3,
+   "n_val": 3,
+   "alpha_0.05": {
+    "independent_pilot": 0.0003432309981313787,
+    "worst_pilot_outcome": 0.002647764732528057,
+    "pilot_reused": 0.014127926200839637
+   },
+   "alpha_0.2": {
+    "independent_pilot": 0.0068069945284299485,
+    "worst_pilot_outcome": 0.0191887122577534,
+    "pilot_reused": 0.09323046240777205
+   }
+  }
+ ],
+ "seconds": 28.072991847991943
+}

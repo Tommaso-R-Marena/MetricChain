@@ -1,0 +1,15 @@
+1. bridge identity: max relative error 1.33e-15 over 2000 random models (all pairs)
+2. Chernoff-Hoeffding interval: exact miss probability <= 2 e^-t in all cases; largest ratio 0.628
+3. three states, all three pairs, closure along paths (exact)
+   ladder_strong      (a off the truth, alpha_f=0.3): P(some edge fails) = 0.00000, P(some closed interval fails) = 0.00000
+   ladder_weak        (a off the truth, alpha_f=0.3): P(some edge fails) = 0.00000, P(some closed interval fails) = 0.00000
+   with_zero_density  (a off the truth, alpha_f=0.3): P(some edge fails) = 0.00000, P(some closed interval fails) = 0.00000
+   18 cases: P(some edge fails) <= alpha_f in all (largest ratio 0.0000); closure never fails when the edges hold
+4. two states, the vector a fitted on the SAME draws (exact)
+   strong_overlap  alpha_f=0.05: fitted a (same draws): P(miss) = 0.00000;  fixed a: 0.00000
+   strong_overlap  alpha_f=0.3: fitted a (same draws): P(miss) = 0.00000;  fixed a: 0.00000
+   strong_overlap  alpha_f=0.9: fitted a (same draws): P(miss) = 0.00004;  fixed a: 0.00002
+   weak_overlap    alpha_f=0.05: fitted a (same draws): P(miss) = 0.00000;  fixed a: 0.00000
+   weak_overlap    alpha_f=0.3: fitted a (same draws): P(miss) = 0.00021;  fixed a: 0.00000
+   weak_overlap    alpha_f=0.9: fitted a (same draws): P(miss) = 0.00355;  fixed a: 0.00009
+-> out/bridge_exact.json

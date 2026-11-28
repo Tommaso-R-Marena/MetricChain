@@ -1,0 +1,40 @@
+== R10 N=40000 reps=200 truth 3.786e-05
+   oracle fractions  0.17 0.00 0.13 0.13 0.11 0.12 0.00 0.07 0.09 0.08 0.08 0.03 0.00
+   adaptive (mean)   0.17 0.00 0.13 0.13 0.11 0.12 0.00 0.07 0.09 0.08 0.08 0.03 0.00
+   cert-aware oracle 0.21 0.00 0.20 0.18 0.16 0.16 0.10 0.00 0.00 0.00 0.00 0.00 0.00
+   cert-aware (mean) 0.21 0.00 0.20 0.18 0.16 0.16 0.10 0.00 0.00 0.00 0.00 0.00 0.00   states 6.0, left ladder only in 1.00 of runs
+   exact variance x N: {'equal13': 82.54912239292531, 'left7': 93.24938498876232, 'oracle': 69.58983151804307, 'cert_oracle': 90.16506744221422}; pool chosen by C-sel: {'all': 73, 'left': 127, 'target': 0}; half-widths {'C-eq': 0.29839744353306097, 'C-geo': 0.25841806639735854, 'C-ada': 0.28446102251987293, 'C-ora': 0.2840186426933249, 'C-cert': 0.252819578158765, 'C-cert-ora': 0.2525685847816388}
+   C-eq   x1.663 q90 x1.909 wrong 0.000 unusable 0.00
+   C-sel  x1.641 q90 x1.862 wrong 0.000 unusable 0.00
+   C-geo  x1.444 q90 x1.628 wrong 0.000 unusable 0.00
+   C-ada  x1.499 q90 x1.670 wrong 0.000 unusable 0.00
+   C-ora  x1.502 q90 x1.709 wrong 0.000 unusable 0.00
+   C-cert x1.443 q90 x1.595 wrong 0.000 unusable 0.00
+   C-cert-ora x1.424 q90 x1.594 wrong 0.000 unusable 0.00
+== R10 N=200000 reps=200 truth 3.786e-05
+   oracle fractions  0.17 0.00 0.13 0.13 0.11 0.12 0.00 0.07 0.09 0.08 0.08 0.03 0.00
+   adaptive (mean)   0.17 0.00 0.13 0.13 0.11 0.12 0.00 0.07 0.09 0.08 0.08 0.03 0.00
+   cert-aware oracle 0.21 0.00 0.20 0.18 0.16 0.16 0.10 0.00 0.00 0.00 0.00 0.00 0.00
+   cert-aware (mean) 0.21 0.00 0.20 0.18 0.16 0.16 0.10 0.00 0.00 0.00 0.00 0.00 0.00   states 6.0, left ladder only in 1.00 of runs
+   exact variance x N: {'equal13': 82.54912239292531, 'left7': 93.24938498876232, 'oracle': 69.58983151804307, 'cert_oracle': 90.16506744221422}; pool chosen by C-sel: {'all': 54, 'left': 146, 'target': 0}; half-widths {'C-eq': 0.1481898502494996, 'C-geo': 0.12422573043349017, 'C-ada': 0.1302828454743592, 'C-ora': 0.1300270500599936, 'C-cert': 0.11754353976839438, 'C-cert-ora': 0.11615530212103531}
+   C-eq   x1.262 q90 x1.328 wrong 0.000 unusable 0.00
+   C-sel  x1.252 q90 x1.313 wrong 0.000 unusable 0.00
+   C-geo  x1.191 q90 x1.248 wrong 0.000 unusable 0.00
+   C-ada  x1.203 q90 x1.248 wrong 0.000 unusable 0.00
+   C-ora  x1.206 q90 x1.252 wrong 0.000 unusable 0.00
+   C-cert x1.176 q90 x1.228 wrong 0.000 unusable 0.00
+   C-cert-ora x1.178 q90 x1.226 wrong 0.000 unusable 0.00
+== R14 N=40000 reps=200 truth 9.435e-07
+   oracle fractions  0.12 0.05 0.12 0.12 0.11 0.10 0.00 0.06 0.08 0.09 0.09 0.05 0.00
+   adaptive (mean)   0.12 0.05 0.12 0.12 0.11 0.10 0.00 0.06 0.08 0.09 0.09 0.05 0.00
+   cert-aware oracle 0.21 0.00 0.22 0.18 0.16 0.14 0.10 0.00 0.00 0.00 0.00 0.00 0.00
+   cert-aware (mean) 0.21 0.00 0.22 0.18 0.16 0.14 0.10 0.00 0.00 0.00 0.00 0.00 0.00   states 6.0, left ladder only in 1.00 of runs
+   exact variance x N: {'equal13': 121.38411435130658, 'left7': 138.90713516798488, 'oracle': 102.92622540967315, 'cert_oracle': 140.33079386550548}; pool chosen by C-sel: {'all': 112, 'left': 88, 'target': 0}; half-widths {'C-eq': 0.3729029290509738, 'C-geo': 0.31763054602860663, 'C-ada': 0.384813686839633, 'C-ora': 0.3795398676227766, 'C-cert': 0.3276232130181933, 'C-cert-ora': 0.331119338567782}
+   C-eq   x1.787 q90 x2.069 wrong 0.000 unusable 0.00
+   C-sel  x1.775 q90 x2.039 wrong 0.000 unusable 0.00
+   C-geo  x1.563 q90 x1.803 wrong 0.000 unusable 0.00
+   C-ada  x1.694 q90 x1.912 wrong 0.000 unusable 0.00
+   C-ora  x1.717 q90 x1.949 wrong 0.000 unusable 0.00
+   C-cert x1.537 q90 x1.716 wrong 0.000 unusable 0.00
+   C-cert-ora x1.564 q90 x1.816 wrong 0.000 unusable 0.00
+total 5840 s

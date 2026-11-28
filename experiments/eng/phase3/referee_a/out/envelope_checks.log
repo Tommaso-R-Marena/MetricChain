@@ -1,0 +1,20 @@
+1. identity (a): max relative error 2.16e-14 (sub-mixtures 1.19e-14); W_k <= 1/s_k violated 0 times
+   proportions of the draws in the sum: pooled mean of W_k g = -0.009091 = E_pk g = -0.009091;  other proportions: -0.087851  (identity lost)
+2. enclosure (b), 6000 random models with zero densities, unbounded sides and unsampled states:
+   max error of W_k = W0*rho: 1.46e-15; violations rho_lo<=rho: 0, rho<=rho_hi: 0, W0*rho_hi<=1/s_k: 0, Remark 4 ratio bound: 0
+4. Remark 3 ('close to one however wide the intervals are' where omega_k ~ 1):
+   omega_k  half-width   rho_lo     rho_hi    (1/omega_k)
+   0.900      0.3     0.96620   1.02661   1.11111
+   0.900      1.0     0.85337   1.06748   1.11111
+   0.900      5.0     0.06353   1.11028   1.11111
+   0.900     10.0     0.00045   1.11111   1.11111
+   0.990      0.3     0.99651   1.00260   1.01010
+   0.990      1.0     0.98311   1.00636   1.01010
+   0.990      5.0     0.40418   1.01003   1.01010
+   0.990     10.0     0.00452   1.01010   1.01010
+   0.999      0.3     0.99965   1.00026   1.00100
+   0.999      1.0     0.99828   1.00063   1.00100
+   0.999      5.0     0.87153   1.00099   1.00100
+   0.999     10.0     0.04343   1.00100   1.00100
+   -> rho_hi <= 1/omega_k whatever the intervals (true); rho_lo -> 0 as the upper ends grow (the remark is false for rho_lo).
+-> out/envelope_checks.json

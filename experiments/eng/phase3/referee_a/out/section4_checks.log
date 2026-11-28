@@ -1,0 +1,28 @@
+tail x > 4.8 sd, target + 5 windows (means 1..5): p_0(A) = 7.943e-07, m(A) = 1.184e-01, sup_A W / avg_A W = 894629.2, E_m|A W^2/(E_m|A W)^2 = 1.94
+    kappa   N needed (expected log-wealth)   pooled draws in A   N_sup      N_var      best bet / cap   needed / max(N_sup, N_var)
+    10.00      2.649e+06                    313705.5         2.65e+06       1.15   1.000            1.00
+     3.00      8.829e+06                   1045689.3         8.83e+06       12.8   1.000            1.00
+     1.00      2.649e+07                   3137074.0         2.65e+07        115   1.000            1.00
+     0.30      8.829e+07                   10456950.0         8.83e+07   1.28e+03   1.000            1.00
+     0.10      2.649e+08                   31371135.5         2.65e+08   1.15e+04   1.000            1.00
+     0.03      8.829e+08                   104573747.5         8.83e+08   1.28e+05   1.000            1.00
+    floor: a certified value below 2 p_0(A) is impossible with fewer than 1.32e+07 validation draws (1568534.5 pooled draws in A)
+thin slice 4.8 < x <= 4.95, the same windows: p_0(A) = 4.228e-07, m(A) = 2.363e-02, sup_A W / avg_A W = 1.4, E_m|A W^2/(E_m|A W)^2 = 1.04
+    kappa   N needed (expected log-wealth)   pooled draws in A   N_sup      N_var      best bet / cap   needed / max(N_sup, N_var)
+    10.00          32.61                         0.8             20.5       3.09   0.980            1.59
+     3.00          122.9                         2.9             68.5       34.3   0.860            1.80
+     1.00          585.2                        13.8              205        309   0.595            1.90
+     0.30           4566                       107.9              685   3.43e+03   0.279            1.33
+     0.10      3.613e+04                       853.8         2.05e+03   3.09e+04   0.111            1.17
+     0.03      3.821e+05                      9029.5         6.85e+03   3.43e+05   0.036            1.11
+    floor: a certified value below 2 p_0(A) is impossible with fewer than 103 validation draws (2.4 pooled draws in A)
+tail x > 4.8 sd, two more windows (means 6, 7): p_0(A) = 7.943e-07, m(A) = 3.378e-01, sup_A W / avg_A W = 1134065.6, E_m|A W^2/(E_m|A W)^2 = 6.81
+    kappa   N needed (expected log-wealth)   pooled draws in A   N_sup      N_var      best bet / cap   needed / max(N_sup, N_var)
+    10.00      1.177e+06                    397667.5         1.18e+06       1.41   1.000            1.00
+     3.00      3.924e+06                   1325559.6         3.92e+06       15.7   1.000            1.00
+     1.00      1.177e+07                   3976688.8         1.18e+07        141   1.000            1.00
+     0.30      3.924e+07                   13255746.8         3.92e+07   1.57e+03   1.000            1.00
+     0.10      1.177e+08                   39768245.2         1.18e+08   1.41e+04   1.000            1.00
+     0.03      3.925e+08                   132572541.7         3.92e+08   1.57e+05   1.000            1.00
+    floor: a certified value below 2 p_0(A) is impossible with fewer than 5.89e+06 validation draws (1988333.3 pooled draws in A)
+-> out/section4_checks.json

@@ -19,8 +19,8 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.stats import beta as _beta
 
-from metricchain_eng.certinf.multistate import (_label_objective, _min_tilted, certify_upper_pooled, lr_intervals,
-                                                weight_envelopes)
+from metricchain_eng.certinf.multistate import (_label_objective, _log_wealth_w, _min_tilted, certify_upper_pooled,
+                                                lr_intervals, weight_envelopes)
 
 M = 1000
 SEED = 20261129
@@ -189,13 +189,13 @@ def oracle_cert(lq, C, f, lam, ups, delta=DELTA_1):
     return b.value, b.status
 
 
-def prepare(lq, Cp, Cv, alpha_f=ALPHA_F, intervals=lr_intervals):
+def prepare(lq, Cp, Cv, alpha_f=ALPHA_F, intervals=lr_intervals, f0=None):
     """Everything of Theorem M1 that does not depend on the event: the pilot's centre, the likelihood-ratio
     intervals of the validation draws (certified) and of the pilot draws (used only to size the declared bound).
     Cp, Cv: counts [state, grid point] of the pilot and validation parts, any allocation."""
     t0 = time.process_time()
     n_p, n_v = Cp.sum(axis=1), Cv.sum(axis=1)
-    f0 = fit(lq, n_p, Cp.sum(axis=0))
+    f0 = fit(lq, n_p, Cp.sum(axis=0)) if f0 is None else np.asarray(f0, dtype=float)   # f0 given: post hoc control only
     use = (n_v > 0) & np.isfinite(f0)
     f0z = np.where(np.isfinite(f0), f0, 0.0)
     pr = dict(lq=lq, Cp=Cp, Cv=Cv, n_p=n_p, n_v=n_v, f0=f0z, use=use, ok=bool(use[0]))
@@ -249,6 +249,88 @@ def evaluate(pr, events, envs, pool=None, delta=DELTA_P, mult=2.0, rehearse=Fals
             b = certify_upper_pooled(f, Lg, Ug, big, 0.0, 1.0, delta, weights=wS)
             out[(e, g)] = (b.value, b.status)
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Post hoc (dated note of 2026-11-28, about 22:50 UTC, in PREDICTIONS.md): the one-sided summand
+# ---------------------------------------------------------------------------------------------
+def certify_upper_mass(f, U0, big, lam, ups, delta, weights):
+    """Product test for an event indicator f with the summand
+
+        z_tau(x) = U0(x) f(x) (ups - (ups - lam) tau) - lam tau .
+
+    Division 9's Proposition E5 (their MATHEMATICS_PHASE3.md), extended to the density-ratio class [lam, ups] around
+    the target (docs/engineering/phase3/VERIFICATION.md, Theorem M1''): the density ratio W of the target to the
+    sampling mixture has mean one under the mixture, so  sum_n E[W f (ups - (ups - lam) tau) - lam tau] = N Psi(tau),
+    the mean of the summand of Theorem M1, and only an UPPER envelope U0 >= W ON THE EVENT is needed.  ``big``: fixed
+    before the draws, a bound of ups U0 f over the whole space (the caller abstains otherwise).  Returns (value,
+    status); the value bounds the largest probability of the event in the class."""
+    f, U0, w = (np.asarray(v, dtype=float) for v in (f, U0, weights))
+    on = f > 0
+    if not (0.0 < delta < 1.0 and math.isfinite(big) and big > 0 and np.all(np.isfinite(U0[on]))):
+        return 1.0, "void"
+    uf = np.where(on, U0 * f, 0.0)
+    if float(np.max(ups * uf)) > big * (1 + 1e-12):
+        return 1.0, "void"
+    target = math.log(1.0 / delta)
+
+    def lw(tau):
+        return _log_wealth_w(uf * (ups - (ups - lam) * tau) - lam * tau, big, w)
+
+    if not lw(1.0) >= target:
+        return 1.0, "trivial"
+    if lw(0.0) >= target:
+        return 0.0, "certified"
+    a, b = 0.0, 1.0
+    for _ in range(60):
+        mid = 0.5 * (a + b)
+        if lw(mid) >= target:
+            b = mid
+        else:
+            a = mid
+    return float(b), "certified"
+
+
+def evaluate_mass(pr, events, envs, delta=DELTA_P, mult=2.0):
+    """``evaluate`` (all states pooled) with the one-sided summand: same pilot centre, same intervals, same declared
+    bound and abstention rule, same bets; only the summand differs, and only the upper envelope on the event enters."""
+    lq = pr["lq"]
+    K = lq.shape[1]
+    keys = [(e, g) for e in range(len(events)) for g in range(len(envs))]
+    if not pr["ok"]:
+        return {q: (1.0, "abstain:target") for q in keys}
+    S = np.flatnonzero(pr["use"])
+    if len(S) == 1:
+        return evaluate(pr, events, envs, delta=delta, mult=mult)
+    wS = pr["Cv"][S].sum(axis=0)
+    f0 = pr["f0"]
+    cS = np.zeros(K)
+    cS[S] = pr["n_v"][S]
+    point = f0[None, :] - f0[:, None]
+    hl = pr["lr_p"][0][0, S] - (f0[S] - f0[0])
+    hl[S == 0] = 0.0
+    c = 2.0 * math.exp(mult * max(0.0, float(np.max(-hl)))) if np.all(np.isfinite(hl)) else 8.0
+    _, U00 = weight_envelopes(lq, cS, f0, 0, point, point, 1.0, 1.0)
+    _, U0 = weight_envelopes(lq, cS, f0, 0, pr["lr_v"][0], pr["lr_v"][1], 1.0, 1.0)
+    out = {}
+    for g, (lam, ups) in enumerate(envs):
+        for e, f in enumerate(events):
+            big = c * ups * float(np.max(U00 * f))
+            on = f > 0
+            if not np.all(np.isfinite(U0[on])) or ups * float(np.max(U0[on] * f[on])) > big:
+                out[(e, g)] = (1.0, "abstain:bound")
+                continue
+            out[(e, g)] = certify_upper_mass(f, U0, big, lam, ups, delta, wS)
+    return out
+
+
+def oracle_cert_mass(lq, C, f, lam, ups, delta=DELTA_1):
+    """``oracle_cert`` with the one-sided summand: exact free energies, exact bound, no pilot."""
+    n = C.sum(axis=1)
+    fstar = -logsumexp(lq, axis=0)
+    point = fstar[None, :] - fstar[:, None]
+    _, W = weight_envelopes(lq, n, fstar, 0, point, point, 1.0, 1.0)
+    return certify_upper_mass(f, W, ups * float(np.max(W * f)), lam, ups, delta, C.sum(axis=0))
 
 
 # ---------------------------------------------------------------------------------------------

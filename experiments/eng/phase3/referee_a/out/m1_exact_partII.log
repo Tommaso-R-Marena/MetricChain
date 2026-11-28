@@ -1,0 +1,34 @@
+PART II - what the proof uses
+  1. reference (theorem as stated; alpha_f = 0.2, delta = 0.3): P(wrong) = 0.08586, P(intervals fail) = 0.00000, P(wrong and intervals hold) = 0.08586, P(abstain) = 0.000
+  2. tau_lo chosen on the validation draws, B = 1.3 x predicted sup and the bet fixed: P(wrong) = 0.08597, of which with valid intervals 0.08597 (<= delta = 0.3); P(tau_lo(data) < V+) = 1.000
+  2. tau_lo chosen on the validation draws, B = 1.0 x predicted sup and the bet fixed: P(wrong) = 0.02735, of which with valid intervals 0.02735 (<= delta = 0.3); P(tau_lo(data) < V+) = 0.504
+  3. centre f0 fitted on the validation draws (region reference fixed): P(wrong) = 0.08586, of which with valid intervals 0.08586 (<= delta = 0.3); P(abstain) = 0.000
+  4. exact free energies, delta = 0.05, target state only, 30 draws:
+     false declared B, envelope checked at the draws only:   P(wrong) = 0.21464
+     B taken from the draws (largest sampled value):         P(wrong) = 0.21464
+     the same false B with the theorem's rule (whole space): P(wrong) = 0.00000, P(abstain) = 1.0000
+  4. exact free energies, delta = 0.05, target + bulk window, 20 + 20 draws:
+     false declared B, envelope checked at the draws only:   P(wrong) = 0.29321
+     B taken from the draws (largest sampled value):         P(wrong) = 0.29321
+     the same false B with the theorem's rule (whole space): P(wrong) = 0.00000, P(abstain) = 1.0000
+  5. bet chosen in hindsight from a grid of 11 (one state, 1500 random models, all tie values of delta): largest P(wrong)/delta = 0.9958 (no excess found; not covered by the proof)
+  6. region centred at the fitted point of the same draws (K = 2): P(intervals fail) = 0.00004 (alpha_f = 0.2; with a fixed reference 0.00000), P(wrong) = 0.08597, P(abstain) = 0.000
+  7. validation counts [30, 4], weights computed with proportions [0.5, 0.5]: P(wrong) = 0.61902   (delta = 0.05, exact free energies)
+  7. validation counts [4, 30], weights computed with proportions [0.5, 0.5]: P(wrong) = 0.00000   (delta = 0.05, exact free energies)
+  7. validation counts [20, 20], weights computed with proportions [0.85, 0.15]: P(wrong) = 0.00000   (delta = 0.05, exact free energies)
+  7. validation counts [20, 20], weights computed with proportions [0.15, 0.85]: P(wrong) = 0.78990   (delta = 0.05, exact free energies)
+  7. validation counts [20, 20], weights computed with proportions [0.5, 0.5]: P(wrong) = 0.00018   (delta = 0.05, exact free energies)
+  8. one state, delta = 0.2824: 12 independent draws P(wrong) = 0.2824; 6 draws each counted twice P(wrong) = 0.5314 (= sqrt(delta) = 0.5314)
+  9. B = 4.0000 x true sup: P(wrong) = 6.235e-16, P(a value is returned) = 9.938e-01, wrong among returned = 0.000   (alpha_f + delta = 0.1)
+  9. B = 2.0000 x true sup: P(wrong) = 9.296e-10, P(a value is returned) = 4.252e-01, wrong among returned = 0.000   (alpha_f + delta = 0.1)
+  9. B = 1.2000 x true sup: P(wrong) = 7.959e-10, P(a value is returned) = 1.759e-03, wrong among returned = 0.000   (alpha_f + delta = 0.1)
+  9. B = 1.0001 x true sup: P(wrong) = 4.212e-11, P(a value is returned) = 1.433e-07, wrong among returned = 0.000   (alpha_f + delta = 0.1)
+  9. B = 0.7000 x true sup: P(wrong) = 0.000e+00, P(a value is returned) = 0.000e+00, wrong among returned = nan   (alpha_f + delta = 0.1)
+  9. B = 0.4000 x true sup: P(wrong) = 0.000e+00, P(a value is returned) = 0.000e+00, wrong among returned = nan   (alpha_f + delta = 0.1)
+  9. B = 0.2000 x true sup: P(wrong) = 0.000e+00, P(a value is returned) = 0.000e+00, wrong among returned = nan   (alpha_f + delta = 0.1)
+  9b. two points, B between the envelope's supremum with 0 and with 1 event draws (0.9501, 0.9549): P(wrong) = 0.00471 <= alpha_f + delta = 0.4; P(a value is returned) = 0.00471; wrong among returned = 1.000; P(intervals fail) = 0.00000
+  10. counts chosen from the data (two stages, exact free energies), 6000 random designs with delta > 0.01:
+      largest P(wrong) = 0.19456 at delta = 0.18804 (ratio 1.035); fixed designs: 0.18775 (all target), 0.06770 (target then window)
+      p_0(A) = 0.1207, p_1(A) = 0.3912, N0 = 5, N1 = 8; rule: take the window in stage 2 iff the number of stage-1 draws in A is in [1]; generic implementation gives 0.19456
+  11. reference, centre and B all taken from the validation draws (K = 2): P(wrong) = 0.08597   (alpha_f + delta = 0.5; reference run of II.1: 0.08586)
+done in 50 s -> out/m1_exact_partII.json

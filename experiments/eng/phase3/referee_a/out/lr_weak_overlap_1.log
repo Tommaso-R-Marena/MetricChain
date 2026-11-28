@@ -1,0 +1,16 @@
+1. fixed reference point: search for the largest P(miss)/alpha
+   chain K=2 d=0.1 n=30/state alpha=0.05: sup found P(miss) = 0.00049 = 0.010 alpha
+   chain K=2 d=0.1 n=30/state alpha=0.20: sup found P(miss) = 0.00700 = 0.035 alpha
+   chain K=2 d=0.1 n=30/state alpha=0.50: sup found P(miss) = 0.05620 = 0.112 alpha
+   chain K=3 d=0.1 n=20/state alpha=0.05: sup found P(miss) = 0.00424 = 0.085 alpha
+   chain K=3 d=0.1 n=20/state alpha=0.20: sup found P(miss) = 0.02518 = 0.126 alpha
+   chain K=3 d=0.1 n=20/state alpha=0.50: sup found P(miss) = 0.10395 = 0.208 alpha
+   chain K=3 d=0.3 n=20/state alpha=0.05: sup found P(miss) = 0.00009 = 0.002 alpha
+   chain K=3 d=0.3 n=20/state alpha=0.20: sup found P(miss) = 0.00366 = 0.018 alpha
+   chain K=3 d=0.3 n=20/state alpha=0.50: sup found P(miss) = 0.03819 = 0.076 alpha
+   chain K=4 d=0.15 n=12/state alpha=0.05: sup found P(miss) = 0.00209 = 0.042 alpha
+   chain K=4 d=0.15 n=12/state alpha=0.20: sup found P(miss) = 0.01803 = 0.090 alpha
+   chain K=4 d=0.15 n=12/state alpha=0.50: sup found P(miss) = 0.08582 = 0.172 alpha
+2. reference point = maximum-likelihood point of the same draws
+3. half pilot (reference = fitted point of the pilot), pilot draws reused in the region
+done in 54 s -> out/lr_weak_overlap_1.json

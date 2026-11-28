@@ -206,3 +206,43 @@ before any of their results was looked at.
   also tighter than on the ladder, so the certificate remains two to four times wider than the standard
   interval in logarithm.  If PG1 holds, the answer to priority 5 is that the *choice of the windows*
   matters far more than the allocation among given windows (experiment C).
+
+**2026-11-28, about 22:50 UTC** — written after (i) the full results of experiments A, C and D had been read,
+(ii) Division 9's Phase III report and its message MBAR-MSG-0004 had been read (its branch at `3d145b3`),
+(iii) the report of referee A (`docs/engineering/phase3/reviews/REFEREE_A_MATHEMATICS.md`) had been received,
+and (iv) a 6-repetition smoke test of `exp_h.py`; before any full run of G, H or the post hoc arms of D, and
+before any result of B or E existed.  Nothing above is changed.
+
+* *Experiment E restarted.*  The first run was stopped after about two hours without any output: it ran
+  with multi-threaded linear algebra on an oversubscribed machine.  No result of it was produced or seen.
+  The script now runs single-threaded and prints its progress, and one thing is changed in the design:
+  the statistical inefficiency — hence the stride and the number of validation snapshots — is estimated
+  from the **first half** of each series only; the pilot is the retained snapshots of the first half, the
+  validation part those of the second half.  (The first version estimated it from the whole series, so the
+  validation counts depended on the validation part.  Referee A's finding F2(b) is that the theorem needs
+  counts fixed given the pilot.)  PE1 and PE2 stay as written.
+* *Experiment G is no longer blind.*  Division 9's own results for its design (medians 1.25, 1.10, 1.30,
+  1.13; its prediction W1 met in three of four cells) were read before G was run, and the smoke test of
+  `exp_h.py` on the same design gave 1.23, 1.11, 1.25, 1.13.  PG1 and PG2 stay as written and are judged as
+  written.
+* *Experiment H (added, post hoc): the one-sided summand* (`exp_h.py`).  Division 9's Proposition E5 — for
+  an event, the draws outside it need no envelope, because the target's density ratio to the sampling
+  mixture has mean one — and its extension to the envelope class (`docs/engineering/phase3/VERIFICATION.md`).
+  Paired with the registered construction on the same draws (same pilot, intervals, declared bound, bets);
+  the Phase II ladder and Division 9's soft design; R10 and R14; `N = 4·10⁴, 2·10⁵`; 300 repetitions; fresh
+  seeds; oracle versions of both summands.  *Expectations, written after the smoke test and therefore not
+  predictions*: on the ladder the new summand removes 8–20 % of the logarithmic excess of L-all for
+  `barrier` (Division 9 reports 1.39, 1.15, 1.49, 1.18 against 1.48, 1.18, 1.57, 1.21), with no wrong bound;
+  less than 10 % on the soft design; nothing material for `right`; the same at `Γ = 3`.
+* *Experiment D, post hoc arms* (`exp_d_posthoc.py`).  PD1 was refuted: with every chain step used, L-all
+  gave no wrong bound for `barrier` in 200 repetitions (4.0 % for `right`), while CP gave 20 % and MBAR-asym
+  43.5 %.  The reading to be tested: the pilot fit, made from correlated draws, lies far from the optimum
+  of the validation part, and this widens the region (median half-width 0.254, against about 0.06 for as
+  many independent draws) — an accident of the construction, not a guarantee.  Division 9 reports the same
+  observation and the same reading, unverified (its S3-C).  Arms, on the D1 chains (regenerated from the
+  same seeds) and on new independent draws with the same counts, at `c = 0` and `c = 1`: `L-centre`, the
+  registered construction with the *exact* free energies as the reference point of the region (no regret,
+  so nothing widens it); `ORACLE`, the product test with the exact free energies (the sign test alone);
+  and the one-sided versions.  **PD7 (added, post hoc)**: on the chains at `c = 0`, ORACLE is wrong for
+  `barrier` in more than 15 % of the runs and L-centre in more than 5 %; on independent draws both are
+  wrong in at most 5 %; at `c = 1` on the chains both are wrong in at most 10 %.

@@ -1,0 +1,25 @@
+1. weak duality: 119037 (point of the region, mu) pairs on 60 random problems, K = 2..4: violations 0
+2. strong duality: |min over mu of the bound - true maximum (SLSQP)| <= 3.02e-10
+3. inexact inner minimisation (Newton stopped at sup-norm of the gradient < tol), reported number minus true maximum:
+      tol      at the optimal mu: min / median        at 1.2 x optimal mu: min / median     share below the true maximum (opt. mu)
+      1e-01   -6.196e-01 / -2.272e-02          -6.846e-01 / -1.716e-02          1.00
+      1e-02   -4.539e-03 / -1.289e-04          +7.635e-03 / +1.692e-02          1.00
+      1e-03   -1.284e-04 / -1.082e-07          +7.743e-03 / +1.803e-02          0.95
+      1e-04   -2.941e-07 / -3.082e-10          +7.743e-03 / +1.803e-02          0.63
+      1e-06   -4.179e-13 / +8.982e-11          +7.743e-03 / +1.803e-02          0.00
+      1e-08   +5.502e-13 / +8.982e-11          +7.743e-03 / +1.803e-02          0.00
+      1e-12   +5.510e-13 / +8.982e-11          +7.743e-03 / +1.803e-02          0.00
+4. repaired bound (tangent cut + residual term) minus true maximum: min over problems / median / cases
+      1e-01   +1.778e-02 / +1.944e-01 / 18
+      1e-02   +6.052e-04 / +7.213e-02 / 60
+      1e-03   +3.069e-06 / +1.569e-03 / 60
+      1e-04   +2.045e-07 / +1.445e-04 / 60
+      1e-06   +5.976e-11 / +4.755e-08 / 60
+      1e-08   +1.441e-11 / +1.072e-09 / 60
+      1e-12   +5.516e-13 / +9.281e-11 / 60
+   example (K=4): true max 2.390072, exact dual bound 2.390072, reported with tol 1e-2: 2.389920
+-> out/duality_checks.json
+
+real	6m13.524s
+user	2m2.836s
+sys	0m0.763s

@@ -1,0 +1,23 @@
+reps 200 steps 1000000 g [ 24.8  52.6  63.4  81.4 101.6 120.5 125.7] g_trap 106.4 g_cp {'D1': 24.632713239154846, 'D2': 105.55021366752426}
+retained validation draws (all states, target) {'c=0': [500003.0, 71429.0], 'c=1': [7997.0, 2858.0], 'c=3': [2691.0, 953.0]} half-widths {'c=0': 0.25418982929082024, 'c=1': 0.46417258726882205, 'c=3': 0.7672450745844746} largest x reached by a trapped chain 0.8535
+  D1 c=0 CP              barrier: x1.26 q90 x1.85 wrong 0.200 unusable 0.00 | right: x1 q90 x1.01 wrong 0.355 unusable 0.00
+  D1 c=0 L-all           barrier: x1.36 q90 x1.78 wrong 0.000 unusable 0.03 | right: x1.06 q90 x1.11 wrong 0.040 unusable 0.00
+  D1 c=0 MBAR-asym       barrier: x1.02 q90 x1.14 wrong 0.435 unusable 0.00 | right: x1.01 q90 x1.04 wrong 0.390 unusable 0.00
+  D1 c=1 CP              barrier: x3.26 q90 x5.32 wrong 0.000 unusable 0.00 | right: x1.01 q90 x1.03 wrong 0.060 unusable 0.00
+  D1 c=1 L-all           barrier: x1.94 q90 x2.42 wrong 0.000 unusable 0.00 | right: x1.15 q90 x1.2 wrong 0.000 unusable 0.00
+  D1 c=1 MBAR-asym       barrier: x1.16 q90 x1.34 wrong 0.020 unusable 0.00 | right: x1.04 q90 x1.07 wrong 0.075 unusable 0.00
+  D1 c=3 CP              barrier: x6.01 q90 x9.65 wrong 0.000 unusable 0.00 | right: x1.02 q90 x1.04 wrong 0.025 unusable 0.00
+  D1 c=3 L-all           barrier: x3.54 q90 x4.52 wrong 0.000 unusable 0.00 | right: x1.31 q90 x1.39 wrong 0.000 unusable 0.00
+  D1 c=3 MBAR-asym       barrier: x1.31 q90 x1.57 wrong 0.055 unusable 0.00 | right: x1.06 q90 x1.11 wrong 0.035 unusable 0.00
+  D2 c=1 CP              barrier: x8.46 q90 x13.8 wrong 0.000 unusable 0.00 | right: x0.00116 q90 x0.00136 wrong 0.960 unusable 0.00
+  D2 c=1 L-all           barrier: x2.99 q90 x3.72 wrong 0.000 unusable 0.01 | right: x0.185 q90 x0.231 wrong 0.995 unusable 0.01
+  D2 c=1 MBAR-asym       barrier: x1.6 q90 x1.85 wrong 0.000 unusable 0.00 | right: x0.00174 q90 x0.009 wrong 0.995 unusable 0.01
+  IID c=0 L-all          barrier: x1.09 q90 x1.11 wrong 0.000 unusable 0.00 | right: x1.03 q90 x1.04 wrong 0.000 unusable 0.00
+  IID c=0 MBAR-asym      barrier: x1.02 q90 x1.03 wrong 0.065 unusable 0.00 | right: x1.01 q90 x1.01 wrong 0.045 unusable 0.00
+  IID c=1 L-all          barrier: x1.9 q90 x2.24 wrong 0.000 unusable 0.00 | right: x1.15 q90 x1.19 wrong 0.000 unusable 0.00
+  IID c=1 MBAR-asym      barrier: x1.16 q90 x1.28 wrong 0.030 unusable 0.00 | right: x1.04 q90 x1.07 wrong 0.030 unusable 0.00
+  IID c=3 L-all          barrier: x3.53 q90 x4.77 wrong 0.000 unusable 0.01 | right: x1.32 q90 x1.4 wrong 0.000 unusable 0.00
+  IID c=3 MBAR-asym      barrier: x1.3 q90 x1.58 wrong 0.040 unusable 0.00 | right: x1.06 q90 x1.11 wrong 0.055 unusable 0.00
+  IIDR c=1 L-all         barrier: x2.88 q90 x3.45 wrong 0.000 unusable 0.01 | right: x0.185 q90 x0.231 wrong 0.995 unusable 0.01
+  IIDR c=1 MBAR-asym     barrier: x1.6 q90 x1.78 wrong 0.000 unusable 0.00 | right: x0.00149 q90 x0.00807 wrong 1.000 unusable 0.00
+total 1224 s

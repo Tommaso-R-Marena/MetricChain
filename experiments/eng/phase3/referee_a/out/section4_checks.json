@@ -1,0 +1,205 @@
+{
+ "configurations": [
+  {
+   "name": "tail x > 4.8 sd, target + 5 windows (means 1..5)",
+   "p_event": 7.943188728777875e-07,
+   "m_event": 0.11843680851714423,
+   "sup_W": 6.000000000000001,
+   "avg_W": 6.706689270192606e-06,
+   "sup_over_avg": 894629.1915843732,
+   "second_moment_ratio": 1.9444232398903154,
+   "rows": [
+    {
+     "kappa": 10.0,
+     "N_needed": 2648716.3666850952,
+     "pooled_draws_in_event": 313705.51313730865,
+     "N_sup": 2648704.981192011,
+     "N_var": 1.1513705499051716,
+     "bet_over_cap": 0.9999989848794258,
+     "needed_over_max_of_terms": 1.0000042985131092
+    },
+    {
+     "kappa": 3.0,
+     "N_needed": 8829090.211294277,
+     "pooled_draws_in_event": 1045689.2667356528,
+     "N_sup": 8829065.695783932,
+     "N_var": 12.793006110057458,
+     "bet_over_cap": 0.999998984879426,
+     "needed_over_max_of_terms": 1.000002776682289
+    },
+    {
+     "kappa": 1.0,
+     "N_needed": 26487322.636209622,
+     "pooled_draws_in_event": 3137073.959196579,
+     "N_sup": 26487239.166046564,
+     "N_var": 115.13705499051713,
+     "bet_over_cap": 0.9999989848794261,
+     "needed_over_max_of_terms": 1.0000031513349705
+    },
+    {
+     "kappa": 0.3,
+     "N_needed": 88291386.26179871,
+     "pooled_draws_in_event": 10456950.008401873,
+     "N_sup": 88290846.31196578,
+     "N_var": 1279.3006110057458,
+     "bet_over_cap": 0.9999989848794262,
+     "needed_over_max_of_terms": 1.0000061155811217
+    },
+    {
+     "kappa": 0.1,
+     "N_needed": 264876569.26338392,
+     "pooled_draws_in_event": 31371135.514525495,
+     "N_sup": 264872581.01459208,
+     "N_var": 11513.705499051712,
+     "bet_over_cap": 0.999998984879426,
+     "needed_over_max_of_terms": 1.0000150572353566
+    },
+    {
+     "kappa": 0.03,
+     "N_needed": 882949725.0256692,
+     "pooled_draws_in_event": 104573747.51313034,
+     "N_sup": 882908652.4737842,
+     "N_var": 127930.0611005746,
+     "bet_over_cap": 0.9999989848794258,
+     "needed_over_max_of_terms": 1.0000465195938106
+    }
+   ],
+   "draws_below_which_factor2_is_impossible": 13243640.622370666,
+   "that_many_pooled_draws_in_event": 1568534.5284615874
+  },
+  {
+   "name": "thin slice 4.8 < x <= 4.95, the same windows",
+   "p_event": 4.227746180706796e-07,
+   "m_event": 0.02363276560736634,
+   "sup_W": 2.4768185553902932e-05,
+   "avg_W": 1.7889341649413246e-05,
+   "sup_over_avg": 1.3845219147410774,
+   "second_moment_ratio": 1.0398910298794444,
+   "rows": [
+    {
+     "kappa": 10.0,
+     "N_needed": 32.60954787158926,
+     "pooled_draws_in_event": 0.7706538014114609,
+     "N_sup": 20.543019623535418,
+     "N_var": 3.085917377388433,
+     "bet_over_cap": 0.979883861696502,
+     "needed_over_max_of_terms": 1.587378509546359
+    },
+    {
+     "kappa": 3.0,
+     "N_needed": 122.9383800157767,
+     "pooled_draws_in_event": 2.905373919062181,
+     "N_sup": 68.4769347309636,
+     "N_var": 34.28797085987148,
+     "bet_over_cap": 0.8598533143810866,
+     "needed_over_max_of_terms": 1.7953253967746157
+    },
+    {
+     "kappa": 1.0,
+     "N_needed": 585.2404996204073,
+     "pooled_draws_in_event": 13.830851551467054,
+     "N_sup": 205.4309778950441,
+     "N_var": 308.5917377388433,
+     "bet_over_cap": 0.594985558249659,
+     "needed_over_max_of_terms": 1.8964879095878058
+    },
+    {
+     "kappa": 0.3,
+     "N_needed": 4565.777259405355,
+     "pooled_draws_in_event": 107.90194378697022,
+     "N_sup": 684.7701289693259,
+     "N_var": 3428.7970859871484,
+     "bet_over_cap": 0.2794715435458665,
+     "needed_over_max_of_terms": 1.3315973925855313
+    },
+    {
+     "kappa": 0.1,
+     "N_needed": 36128.51464745944,
+     "pooled_draws_in_event": 853.8167184057105,
+     "N_sup": 2054.310560610131,
+     "N_var": 30859.17377388433,
+     "bet_over_cap": 0.11071287527256816,
+     "needed_over_max_of_terms": 1.1707544379569383
+    },
+    {
+     "kappa": 0.03,
+     "N_needed": 382074.4586411281,
+     "pooled_draws_in_event": 9029.476125627165,
+     "N_sup": 6847.702071352948,
+     "N_var": 342879.7085987148,
+     "bet_over_cap": 0.0355431094411937,
+     "needed_over_max_of_terms": 1.1143104974120368
+    }
+   ],
+   "draws_below_which_factor2_is_impossible": 102.7155757985987,
+   "that_many_pooled_draws_in_event": 2.427453127073954
+  },
+  {
+   "name": "tail x > 4.8 sd, two more windows (means 6, 7)",
+   "p_event": 7.943188728777875e-07,
+   "m_event": 0.33780363848519873,
+   "sup_W": 2.6666666666665004,
+   "avg_W": 2.351421898354098e-06,
+   "sup_over_avg": 1134065.5917736674,
+   "second_moment_ratio": 6.811033123302567,
+   "rows": [
+    {
+     "kappa": 10.0,
+     "N_needed": 1177214.9741985856,
+     "pooled_draws_in_event": 397667.5015635416,
+     "N_sup": 1177202.2138630426,
+     "N_var": 1.4140334363788138,
+     "bet_over_cap": 0.9999989848794261,
+     "needed_over_max_of_terms": 1.0000108395442964
+    },
+    {
+     "kappa": 3.0,
+     "N_needed": 3924053.5822951603,
+     "pooled_draws_in_event": 1325559.5777101833,
+     "N_sup": 3924029.198125947,
+     "N_var": 15.71148262643126,
+     "bet_over_cap": 0.9999989848794261,
+     "needed_over_max_of_terms": 1.0000062140641628
+    },
+    {
+     "kappa": 1.0,
+     "N_needed": 11772190.661467267,
+     "pooled_draws_in_event": 3976688.8383851214,
+     "N_sup": 11772106.296019958,
+     "N_var": 141.40334363788136,
+     "bet_over_cap": 0.9999989848794258,
+     "needed_over_max_of_terms": 1.000007166555006
+    },
+    {
+     "kappa": 0.3,
+     "N_needed": 39240982.763870806,
+     "pooled_draws_in_event": 13255746.755370528,
+     "N_sup": 39240376.138649,
+     "N_var": 1571.1482626431261,
+     "bet_over_cap": 0.999998984879426,
+     "needed_over_max_of_terms": 1.0000154592101682
+    },
+    {
+     "kappa": 0.1,
+     "N_needed": 117725923.0859503,
+     "pooled_draws_in_event": 39768245.16246267,
+     "N_sup": 117721147.11758912,
+     "N_var": 14140.334363788133,
+     "bet_over_cap": 0.9999989848794261,
+     "needed_over_max_of_terms": 1.0000405701819777
+    },
+    {
+     "kappa": 0.03,
+     "N_needed": 392454451.7188221,
+     "pooled_draws_in_event": 132572541.73033187,
+     "N_sup": 392403845.54387957,
+     "N_var": 157114.82626431264,
+     "bet_over_cap": 0.9999989848794261,
+     "needed_over_max_of_terms": 1.0001289645234552
+    }
+   ],
+   "draws_below_which_factor2_is_impossible": 5886062.498831039,
+   "that_many_pooled_draws_in_event": 1988333.3284564058
+  }
+ ]
+}

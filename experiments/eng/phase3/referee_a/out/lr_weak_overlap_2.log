@@ -1,0 +1,9 @@
+1. fixed reference point: search for the largest P(miss)/alpha
+2. reference point = maximum-likelihood point of the same draws
+   chain K=2 d=0.1 N= 60 (61 pooled outcomes):  a=0.01: 0.0002 (0.02a; chi2 0.002)  a=0.05: 0.0010 (0.02a; chi2 0.014)  a=0.2: 0.0140 (0.07a; chi2 0.073)
+   chain K=3 d=0.1 N= 60 (1891 pooled outcomes):  a=0.01: 0.0010 (0.10a; chi2 0.010)  a=0.05: 0.0124 (0.25a; chi2 0.050)  a=0.2: 0.0851 (0.43a; chi2 0.200)
+   chain K=3 d=0.3 N= 60 (1891 pooled outcomes):  a=0.01: 0.0000 (0.00a; chi2 0.010)  a=0.05: 0.0002 (0.00a; chi2 0.050)  a=0.2: 0.0082 (0.04a; chi2 0.200)
+   chain K=4 d=0.1 N= 60 (39711 pooled outcomes):  a=0.01: 0.0024 (0.24a; chi2 0.027)  a=0.05: 0.0224 (0.45a; chi2 0.112)  a=0.2: 0.1633 (0.82a; chi2 0.359)
+   chain K=4 d=0.3 N= 60 (39711 pooled outcomes):  a=0.01: 0.0000 (0.00a; chi2 0.027)  a=0.05: 0.0005 (0.01a; chi2 0.112)  a=0.2: 0.0154 (0.08a; chi2 0.359)
+3. half pilot (reference = fitted point of the pilot), pilot draws reused in the region
+done in 205 s -> out/lr_weak_overlap_2.json

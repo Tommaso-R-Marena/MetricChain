@@ -1,0 +1,39 @@
+A. fixed reference points
+  168 cases; largest P(miss)/alpha = 0.0964; E T <= 1 in all; enumerated E T equals prod b_j^n_j in all
+B. search over the reference point for the largest P(miss)/alpha
+  K2_M3_overlap        alpha=0.05  sup over refs found: P(miss)=0.00011  = 0.002 alpha
+  K2_M3_overlap        alpha=0.20  sup over refs found: P(miss)=0.00379  = 0.019 alpha
+  K2_M3_overlap        alpha=0.50  sup over refs found: P(miss)=0.04030  = 0.081 alpha
+  K2_M2_binary         alpha=0.05  sup over refs found: P(miss)=0.00001  = 0.000 alpha
+  K2_M2_binary         alpha=0.20  sup over refs found: P(miss)=0.00141  = 0.007 alpha
+  K2_M2_binary         alpha=0.50  sup over refs found: P(miss)=0.01922  = 0.038 alpha
+  K3_M4_ladder         alpha=0.05  sup over refs found: P(miss)=0.00040  = 0.008 alpha
+  K3_M4_ladder         alpha=0.20  sup over refs found: P(miss)=0.00740  = 0.037 alpha
+  K3_M4_ladder         alpha=0.50  sup over refs found: P(miss)=0.05324  = 0.106 alpha
+  K3_M3_ladder_n30     alpha=0.05  sup over refs found: P(miss)=0.00009  = 0.002 alpha
+  K3_M3_ladder_n30     alpha=0.20  sup over refs found: P(miss)=0.00402  = 0.020 alpha
+  K3_M3_ladder_n30     alpha=0.50  sup over refs found: P(miss)=0.04478  = 0.090 alpha
+C. reference point = maximum-likelihood point of the SAME draws
+  K2_M3      K=2 N= 24: P(miss) at alpha=0.01/0.05/0.2 = 0.0000 / 0.0002 / 0.0076
+  K2_M3_n60  K=2 N= 60: P(miss) at alpha=0.01/0.05/0.2 = 0.0000 / 0.0003 / 0.0084
+  K3_M3      K=3 N= 30: P(miss) at alpha=0.01/0.05/0.2 = 0.0000 / 0.0002 / 0.0081
+  K3_M4      K=3 N= 24: P(miss) at alpha=0.01/0.05/0.2 = 0.0000 / 0.0009 / 0.0158
+  K4_M4      K=4 N= 24: P(miss) at alpha=0.01/0.05/0.2 = 0.0001 / 0.0012 / 0.0192
+  K4_M4_n40  K=4 N= 40: P(miss) at alpha=0.01/0.05/0.2 = 0.0001 / 0.0012 / 0.0194
+  K5_M5      K=5 N= 20: P(miss) at alpha=0.01/0.05/0.2 = 0.0004 / 0.0048 / 0.0422
+D/E. reference point from a pilot: independent (D) and reused inside the region (E)
+  K3_M3           alpha=0.05: independent pilot 0.00000 (worst pilot outcome 0.00011);  pilot reused in the region 0.00010
+  K3_M3           alpha=0.2: independent pilot 0.00054 (worst pilot outcome 0.00344);  pilot reused in the region 0.00383
+  K4_M4           alpha=0.05: independent pilot 0.00003 (worst pilot outcome 0.00049);  pilot reused in the region 0.00072
+  K4_M4           alpha=0.2: independent pilot 0.00141 (worst pilot outcome 0.00827);  pilot reused in the region 0.01089
+  K4_M4_bigpilot  alpha=0.05: independent pilot 0.00000 (worst pilot outcome 0.00064);  pilot reused in the region 0.00093
+  K4_M4_bigpilot  alpha=0.2: independent pilot 0.00053 (worst pilot outcome 0.00823);  pilot reused in the region 0.01401
+F. edge cases
+  disjoint supports: P(miss)=0.0, E T=1.000000 (T is identically 1)
+  a state with zero draws: P(miss)=0.00000, E T=0.014683; unaffected by f'_3 (checked)
+  i.i.d. labels, design probabilities in pi: E of one factor = 1.000000000000000 (exactly 1)
+  i.i.d. labels, realised fractions in pi: P(miss)=0.00101 <= 0.2, E T=0.73457 <= 1
+  exact ties (rational arithmetic, alpha = 1/T0 for every attainable T0 > 1): P(T >= 1/alpha) <= alpha in all; worst ratio 0.3668
+G. counts that depend on the data (two stages; realised proportions in the analysis)
+  1500 random two-stage designs: largest P_adapt(miss)/alpha = 0.5248; largest E_adapt T = 1.3511 (fixed designs always <= 1)
+done in 100 s -> out/lr_region_exact.json

@@ -1,0 +1,15 @@
+1-2. 5945 (pair, eps) cases, exhaustive over all sign patterns (M <= 10):
+     bound violated: 0;  chain ln(.) <= min(2eps, .) violated: 0;  interior d outside the vertex extremes: 0
+     one sort vs exhaustive: max difference 3.38e-14
+     exact/bound: min 0.025, median 0.942, max 1.000000
+3.   first order (TV = 0.500):
+     eps=1e-01: exact/(2 eps TV) = 0.987646 / 1.007565,  bound/(2 eps TV) = 1.049917
+     eps=1e-02: exact/(2 eps TV) = 0.998976 / 1.000976,  bound/(2 eps TV) = 1.005000
+     eps=1e-03: exact/(2 eps TV) = 0.999900 / 1.000100,  bound/(2 eps TV) = 1.000500
+     eps=1e-04: exact/(2 eps TV) = 0.999990 / 1.000010,  bound/(2 eps TV) = 1.000050
+     attained when the set where p_j exceeds p_i has no p_i mass: exact [-0.927270, 0.472730], bound 0.927270  (one side attains it with 0 < TV < 1)
+4.   two disjoint bins of one state, d = -+eps: change = -1.600000 = -2 eps (2 eps = 1.6)
+5.   corollary from samples: exact miss probability
+     45 cases: P(miss) <= alpha_1 + alpha_2 in all; largest P(miss)/(alpha_1+alpha_2) = 0.0000; largest P(bridge fails)/alpha_1 = 0.0001; largest P(Tbar < TV) = 0.0000
+     power check (upper end u used instead of l): P(Tbar < TV) = 0.8411 against 0.0000 for the stated rule
+-> out/m2_checks.json
