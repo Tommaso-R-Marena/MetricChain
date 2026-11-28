@@ -8,9 +8,14 @@ that review.  No human has read it, and **nothing here is a statement about a mo
 
 *Where things are.*  Branch `research/phase2-certified-mbar` (the division's branch of the four-branch
 mailbox; Phase III commits are appended to it).  **The Phase II snapshot is commit `8d6bb08` and is
-unchanged**: no Phase II result file was modified; of the Phase II documents only
-`PROTOCOL_LOCAL_CONTROLS.md` received its dated addendum (as that file prescribes) and the index files
-received pointers.  Phase III lives in `docs/mbar/phase3/` and `experiments/mbar/phase3/`.
+preserved in the history of the branch** (`git checkout 8d6bb08`).  No Phase II result file or
+mathematical document was modified.  Nine files of the snapshot differ at the head: the protocol
+(`PROTOCOL_LOCAL_CONTROLS.md`: the dated addendum that the file itself prescribes), the README and the
+two mailbox index files (pointers), `bench/bench_allocation.py` (an added seed option; default
+behaviour unchanged, P3-T4), and in the Lean project the root module, the audit list and the two
+audit logs (one module added).  Everything else of Phase III is new files in `docs/mbar/phase3/`,
+`experiments/mbar/phase3/`, one Lean module and one mailbox message.  No file of another division
+and no file outside this division's paths was touched.
 Numbers: `TABLES_PHASE3.md` (generated; every verdict on a registered prediction is computed by
 `make_tables_p3.py`).  Mathematics: `MATHEMATICS_PHASE3.md`.  Protocols:
 `../PROTOCOL_LOCAL_CONTROLS.md` (frozen in Phase II, with Addendum A) and `PROTOCOL_SUPPLEMENT.md`.

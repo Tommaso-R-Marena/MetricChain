@@ -32,9 +32,11 @@ python $P/make_tables_p3.py --check                      # the tables match the 
 
 *The Phase II archive.*  `experiments/mbar/ZIP_MANIFEST.sha256`, `build_zip.sh` and the delivered ZIP
 describe the Phase II snapshot (commit `8d6bb08`) and are left as they were; the files that Phase III
-touched (this README, the addendum of the protocol, the mailbox index files, one added option of
-`bench/bench_allocation.py`) no longer match that manifest, by design, and `build_zip.sh` refuses to
-build from this tree.  The Phase III state is the head of the branch;
+touched — nine in all: this README, the addendum of the protocol, the two mailbox index files, one
+added option of `bench/bench_allocation.py` (default behaviour unchanged: table P3-T4), and in the
+Lean project the root module (one import), the audit list (three lines) and the two regenerated audit
+logs — no longer match that manifest, by design, and `build_zip.sh` refuses to build from this tree
+("manifest is stale").  The Phase III state is the head of the branch;
 `git archive --format=zip --prefix=division9_certified_mbar_phase3/ <commit> docs/mbar docs/collaboration/messages/mbar docs/collaboration/requests/mbar docs/collaboration/status/mbar.md docs/collaboration/MBAR_TO_ALL.md experiments/mbar`
 reproduces the archive delivered with the Phase III report.
 
