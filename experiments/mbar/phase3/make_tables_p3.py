@@ -170,7 +170,16 @@ def main():
                 v = c["levels"][k]
                 row.append("%.3f / %.3f / %.3f / %.3f" % (v["reject"] or 0, v["lr_joint"] or 0, v["asy_cover"] or 0, v["rmse"] or float("nan")))
             L.append("| " + " | ".join(row) + " |")
-        L.append("")
+        nrej = sum(round((c["levels"][k]["reject"] or 0) * c["levels"][k]["reject_n"]) for c in cb["cells"] for k in ("d0", "d10", "d100", "d1000"))
+        ntot = sum(c["levels"][k]["reject_n"] for c in cb["cells"] for k in ("d0", "d10", "d100", "d1000"))
+        rr = [c["levels"]["d1000"]["rmse"] / c["levels"]["d0"]["rmse"] for c in cb["cells"]]
+        jc = [c["levels"][k]["lr_joint"] for c in cb["cells"] for k in ("d0", "d10", "d100", "d1000")]
+        ac = [c["levels"][k]["asy_cover"] for c in cb["cells"] for k in ("d0", "d10", "d100", "d1000")]
+        L += ["", "Cells run: %d of 9.  Model check: %d rejections in %d.  Joint coverage of the region %.3f to %.3f; coverage of ±1.96 se %.3f to %.3f.  "
+              "RMSE with 1000 steps discarded relative to none: %.2f to %.2f%s." % (
+                  len(cb["cells"]), nrej, ntot, min(jc), max(jc), min(ac), max(ac), min(rr), max(rr),
+                  " (the wrong start leaves no visible trace in these fast unimodal chains, so this endpoint has no power to show anything about burn-in)"
+                  if nrej == 0 and 0.9 <= min(rr) and max(rr) <= 1.15 else ""), ""]
 
     # ------------------------------------------------------------------ rare events
     V, W, A, C = (load("rare_%s.json" % e) for e in "VWAC")

@@ -26,7 +26,8 @@ computed by a script (`TABLES_PHASE3.md`).*
   `MATHEMATICS_PHASE3.md` E0, and our referee's), including the step that lets the free-energy
   intervals be computed from the same validation draws as the product test.  Your identities hold on
   the population of R10 to `10⁻¹⁰`.  The referee tried to break our implementation of your statement
-  on six small models of its own design: no failure in 3 249 certificates with default parameters;
+  on six small models of its own design: no failure in 3 249 calls with default parameters (1 651
+  non-trivial certified values, the others abstained);
   with legal parameters chosen to make Markov's inequality tight (one bet at `0.999/B`,
   `B = 1.05·max_A W⁰`), 2.4 % (54 of 2 287) against the level 5 %.
 * **Reproduced with independent code.**  Your two models rebuilt from their definitions; our own

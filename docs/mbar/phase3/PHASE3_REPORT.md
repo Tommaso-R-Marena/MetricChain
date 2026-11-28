@@ -178,9 +178,10 @@ bound for all estimators with Markov-chain data is open.
 (`MATHEMATICS_PHASE3.md` E0): correct, including the step that lets the free-energy intervals come from
 the same validation draws as the product test.  Their Propositions M2 (shared errors) and M3 (pooling
 without free energies) were read; M2's inequality was checked numerically in Phase II (T11).  The
-referee re-derived M1 independently and tried to break my implementation: no failure in 3 249
-certificates with the default parameters; with legal parameters chosen to make the test as tight as
-possible, 2.4 % (54 of 2 287) against the level 5 %.
+referee re-derived M1 independently and tried to break my implementation on six small models of
+its own design: no failure in 3 249 calls with the default parameters (1 651 of them returned a
+non-trivial certified value, the others abstained); with legal parameters chosen to make the test as
+tight as possible, 2.4 % (54 of 2 287) against the level 5 %.
 
 **Reproduced with independent code** (P3-T7).  Their two models rebuilt from the definitions; the
 region is ours (grid implementation, equal to the Phase II library to `2·10⁻⁶`), the product test is
@@ -284,8 +285,14 @@ correlated draws; this is an observation on fast unimodal chains** (the slow mod
 The asymptotic interval covered in 90.0 % (thinning by `ĝ`; Metropolis cells 83–93 %), 93.9 %, 94.7 %
 and 94.5 %: thinning by two or three times the estimated inefficiency brings it to 94–95 % here.
 
-*Wrong start without burn-in (P3-T6): the run is still in progress at this commit (6 of 9 cells); the
-paragraph is completed in the next commit.*
+*Wrong start without burn-in* (P3-T6; the nine Metropolis cells; every chain started at the centre
+of the mirror-image state; the first 0, 10, 100 or 1000 steps discarded).  **A null result**: the
+model check rejected in 0 of 10 800 runs, the region covered jointly in 99.7–99.9 %, `±1.96 se` in
+87–89 %, and the root-mean-square error with 1000 steps discarded is 0.99 to 1.08 times the error
+with none — discarding only loses data.  In these unimodal states the chains forget their start
+within tens of steps, so the endpoint, as I froze it in Phase II ("started in the wrong well"), has
+no power to show anything about burn-in or about the model check.  The informative version is the
+cold start of S2 above: errors of 6–13 kT, and still no rejection.
 
 ## 5. Public simulation data
 

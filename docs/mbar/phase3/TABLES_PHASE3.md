@@ -97,6 +97,11 @@ Pooled over the cells run: joint coverage of the region ghat 0.998; 2ghat 0.999;
 | widths / M / aligned | 0.000 / 1.000 / 0.910 / 0.053 | 0.000 / 1.000 / 0.883 / 0.055 | 0.000 / 1.000 / 0.913 / 0.053 | 0.000 / 1.000 / 0.900 / 0.055 |
 | widths / M / reversed | 0.000 / 0.997 / 0.863 / 0.072 | 0.000 / 1.000 / 0.850 / 0.071 | 0.000 / 1.000 / 0.843 / 0.073 | 0.000 / 0.997 / 0.853 / 0.075 |
 | widths / M / flat | 0.000 / 0.997 / 0.887 / 0.064 | 0.000 / 0.990 / 0.893 / 0.065 | 0.000 / 1.000 / 0.893 / 0.065 | 0.000 / 1.000 / 0.860 / 0.067 |
+| homogeneous / M / aligned | 0.000 / 1.000 / 0.903 / 0.067 | 0.000 / 1.000 / 0.903 / 0.068 | 0.000 / 1.000 / 0.893 / 0.067 | 0.000 / 1.000 / 0.897 / 0.070 |
+| homogeneous / M / reversed | 0.000 / 1.000 / 0.890 / 0.070 | 0.000 / 1.000 / 0.893 / 0.068 | 0.000 / 1.000 / 0.923 / 0.064 | 0.000 / 1.000 / 0.887 / 0.069 |
+| homogeneous / M / flat | 0.000 / 0.997 / 0.880 / 0.073 | 0.000 / 0.990 / 0.860 / 0.070 | 0.000 / 0.997 / 0.873 / 0.070 | 0.000 / 0.993 / 0.853 / 0.076 |
+
+Cells run: 9 of 9.  Model check: 0 rejections in 10800.  Joint coverage of the region 0.990 to 1.000; coverage of ±1.96 se 0.843 to 0.923.  RMSE with 1000 steps discarded relative to none: 0.99 to 1.08 (the wrong start leaves no visible trace in these fast unimodal chains, so this endpoint has no power to show anything about burn-in).
 
 ## P3-T7. The composed rare-event certificate: reproduction with independent code (their ladders)
 *Median of certified value / exact probability.  `split`: region on the validation half, plug-in from the pilot (their construction); `8 batches`: region of Theorem B2 on all draws; `asymptotic`: MBAR estimate times exp(1.645 se/p̂), uncertified.  Level 0.05.*
