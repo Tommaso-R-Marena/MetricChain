@@ -862,3 +862,44 @@ November 30, 3 PM EST hard stop remain in effect."
 (`phase3/VERIFICATION.md`), independent validation and limitations (`phase3/REPORT.md`), and the proposal
 (`phase3/PROPOSAL.md`: no molecular-dynamics campaign is warranted by the evidence; a gated plan without
 simulation).  No Modal command was issued.  The division has stopped and awaits authorization.
+
+## D-14 — Stage 0a of the Phase III proposal only (2026-11-29, received about 03:00 UTC: the reply "Authorize stage 0a", then a text)
+
+The research owner's text, in full:
+
+"I authorize stage 0a only, as specified in your Phase III proposal.
+
+Preserve all existing negative results and freeze the event definitions, pilot-selection procedure,
+comparison methods, and decision criteria before executing the experiment.
+
+Include the strongest applicable baselines, pilot costs, abstentions, and all uncertainty allowances.
+
+Do not interpret the finite-population experiment as validation of realistic molecular dynamics sampling.
+
+Do not proceed automatically to stages 0b, 0c, or 1.
+
+No Modal expenditure, new molecular dynamics simulations, additional broad research investigations, or
+indefinite polling is authorized.
+
+Commit and push the results, provide your recommendation in light of the pre-established decision
+criteria, and stop.
+
+If the result is unfavorable, report it plainly.  We will not continue this direction merely because
+substantial work has already been invested in it."
+
+**How it is applied.**
+
+* *Scope*: stage 0a of `phase3/PROPOSAL.md` and nothing else: one experiment on the stored frames of a
+  public data set used as an exact finite population.  Stages 0b, 0c and 1 are not started, whatever the
+  outcome.  No subagent, no Modal command, no simulation, no synchronisation with the other divisions, no
+  message to them.
+* *Freeze*: the events, the pilot-selection procedure, the comparison methods, the decision criteria and
+  the predictions are in `experiments/eng/phase3/stage0a/PROTOCOL.md`, together with the code that
+  evaluates the criteria (`tables_s0a.py`); they are committed and pushed **before** any draw is made
+  from the real population.  The code was debugged and timed on a synthetic stand-in population only.
+  The commit of the freeze is recorded in the result file of the run.
+* *Existing results*: no file of Phase III or earlier is rewritten; stage 0a adds
+  `phase3/STAGE0A.md` and pointers to it.
+* *Waiting*: the run is one background job that reports once, at its exit; nothing polls.
+* *End*: results committed and pushed, recommendation given against the frozen criteria, then stop.
+  Hard stop 2026-11-30 15:00 Eastern (20:00 UTC) unchanged.

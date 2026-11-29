@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 /experiments/out/
+/experiments/eng/phase3/data/mdshare_ala2/
+/experiments/eng/phase3/stage0a/results/s0a_surrogate.json
+/experiments/eng/phase3/stage0a/results/s0a_real.json

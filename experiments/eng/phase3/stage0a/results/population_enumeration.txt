@@ -1,0 +1,33 @@
+file: alanine-dipeptide-3x250ns-backbone-dihedrals.npz sha256 f5ad30768a7cf3451b3061cb2ecb7f7d1de8c13044534376d26a6653d4cd5717
+points 750000 distinct 750000 dtype in the file float32
+counts; rows: phi in 30-degree bins from -180; columns: psi in 30-degree bins from -180
+[[ 2557    39     6    65  1054  3184  3351  1451   458  1141 13429 26395]
+ [ 7134   177    24   245  4268 18581 20603  6617  1656  3587 36509 68146]
+ [ 5202   135    37   227  5853 29987 21743  4946  1522  3420 30352 50758]
+ [ 5435    61    24   466 18595 61265 20909  6026  2705  8682 79468 98442]
+ [  158     0     0   161  5409  5309   373    53    96  2351 22649 13836]
+ [    0     0     0     4    17     0     0     0     3    52   104     5]
+ [    1     1     2     1     0     0     1    91    89    10     2     0]
+ [  253   105    34    38   117   624  5742  8421   988    60    45   218]
+ [   90     7    10    30   158   792  2779  1238   101    11    84   246]
+ [    0     0     0     0     0     0     0     0     0     0     0     0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0]
+ [    3     0     0     0     0     1     0     0     1     2    24    63]]
+psi, phi < 0, 10-degree bins from -180:
+[ 15510   4026    950    264     94     54     33     25     33     98    220    850   3210   9894  22092  35890  42693  39743  31023  21579  14377   9182   5956   3955   2580   1962   1898   2657   5031  11545  27319  57418  97774 118457  92968
+  46157]
+phi, 10-degree bins from -180:
+[  1642  12392  39096  60507  58831  48209  43025  46963  64194  95206 115327  91545  39837   9173   1385    165     15      5      8     19    171   1268   5831   9546   4802    718     26      0      0      0      0      0      0      0      4
+     90]
+event L: box (30.0, 90.0, 0.0, 90.0): 19269 points, probability 2.569200e-02; in the three stored runs separately: 2.789e-02, 1.396e-02, 3.522e-02
+    probe (60.0, 45.0, 4.0): exact probability of the event 0.9786
+    probe (60.0, 45.0, 16.0): exact probability of the event 0.9989
+    probe (60.0, 45.0, 64.0): exact probability of the event 1.0000
+event T1: box (-180.0, 0.0, 70.0, 90.0): 3860 points, probability 5.146667e-03; in the three stored runs separately: 5.048e-03, 5.168e-03, 5.224e-03
+    probe (-90.0, 80.0, 4.0): exact probability of the event 0.0654
+    probe (-90.0, 80.0, 16.0): exact probability of the event 0.3752
+    probe (-90.0, 80.0, 64.0): exact probability of the event 0.7941
+event T2: box (-180.0, 0.0, -120.0, -100.0): 58 points, probability 7.733333e-05; in the three stored runs separately: 9.600e-05, 7.200e-05, 6.400e-05
+    probe (-90.0, -110.0, 4.0): exact probability of the event 0.0073
+    probe (-90.0, -110.0, 16.0): exact probability of the event 0.3449
+    probe (-90.0, -110.0, 64.0): exact probability of the event 0.8130
