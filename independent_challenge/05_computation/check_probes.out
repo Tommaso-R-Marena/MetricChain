@@ -1,0 +1,13 @@
+OK   ['AAGAA', 'TT', 'TT'] {'C': 1} adjacent | core structures: 111 (with several valid orders: 29) | polynomial: [1, 17, 76, 84, 18, 2]
+OK   ['AAGAA', 'TT', 'TT'] {'A': 2} adjacent | core structures: 111 (with several valid orders: 29) | polynomial: [1, 24, 168, 368, 186]
+OK   ['AAGAA', 'TT', 'TT'] {'C': 1, 'A': 2} adjacent | core structures: 111 (with several valid orders: 29) | polynomial: [1, 25, 192, 528, 506, 138]
+OK   ['AAGAAGAA', 'TT', 'T'] {'C': 2, 'A': 1} adjacent | core structures: 134 (with several valid orders: 34) | polynomial: [1, 25, 197, 569, 562, 150]
+OK   ['GATC', 'CTAG'] {'C': 2} adjacent | core structures: 26 (with several valid orders: 0) | polynomial: [1, 12, 36, 34, 11]
+OK   ['GATC', 'CTAG'] {'A': 1, 'G': 1} no-adjacent | core structures: 8 (with several valid orders: 0) | polynomial: [1, 10, 21, 10]
+OK   ['AATT', 'AT'] {'T': 2} adjacent | core structures: 25 (with several valid orders: 0) | polynomial: [1, 15, 51, 32]
+OK   ['ACGT', 'CG', 'T'] {'C': 2} adjacent | core structures: 18 (with several valid orders: 15) | polynomial: [1, 10, 24, 15]
+OK   ['ACGTACGT'] {'G': 3} adjacent | core structures: 40 (with several valid orders: 0) | polynomial: [1, 14, 43, 33, 3]
+OK   ['ACGTACGT'] {'G': 2, 'T': 1} no-adjacent | core structures: 11 (with several valid orders: 0) | polynomial: [1, 11, 24, 12]
+OK   ['GGAACC', 'TT'] {'C': 2} adjacent | core structures: 11 (with several valid orders: 0) | polynomial: [1, 12, 24, 12, 2]
+OK   ['GCATGC', 'AT', 'GC'] {'A': 2} no-adjacent | core structures: 35 (with several valid orders: 17) | polynomial: [1, 12, 41, 49, 16]
+ALL OK

@@ -1,0 +1,19 @@
+OK   (S) bins [2, 2] items [2, 2] | core structures: 111 | Y = [0, 0, 0, 0, 2]
+OK   (S) bins [3, 3] items [2, 1, 3] | core structures: 2875 | Y = [0, 0, 0, 0, 0, 24, 4]
+OK   (S) bins [3, 3] items [3, 3] | core structures: 1681 | Y = [0, 0, 0, 0, 18, 12, 2]
+OK   (S) bins [2, 3] items [2, 3] | core structures: 428 | Y = [0, 0, 0, 0, 6, 1]
+OK   (S) bins [4, 4] items [2, 2, 2, 2] | core structures: 132273 | Y = [0, 0, 0, 0, 0, 0, 0, 0, 24]
+OK   (S) bins [3, 3, 3] items [3, 3, 3] | core structures: 233638 | Y = [0, 0, 0, 0, 0, 0, 162, 162, 54, 6]
+OK   (S) bins [4, 2] items [3, 3] | core structures: 1681 | Y = [0, 0, 0, 0, 14, 8]
+OK   (S) bins [5, 4] items [4, 3, 2] | core structures: 220900 | Y = [0, 0, 0, 0, 0, 0, 240, 252, 52, 2]
+OK   (S) bins [2, 2, 2] items [2, 2, 2] | core structures: 3274 | Y = [0, 0, 0, 0, 0, 0, 6]
+OK   (W) bins [2, 2] items [2, 2] | structures: 198 | fully paired: 2 | formula: 2
+OK   (W) bins [3, 3] items [2, 1, 3] | structures: 4992 | fully paired: 4 | formula: 4
+OK   (W) bins [3, 3] items [3, 3] | structures: 2660 | fully paired: 2 | formula: 2
+OK   (W) bins [2, 3] items [2, 3] | structures: 713 | fully paired: 1 | formula: 1
+OK   (W) bins [3, 3] items [2, 2, 2] | structures: 5831 | fully paired: 0 | formula: 0
+OK   (W) bins [4, 4] items [2, 2, 2, 2] | structures: 236066 | fully paired: 24 | formula: 24
+OK   (W) bins [2, 2, 2] items [2, 2, 2] | structures: 17662 | fully paired: 12 | formula: 12
+OK   (W) bins [4, 2] items [3, 3] | structures: 2680 | fully paired: 0 | formula: 0
+OK   (W) bins [3, 2] items [3, 1, 1] | structures: 1113 | fully paired: 2 | formula: 2
+ALL OK

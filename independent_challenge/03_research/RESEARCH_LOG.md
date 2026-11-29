@@ -20,3 +20,28 @@ Times are US Eastern (the session's clock).  The hard stop of the programme is 2
 
 Expenditure: this session cannot read its own cost.  It works in bounded checkpoints (each ends with a
 commit and a push) and reports them here.
+
+## 2026-11-29 01:35–02:40 — cycle 1: the two new ideas tested by exhaustive enumeration
+
+Obstacle addressed: at a fixed Boltzmann factor `x` the partition function of the base-pair model sums
+over a very large "soft" set of structures; the published hardness isolates the fully paired structures
+by scaling the energy.  Question of the cycle: can structural gadgets do the isolating instead.
+
+* `05_computation/bpm_enum.py`: brute-force enumerator of unpseudoknotted multi-strand structures
+  (all circular strand orders, all non-crossing matchings, deduplicated), with the faces of the polymer
+  graph.
+* `check_probes.py` — **passed** on 12 systems: (E) whether an unpaired base lies on a face with a nick
+  does not depend on the strand order; (P) adding `r` single-base strands multiplies the weight of a
+  structure by `Σ_i C(r,i)·e(e−1)…(e−i+1)·x^i`, `e` the number of exposed unpaired complementary bases.
+* `check_soft_packing.py` — **passed** on 18 systems (up to 236 066 structures): (W) for the template
+  `A^{B_1} G A^{B_2} G … A^{B_m}`, items `T^{w_i}` and `m−1` strands `C`, the structures in which every
+  base is paired are exactly the exact bin packings (times `(m−1)!·Π r_b!`) — a three-line NP-hardness
+  proof for the base-pair model with many strands that does not go through 3-dimensional matching;
+  (S) the polynomial of the structures with all separators exposed and no exposed unpaired `T` equals
+  the "soft packing" sum.
+* `dominance_numerics.py`: with all lengths multiplied by `j`, the weight of the non-exact assignments
+  relative to the exact ones decays like `exp(−c(x)·j)` at fixed `x` (`x = 1/2, 1, 2, 10`; `j ≤ 32`).
+
+Reassessment: the route "probes restrict to a rigid skeleton, length scaling suppresses the wrong
+packings" looks sound for the hard setting (H1) at every fixed `x > 0`, including `x = 1`.  No idea of
+this kind exists yet for (H2).  Next: write the proof with every step explicit, then have it attacked.

@@ -1,0 +1,29 @@
+base instance: bins [5, 5] items [2, 3, 2, 3]
+x = 1/2
+   j =   1   exact assignments: 4   (non-exact weight)/(exact weight) = 4.959e-01   ln = -0.701
+   j =   2   exact assignments: 4   (non-exact weight)/(exact weight) = 8.462e-01   ln = -0.167
+   j =   4   exact assignments: 4   (non-exact weight)/(exact weight) = 6.541e-01   ln = -0.424
+   j =   8   exact assignments: 4   (non-exact weight)/(exact weight) = 3.777e-01   ln = -0.974
+   j =  16   exact assignments: 4   (non-exact weight)/(exact weight) = 1.774e-01   ln = -1.730
+   j =  32   exact assignments: 4   (non-exact weight)/(exact weight) = 5.420e-02   ln = -2.915
+x = 1
+   j =   1   exact assignments: 4   (non-exact weight)/(exact weight) = 4.861e-01   ln = -0.721
+   j =   2   exact assignments: 4   (non-exact weight)/(exact weight) = 7.057e-01   ln = -0.349
+   j =   4   exact assignments: 4   (non-exact weight)/(exact weight) = 4.926e-01   ln = -0.708
+   j =   8   exact assignments: 4   (non-exact weight)/(exact weight) = 2.625e-01   ln = -1.338
+   j =  16   exact assignments: 4   (non-exact weight)/(exact weight) = 1.058e-01   ln = -2.247
+   j =  32   exact assignments: 4   (non-exact weight)/(exact weight) = 2.075e-02   ln = -3.875
+x = 2
+   j =   1   exact assignments: 4   (non-exact weight)/(exact weight) = 4.592e-01   ln = -0.778
+   j =   2   exact assignments: 4   (non-exact weight)/(exact weight) = 5.597e-01   ln = -0.580
+   j =   4   exact assignments: 4   (non-exact weight)/(exact weight) = 3.565e-01   ln = -1.031
+   j =   8   exact assignments: 4   (non-exact weight)/(exact weight) = 1.719e-01   ln = -1.761
+   j =  16   exact assignments: 4   (non-exact weight)/(exact weight) = 5.279e-02   ln = -2.942
+   j =  32   exact assignments: 4   (non-exact weight)/(exact weight) = 5.351e-03   ln = -5.230
+x = 10
+   j =   1   exact assignments: 4   (non-exact weight)/(exact weight) = 2.778e-01   ln = -1.281
+   j =   2   exact assignments: 4   (non-exact weight)/(exact weight) = 2.665e-01   ln = -1.322
+   j =   4   exact assignments: 4   (non-exact weight)/(exact weight) = 1.338e-01   ln = -2.012
+   j =   8   exact assignments: 4   (non-exact weight)/(exact weight) = 3.713e-02   ln = -3.293
+   j =  16   exact assignments: 4   (non-exact weight)/(exact weight) = 2.937e-03   ln = -5.830
+   j =  32   exact assignments: 4   (non-exact weight)/(exact weight) = 1.829e-05   ln = -10.909
