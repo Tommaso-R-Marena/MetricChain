@@ -4,5 +4,6 @@
     [z^n]rho^a = rho(z)^a z^-n P_z(S_a = n): 308 cases
 (3) [z^l](1-z)^-(2r+1) = C(l+2r,2r): 182 cases
 (4) Lemma 4.1 (Omega_x generating function): 312 cases
+(5) Lemma 4.1' (closed form) and the formula for Psi_x(B-6,3;B-6) in §8: 3248 cases
 
-TOTAL 13300 exact checks, 0 failures, 1.2s
+TOTAL 16548 exact checks, 0 failures, 1.6s

@@ -3,13 +3,15 @@
 t7_precision_vs_size.py -- REVIEW_B, §9: how large is the precision p = log2(E_3) + 3 that the proof of
 Theorem 1' asks for, compared with the number N of bases of the queried systems?
 
-The text takes "a non-decreasing polynomial q >= max(p_0, P_1 + 3)" with P_1 a polynomial in n (the
-number of vertices) and uses N >= n.  Analytically (referee):  every queried system has
-N >= 2mB + m - 1 bases and N_0 = 3mB + 2m <= 2N, and
+The text (version b46a308) takes "a non-decreasing polynomial q with q(n) >= max(p_0, P_1(n) + 3) + c_X"
+with P_1 a polynomial in n (the number of vertices) and uses N >= n.  Analytically (referee): the walled
+systems have 2mB + m - 1 <= N <= N_0 = 3mB + 2m bases, the system (A^{mB-1}, T) has N_A = mB bases, and
      log2 E_3  <=  N_0 log2 N_0 + 3 m log2 m + O(N_0)        (constants depending on x_-, x_+ only),
-so q(N) = C_x N log N (hence q(N) = C_x N^2) suffices.  This script evaluates log2 E_3 with the exact
-definitions of §9 (in logarithms; the numbers themselves have ~10^26 bits) for the parameters produced
-by the algorithm of §8, and prints  (log2 E_3 + 3) / (N_min log2 N_min).
+so q(N) = 4 N log2 N + C_x N (hence q(N) = C_x N^2) suffices, the binding query being (A^{mB-1}, T).
+This script evaluates log2 E_3 with the exact definitions of §9 (in logarithms; the numbers themselves
+have ~10^30 bits) for the parameters produced by the algorithm of §8, and prints
+   (p + c_X) / (N_A log2 N_A)      for the smallest query  (A^{mB-1}, T),
+   p / (N_min log2 N_min)          for the smallest walled system (N_min = 2mB + m - 1).
 """
 from math import lgamma, log, log2
 from fractions import Fraction as F
@@ -46,15 +48,20 @@ def run(n, m, x_minus, x_plus):
     t2 = log2(m ** (3 * m) + 1) + log2(m) + (2 * m - 1) * lPhimax + lE2 - 2 * m * lPhimin
     lE3 = log2_sum(t1, t2)
     p = lE3 + 3
-    return dict(n=n, m=m, B=Bf, N0=N0f, Nmin=float(Nmin), p=p,
-                ratio=p / (float(Nmin) * log2(float(Nmin))), ratio2=p / float(Nmin) ** 2)
+    cX = -(-log2(1 + X) // 1)
+    NA = float(m * B)
+    return dict(n=n, m=m, B=Bf, N0=N0f, Nmin=float(Nmin), p=p, NA=NA,
+                ratio=p / (float(Nmin) * log2(float(Nmin))), ratioA=(p + cX) / (NA * log2(NA)))
 
 
-print("x in [x_-, x_+]            n     m      B          N_min       p = log2 E_3 + 3   p/(N_min log2 N_min)   p/N_min^2")
-for (xm, xp) in [(F(1, 2), F(2)), (F(5, 2), F(3)), (F(1, 10), F(1, 5))]:
+print("x in [x_-, x_+]      n     m      B          N_A = mB    p = log2 E_3 + 3   (p+c_X)/(N_A log2 N_A)   p/(N_min log2 N_min)")
+worstA = 0.0
+for (xm, xp) in [(F(1, 2), F(2)), (F(5, 2), F(3)), (F(1, 10), F(1, 5)), (F(99), F(101)), (F(1, 1000), F(1, 500))]:
     for n in (1, 2, 3, 5, 10, 30):
         for m in sorted({n, n * n}):
             d = run(n, m, xm, xp)
-            print(f"[{str(xm):>4s},{str(xp):>3s}]              {n:4d} {m:5d}  {d['B']:.3e}  {d['Nmin']:.3e}   {d['p']:.4e}         "
-                  f"{d['ratio']:.4f}              {d['ratio2']:.2e}")
-print("\n=> p stays below 2 * N log2 N on all rows; a quadratic polynomial q(N) = C N^2 with a small C is ample.")
+            worstA = max(worstA, d['ratioA'])
+            print(f"[{str(xm):>6s},{str(xp):>5s}]   {n:4d} {m:5d}  {d['B']:.3e}  {d['NA']:.3e}   {d['p']:.4e}          "
+                  f"{d['ratioA']:.4f}                  {d['ratio']:.4f}")
+print(f"\n=> largest (p + c_X)/(N_A log2 N_A) = {worstA:.4f} < 4:  q(N) = 4 N ceil(log2 N) is enough on all rows;")
+print("   a quadratic polynomial q(N) = N^2 is ample (N >= 10^25 in every query).")

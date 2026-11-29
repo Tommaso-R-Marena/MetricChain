@@ -13,6 +13,9 @@ t1_identity_51.py -- REVIEW_B test (a).
     Edge cases a = 0, N = 0, r = 0 are included and counted separately.
 (3) [z^l] (1-z)^{-(2r+1)} = C(l+2r, 2r).
 (4) Lemma 4.1 (used through Proposition 4.2): sum_b Omega_x(a,b) z^b = rho^a/(1-z).
+(5) Lemma 4.1' (added to the text in version b46a308 and used in §8 for "Phi > 0" and for the running
+    time):  Psi_x(a,r;N) = sum_{i=0}^{a} C(a,i) C(N+2r, 2r+i) x^i, and its instance
+    Psi_x(B-6,3;B-6) = sum_i C(B-6,i) C(B,6+i) x^i  with constant term C(B,6).
 """
 from fractions import Fraction as F
 from math import comb
@@ -157,6 +160,26 @@ for x in [F(1, 3), F(1), F(5, 2)]:
                 print("MISMATCH Lemma 4.1", x, a, b)
 checks += n4
 print(f"(4) Lemma 4.1 (Omega_x generating function): {n4} cases")
+
+# ---- (5) Lemma 4.1' ---------------------------------------------------------------------------
+n5 = 0
+for x in XS:
+    for a in range(0, 8):
+        for r in range(0, 5):
+            for N in range(0, 10):
+                closed = sum(comb(a, i) * comb(N + 2 * r, 2 * r + i) * x ** i for i in range(0, a + 1))
+                n5 += 1
+                if closed != psi_def(x, a, r, N):
+                    fails += 1
+                    print("MISMATCH Lemma 4.1'", x, a, r, N)
+    for B in (6, 7, 8, 13, 30, 61):
+        phi_psi = sum(comb(B - 6, i) * comb(B, 6 + i) * x ** i for i in range(0, B - 5))
+        n5 += 1
+        if phi_psi != psi_fast_fraction(x, B - 6, 3, B - 6) or phi_psi < comb(B, 6):
+            fails += 1
+            print("MISMATCH Psi_x(B-6,3;B-6) formula of §8", x, B)
+checks += n5
+print(f"(5) Lemma 4.1' (closed form) and the formula for Psi_x(B-6,3;B-6) in §8: {n5} cases")
 
 print(f"\nTOTAL {checks} exact checks, {fails} failures, {time.time()-t0:.1f}s")
 sys.exit(1 if fails else 0)

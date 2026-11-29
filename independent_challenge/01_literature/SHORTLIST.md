@@ -86,3 +86,30 @@ them; a separate branch would duplicate that work).
 
 **Primary problem: number 1.**  Exactly one problem is selected; problems 2–7 are not pursued.
 The frozen statement is `../02_problem/FROZEN_PROBLEM_STATEMENT.md`.
+
+## 6. Addendum (2026-11-29, after the independent prior-art assessment)
+
+Sections 1–5 above are the state of the literature study when the problem was selected and are left
+unchanged.  The independent assessment (`../06_reviews/PRIOR_ART_ASSESSMENT.md`: 38 web searches, about
+45 database queries, 27 sources, each with its level of inspection) found the following sources that
+the first study did not cite or cited only generically "from memory".  They do not change the
+selection — no source states or proves the selected question — but they change the attribution of the
+techniques, and Part I §11 and the manuscript now cite them.
+
+| source | relevance | how inspected (by the assessor; quotations re-checked by us) |
+|---|---|---|
+| L. G. Valiant, *The complexity of enumeration and reliability problems*, SIAM J. Comput. 8 (1979) 410–421, reductions 3, 6, 10, 14 | pendant vertices + interpolation in their number (ancestor of the probe strands); chains simulating weights and multiplicities (ancestor of the length scaling) | sections; pp. 415–416 as page images |
+| M. Jerrum, *Two-dimensional monomer-dimer systems are computationally intractable*, J. Stat. Phys. 48 (1987) 121–134 | same devices; "hard for any fixed rational number z" | sections |
+| A. Sinclair, lecture notes CS294 *Partition Functions*, note 2 (Theorems 2.4–2.6); M. Jerrum, *Counting and Markov chains*, Prop. 7.7 | blow-up, dominance, truncation; matching polynomial #P-hard at every fixed `λ ≠ 0` | sections (class notes, not refereed) |
+| R. Curticapean, arXiv:1607.08192 (ESA 2016), §1.3 | apex vertices count `k`-defect matchings with a factor `k!` (a common pool of auxiliary vertices) | section |
+| L. A. Goldberg, M. Jerrum, arXiv:cs/0605140, §3 (after Jaeger–Vertigan–Welsh 1990) | stretching and thickening; a `k`-thickening is magnification by `k` performed on the instance | section; Jaeger–Vertigan–Welsh itself not opened |
+| A. Condon, M. Hajiaghayi, C. Thachuk, DNA 27 (2021), pp. 9:11–9:13 | sequence design `Trm = G^E` / `C^E`, `Sep = A^{6E}` / `T^{6E}`; "or a pseudoknot would form" — the wall principle | sections; two pages as images |
+| K. Boehmer, S. Berkemer, S. Will, Y. Ponty, WABI 2024 (Theorem 19) and Algorithms Mol. Biol. 2025 | multi-strand MFE is NP-complete for repeat strands by a reduction from a numerical partition problem, in an energy model with association and multiloop terms | §4.3 in full |
+| J. Maňuch, C. Thachuk, L. Stacho, A. Condon, energy barrier problem (Natural Computing) | 3-PARTITION in a base-pair-model hardness proof | search only |
+| E. Demaine et al., DNA 30 (2024), Theorem 23 | domain-level model: counting structures of a given energy is #P-complete via bipartite matchings; fixed-temperature hardness there follows from the classical results | sections |
+| J. Bosboom et al., arXiv:1803.01176 (Graphs Combin. 2020) | Numerical 3-/4-dimensional matching strongly #P-complete (counting versions of the Garey–Johnson chain) | search only |
+| A. Shalaby, D. Woods, arXiv:2407.09676 (ICALP 2025), §1.3 | poses: "are there settings where partition function, or problems counting numbers of structures, are #P-complete?" | section |
+
+Not accessible to either search: R. B. Lyngsø, ICALP 2004 (known only through [DSW]'s description);
+the theses of M. Hajiaghayi (UBC 2017) and of A. Shalaby (Maynooth, defended November 2026, "to
+appear"); Google Scholar's lists of citing works.

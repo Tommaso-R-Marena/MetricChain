@@ -122,8 +122,53 @@ item — exponentially many.
 **F15. Scaling.**  Among all matchings the generic ones (with `O(1)` stackings) dominate at any fixed
 `x`; no restriction available through probes changes this.
 
-No idea beyond the arithmetic route (Part III, transcendental Boltzmann factors only) was found for
-(H2).  The question at algebraic `x` is left open.
+**F17. Why domination cannot work for packing instances in (H2).**  In (H1) the structures other than
+exact packings can be made to carry less than half the weight of one exact packing by scaling the
+lengths (Part I, Lemma 5.5).  In (H2) this is impossible at any fixed `θ`: for a strand with `N` bases
+`C`, `N` bases `G` and no other partner letters, every bijection between the `C`'s and the `G`'s is a
+structure, their weights lie between `1` and `θ^{N}`, and there are `N!` of them, while the structures
+with the maximum number of stackings number at most `m^k k!` for `k` items and `m` bins.  After
+restricting to perfect matchings without isolated pairs (possible with probes, F12–F13) the junk is
+still factorial — e.g. all runs cut into pieces of length two and matched arbitrarily, `(N/2)!` ways.
+Scaling lengths by `j` leaves the number of exact packings fixed and multiplies the junk by
+`e^{Θ(jN log(jN))}`, against an energetic advantage of at most `θ^{jN}`.  So for instances of this kind,
+at fixed `θ`, the wanted count is a super-exponentially small fraction of every sum we know how to
+access, and a reduction would have to extract it by exact cancellation (as Lemma 3.5 does for the
+probes), not by domination.  (This does not exclude a reduction from a different hard problem in which
+the dominant structures themselves carry the hard count.)
+
+**F18. Reformulation as a succession statistic.**  With probes one obtains
+`P(θ) = Σ_π θ^{st(π)}` over the bijections `π` from `C`-positions to `G`-positions, where `st(π)` counts
+the adjacent `C`-positions `i, i+1` of one run with `π(i+1) = π(i) − 1` in one `G`-run — the
+generating function of permutations by "successions" restricted by two run structures; equivalently
+a weighted count of Hamiltonian paths in a complete digraph with weight `θ` on the back-steps inside
+`G`-runs.  With `z = θ − 1`:
+`P(θ) = Σ_c z^{Σ(ℓ−1)c_ℓ} (N − Σ ℓ c_ℓ)! Π_ℓ c_ℓ! · S_C(c) · S_G(c)`, the sum over profiles
+`c = (c_2, c_3, …)` of segment lengths, `S_C(c)` (`S_G(c)`) the number of ways to place disjoint
+segments with profile `c` in the `C`-runs (`G`-runs).  If the runs on one side have bounded length the
+profile space is polynomial and everything is computable in polynomial time; hardness needs unbounded
+run lengths on both sides, where the sum over profiles is exponential.  We could neither evaluate it
+nor reduce a hard problem to it at fixed `z`.
+
+**F19. Code words instead of lengths.**  Blocks over `{C, G}` separated by the inert letter `A`, with
+specificity from words of length `Θ(log n)` (as Condon–Hajiaghayi–Thachuk do in (H1)): sub-words of
+length `≥ 2` pair with complementary sub-words anywhere, and without a non-crossing constraint nothing
+links the three members of a triple (a "link word" joins *any* two blocks that carry it).  With
+pseudoknots allowed only sums (bin capacities) seem able to couple three objects, which leads back to
+runs and cuts.
+
+**F20. Interpolation in the scale.**  For the family obtained by scaling all lengths by `j`, the sum over
+perfect helix covers is an exponential polynomial in `j` (the helix weights `c_L(z)` satisfy
+`c_L = z(c_{L−1} + c_{L−2})`, two characteristic roots), with polynomially many terms, so its
+components could be separated by interpolation in `j`.  But the component of degree zero is not the
+number of exact packings: rigid configurations in which an item is split between two bins also have
+degree zero, and the Ehrhart-type counting polynomials of the flexible configurations have non-zero
+constant terms.
+
+No idea beyond the arithmetic route (Part III: Boltzmann factors with a transcendence measure, i.e.
+`e^{algebraic}` and Lebesgue-almost all) was found for (H2).  The question at algebraic `θ` is left
+open.  Note that `θ = 1` is easy in (H2) (Part IV, remark in IV.2), so a hardness proof must use
+`θ ≠ 1`.
 
 ## E. The arithmetic route at algebraic Boltzmann factors
 

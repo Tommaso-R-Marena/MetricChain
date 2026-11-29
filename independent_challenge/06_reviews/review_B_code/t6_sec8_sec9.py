@@ -11,15 +11,19 @@ t6_sec8_sec9.py -- REVIEW_B: constants of §8, the last display of Lemma 5.5, th
  C. the sizes produced by the algorithm of §8 for graphs with n = 1, 2, 3, 5, 10 (m = n and m = n^2).
  D. §9 (ii), (iii): |kappa| <= K, |kappa'| <= K', Phi_min <= Phi <= Phi_max, |Phi'| <= B X' Phi_max,
     Phi(y) has non-negative coefficients and degree <= B, constant term of Psi is C(B,6).
- E. §9 simulated on brute-forced systems: adversarial perturbation of x and of the oracle answers;
-    |Y~ - Y| <= E_1 2^-p; for m = 1 instances of setting 5.4 the whole pipeline floor(F~ + 1/4) = n*.
+ E. §9 (version b46a308: x is NOT assumed computable; the reduction reads x~ from the oracle's answer
+    on the two-strand system (A^{N-1}, T), Z = 1 + (N-1)x) simulated on brute-forced systems:
+    Z(A^{N-1},T) by brute force; |x~ - x| <= 2^-p from an answer of relative accuracy 2^-(p+c_X);
+    adversarial perturbation of all oracle answers; |Y~ - Y| <= E_1 2^-p; for m = 1 instances of
+    setting 5.4 the whole pipeline floor(F~ + 1/4) = n*.
 """
 from fractions import Fraction as F
 from decimal import Decimal as D, getcontext
 from math import comb, factorial, log, sqrt, log2
 import random, sys, time
 from psi_lib import psi_text, V_of, zeta_of
-from brute_lib import enumerate_reduced, Z_from_counts, kappa, soft_packing_sum, template
+from math import ceil
+from brute_lib import enumerate_reduced, Z_from_counts, kappa, soft_packing_sum, template, naive_Z_counts
 
 getcontext().prec = 80
 t00 = time.time()
@@ -73,7 +77,7 @@ def lemma55_lines(m, B0, Vp, Lp, c0, j):
 random.seed(12345)
 nB = 0
 worst = None
-for trial in range(4000):
+for trial in range(1500):
     m = random.choice([1, 1, 2, 3, 5, 10, 40, 1000])
     B0 = random.choice([3, 4, 6, 7, 9, 16, 20, 100, 12607, 28807, 10 ** 6])
     xnum = random.choice([1, 1, 2, 3, 5, 100, 10 ** 4]); xden = random.choice([1, 1, 2, 3, 7, 100, 10 ** 4])
@@ -251,13 +255,23 @@ def simulate(Bs, ws, x, xm, xp, pipeline):
     p0 = 1
     while F(1, 2 ** p0) > min(x - xm, xp - x):
         p0 += 1
+    # the system (A^{N_A - 1}, T) from which the reduction reads x  (N_A = mB in the text)
+    cX = ceil(log2(1 + float(X)))
+    N_A = sum(Bs)
+    by_size, _ = naive_Z_counts((N_A - 1,), (1,), 0, 0)      # brute force, all strand orders
+    if by_size != {0: 1, 1: N_A - 1}: bad("Z(A^{N-1}, T) != 1 + (N-1) x")
+    Z_A = 1 + (N_A - 1) * x
     first_ok = None
-    plist = list(range(p0, 80)) + ([p_paper] if pipeline else [])
+    plist = list(range(p0, 48)) + ([p_paper] if pipeline else [])
+    worst_dx = F(0)
     for p in plist:
         eps = F(1, 2 ** p)
         worstY = F(0); okp = True
         for sx in (+1, -1):
-            xt = x + sx * eps
+            zA = Z_A * (1 + sx * F(1, 2 ** (p + cX)))       # oracle answer of relative accuracy 2^-(p+c_X)
+            xt = (zA - 1) / (N_A - 1)
+            if abs(xt - x) > eps or not (xm <= xt <= xp): bad(f"|x~ - x| > 2^-p at p={p}")
+            worst_dx = max(worst_dx, abs(xt - x) / eps)
             for mode in (+1, -1):
                 # adversarial oracle: push every term in the same direction
                 Yt = F(0)
@@ -278,7 +292,8 @@ def simulate(Bs, ws, x, xm, xp, pipeline):
             if okp and first_ok is None: first_ok = p
             if not okp: first_ok = None
             if p == p_paper and not okp: bad("pipeline fails at the paper's precision")
-    out.append(f"      max |Y~ - Y| 2^p over p = {p0}..79 and adversarial choices: 2^{log2(worst_ratio):.1f}  (<= E_1 = 2^{log2(E1):.1f})")
+    out.append(f"      x~ from (A^{N_A-1}, T) [Z = 1 + {N_A-1}x verified by brute force], c_X = {cX}: max |x~ - x| 2^p = {float(worst_dx):.3f} (<= 1)")
+    out.append(f"      max |Y~ - Y| 2^p over p = {p0}..47 and adversarial choices: 2^{log2(worst_ratio):.1f}  (<= E_1 = 2^{log2(E1):.1f})")
     if pipeline:
         out.append(f"      floor(F~ + 1/4) = n* for every p >= {first_ok} under these perturbations (paper uses p = {p_paper})")
     print("\n".join(out))

@@ -127,7 +127,17 @@ In the terms of §8 of the frozen statement:
 * **Not achieved — the complete resolution.**  The frozen target is "(R1)–(R3) in (H1) and (H2) for
   every `T > 0`".  In (H2) the temperatures whose Boltzmann factor is algebraic (and the other `θ`
   without (TM)) are not covered.  We have no magnification-free reduction there and no evidence
-  against one; `03_research/FAILED_APPROACHES.md`, section D, records what was tried.
+  against one; `03_research/FAILED_APPROACHES.md`, section D, records what was tried and one structural
+  obstacle (F17: for packing instances in (H2) the wanted structures are a super-exponentially small
+  fraction of every sum we can access at fixed `θ`, so the domination argument of Part I has no
+  analogue).
+
+**Conjecture (not proved here).**  For every real `θ > 0`, `θ ≠ 1`, approximating `PF(·, T, BPS)` for one
+strand with pseudoknots to polynomially many bits is #P-hard.  (Reasons: it holds for all `θ` with (TM)
+— a set of full measure; a polynomial-time algorithm at an algebraic `θ ≠ 1` would have to exploit the
+arithmetic of `θ`, as the contrived model of Theorem III.5 does and as nothing in the stacking model
+suggests; `θ = 1` is the only point where the sum collapses to a closed form.  This is an expectation,
+not evidence.)
 
 **The original question, "Can all red arrows be made grey?", is therefore not fully resolved.**
 
