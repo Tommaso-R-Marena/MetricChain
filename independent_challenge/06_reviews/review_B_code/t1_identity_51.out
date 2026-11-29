@@ -1,0 +1,8 @@
+(1) Psi_x(a,r;N): definition == text formula == closed form == recurrence : 3840 cases, x in ['1/100', '1/7', '1/2', '1', '3/2', '5', '40', '67957/25000'], a<=7, r<=4, -2<=N<=9
+    larger cases (a up to 60, N up to 40): 18 cases
+(2) identity (5.1), law of S_a by exact convolution: 8640 cases (z in ['1/5', '1/3', '1/2', '2/3', '9/10']); edge cases covered: {'a=0': 1080, 'N=0': 960, 'r=0': 2160}
+    [z^n]rho^a = rho(z)^a z^-n P_z(S_a = n): 308 cases
+(3) [z^l](1-z)^-(2r+1) = C(l+2r,2r): 182 cases
+(4) Lemma 4.1 (Omega_x generating function): 312 cases
+
+TOTAL 13300 exact checks, 0 failures, 1.2s

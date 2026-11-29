@@ -1,0 +1,12 @@
+exact (rational sqrt x): mu(z_1)=1, rho(z_1)=1+sqrt x, bound(z_1)=V, V=2/sqrt x+3+sqrt x, V>5, (1-z_1)^2/(2x)=zeta : 60 checks
+numerical: 16 values of x in [1e-6, 1e6], 6400 (x,z) grid points: moments match closed forms; max E xi^2 / V = 0.999001 (<= 1 required); min z_half/zeta = 2.0012 (>= 1 required); min V = 5.828427 (3+2sqrt2 = 5.828427)
+  note: E_{z_1} xi^2 = V/(1+sqrt x) exactly; Var_{z_1} xi = 2/sqrt x.  x: V, E xi^2(z_1), Var(z_1)
+    x=0.0001: V=203, E xi^2=201, Var=200
+    x=0.01: V=23.1, E xi^2=21, Var=20
+    x=1: V=6, E xi^2=3, Var=2
+    x=100: V=13.2, E xi^2=1.2, Var=0.2
+    x=10000: V=103, E xi^2=1.02, Var=0.02
+Lemma 5.3 (with V := E xi^2, the tightest admissible value): 7071 tail events, min [ln bound - ln P] = 5.458e-03 at (0.01, '0.5z1', 1, 0) (>= 0 required)
+e^{-u} <= 1 - u + u^2/2 on u in [0,50] (grid 0.001): True
+
+0 failures, 1.9s
