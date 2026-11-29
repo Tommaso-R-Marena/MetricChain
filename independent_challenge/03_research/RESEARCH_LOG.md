@@ -2,17 +2,17 @@
 
 Times are US Eastern (the session's clock).  The hard stop of the programme is 2026-11-30 15:00.
 
-## 2026-11-29 00:17–01:35 — orientation, literature, selection, freeze
+## 2026-11-29 00:17–01:14 — orientation, literature, selection, freeze
 
 * Cloned the repository; read `consolidated/00_MASTER_INDEX.md` at `fe9f58c`; read the complexity
   division's register of open problems and prior art, and its hardness note.
 * Network: `arxiv.org` and `drops.dagstuhl.de` were blocked by the session's network policy until about
-  00:50, when the research owner opened access.  The saved environment of the repository could not be
+  00:25, when the research owner opened access (the first paper was downloaded at 00:25:21).  The saved environment of the repository could not be
   switched to from a running session.  No Modal credentials are present in this session and none were
   used.
 * Read in full: Ducloz–Shalaby–Woods (arXiv:2506.19756v1).  Read §1 of Shalaby–Woods
   (arXiv:2611.27945v2) and searched the rest: it answers Future work 2 of the former, not Future work 3.
-* Feasibility study for Future work 3 (about one hour of unrecorded scratch reasoning, summarised in
+* Feasibility study for Future work 3 (unrecorded scratch reasoning, summarised in
   `02_problem/FROZEN_PROBLEM_STATEMENT.md` §10).  A prior-art search for one of the ideas found
   Reinhart–De les Coves (arXiv:2610.39731), which already contains the "transcendence measure + LLL"
   decoding for an Ising model.
@@ -21,7 +21,7 @@ Times are US Eastern (the session's clock).  The hard stop of the programme is 2
 Expenditure: this session cannot read its own cost.  It works in bounded checkpoints (each ends with a
 commit and a push) and reports them here.
 
-## 2026-11-29 01:35–02:40 — cycle 1: the two new ideas tested by exhaustive enumeration
+## 2026-11-29 01:14–01:26 — cycle 1: the two new ideas tested by exhaustive enumeration
 
 Obstacle addressed: at a fixed Boltzmann factor `x` the partition function of the base-pair model sums
 over a very large "soft" set of structures; the published hardness isolates the fully paired structures
@@ -45,3 +45,23 @@ by scaling the energy.  Question of the cycle: can structural gadgets do the iso
 Reassessment: the route "probes restrict to a rigid skeleton, length scaling suppresses the wrong
 packings" looks sound for the hard setting (H1) at every fixed `x > 0`, including `x = 1`.  No idea of
 this kind exists yet for (H2).  Next: write the proof with every step explicit, then have it attacked.
+
+*Correction of time stamps (01:43).*  The first two headings of this log were written with estimated
+times that were wrong by up to an hour; they now carry the times of the corresponding commits
+(`75fb0c2` at 01:13:46, `3dd2d7c` at 01:26:21).  From here on every time in this log is read from the
+clock when the entry is written.
+
+## 2026-11-29 01:26–01:43 — cycle 2: the proof written out
+
+* `04_proofs/PART_I_fixed_temperature_hardness_BPM.md`: Theorem 1 (for every rational `x > 0` the
+  partition function of the base-pair model for unpseudoknotted structures of many strands is #P-hard,
+  by a reduction from counting perfect matchings of bipartite graphs), Theorem 1′ (real `x`, approximate
+  oracle), with all lemmas: rotation and walls (2.1, 2.2), the characterisation of the structures of a
+  walled packing system (3.2), probes count free sites (3.4), the linear combination that isolates the
+  saturated part (3.5), the soft packing sum (4.2), entropic magnification with explicit constants
+  (5.5; only Chebyshev and an exponential Markov inequality), perfect matchings to exact packings (6.1).
+* New exhaustive checks, all passed: `check_lemma_C.py` (8 systems; every set of complementary pairs
+  tested against (C1)–(C4)), `check_lemma_M.py` (10 graphs), `check_end_to_end.py` (the linear
+  combination of Lemma 3.5 applied to brute-force partition functions, 3 systems × 4 values of `x`).
+* Lean 4.31.0 with Mathlib v4.31.0 (the pin of the main project) installed; a smoke test builds.
+* Not yet done: independent review of Part I; Parts II–IV; any formalisation.

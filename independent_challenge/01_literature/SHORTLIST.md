@@ -1,6 +1,6 @@
 # Literature investigation and ranked shortlist
 
-Written 2026-11-29 (about 01:15 US Eastern) by the independent research session, **before** the main
+Written 2026-11-29 (committed 01:13 US Eastern) by the independent research session, **before** the main
 proof work.  Everything here was produced by an AI session.  "Read in full" means the session read a text
 conversion (`pdftotext -layout`) of the PDF from the publisher or arXiv; "sections read" names them;
 "search summary" means only the summary returned by a web search was seen.
@@ -18,7 +18,7 @@ conversion (`pdftotext -layout`) of the PDF from the publisher or arXiv; "sectio
 | S7 | MetricChain archive at `fe9f58c`: `consolidated/00_MASTER_INDEX.md` (read in full); complexity division `OPEN_PROBLEMS.md`, `PRIOR_ART.md` (read in full), `STRANDS_NN_HARDNESS.md` (§§0–2, 4–5 read), science workstream `ws_R20/NOTES.md` (literature part) | local files | the archive's own record of S1/S2 and its formalisation "A3′" of the fixed-temperature question, registered there as "OPEN; no approach" |
 | S8 | the four phase-2 branches (`research/phase2-foundations`, `-adaptive-hierarchy`, `-certified-inference`, `-certified-mbar`) | lists of files added relative to the theory head, titles only | none of their new documents concerns nucleic-acid complexity; **not used** |
 
-Limitation recorded at the time: until about 00:50 the session's network policy blocked `arxiv.org` and
+Limitation recorded at the time: until about 00:25 the session's network policy blocked `arxiv.org` and
 `drops.dagstuhl.de`; the research owner then opened network access and S1–S6 were downloaded directly.
 
 Web searches (2026-11-29; "ext" = extended mode):
