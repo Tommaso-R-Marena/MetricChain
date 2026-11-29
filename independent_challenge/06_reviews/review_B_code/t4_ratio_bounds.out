@@ -1,0 +1,52 @@
+cross-check of the DP against explicit enumeration of all m^k maps:
+   A  m=2 B0=7  {2^4,3^2}: n* = 12  (m^k = 64)  ok
+   A' m=2 B0=9  {3^6} (all equal): n* = 20  (m^k = 64)  ok
+   B  m=3 B0=7  {2^6,3^3}: n* = 540  (m^k = 19683)  ok
+   D  m=2 B0=16 {5^4,6^2}: n* = 12  (m^k = 64)  ok
+   E  m=3 B0=16 {5^7,6,7} (no exact map): n* = 0  (m^k = 19683)  ok
+
+summary: instance | x | j_emp | fitted rate | proof rate 1/Lambda | sqrt(x)/(2B_0) | J
+
+proof's bounds at j_0 := min{ j : j B_0 - 6 >= 16 V (B_0+1)^2 }:
+   A  m=2 B0=7  {2^4,3^2}, x=1/1: j_0 = 879, B = 6153, eta = 0.0625
+      (5.5)  max_nonexact ln prod_b E_b = -77.47  <=  2k ln B - j/Lam = 102.41 : True
+      (5.4)  ln E_b(exact bin) = -7.174  >=  -1597.7 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -63.12  <=  3297.8 : True
+      sum: ln R(j_0) = -60.82  <=  3304.9 : True    [0.0s]
+   A  m=2 B0=7  {2^4,3^2}, x=1/10: j_0 = 1412, B = 9884, eta = 0.0625
+      (5.5)  max_nonexact ln prod_b E_b = -31.46  <=  2k ln B - j/Lam = 108.10 : True
+      (5.4)  ln E_b(exact bin) = 0.288  >=  -1534.2 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -32.04  <=  3176.6 : True
+      sum: ln R(j_0) = -29.74  <=  3183.7 : True    [2.7s]
+   A  m=2 B0=7  {2^4,3^2}, x=10/1: j_0 = 995, B = 6965, eta = 0.0625
+      (5.5)  max_nonexact ln prod_b E_b = -277.35  <=  2k ln B - j/Lam = 103.90 : True
+      (5.4)  ln E_b(exact bin) = -26.045  >=  -3084.0 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -225.26  <=  6271.8 : True
+      sum: ln R(j_0) = -222.96  <=  6279.0 : True    [0.8s]
+   B  m=3 B0=7  {2^6,3^3}, x=1/1: j_0 = 879, B = 6153, eta = 0.0625
+      (5.5)  max_nonexact ln prod_b E_b = -84.65  <=  2k ln B - j/Lam = 154.76 : True
+      (5.4)  ln E_b(exact bin) = -7.174  >=  -1597.7 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -63.12  <=  4947.8 : True
+      sum: ln R(j_0) = -55.92  <=  4965.1 : True    [0.1s]
+   B  m=3 B0=7  {2^6,3^3}, x=3/1: j_0 = 863, B = 6041, eta = 0.0625
+      (5.5)  max_nonexact ln prod_b E_b = -146.36  <=  2k ln B - j/Lam = 154.42 : True
+      (5.4)  ln E_b(exact bin) = -13.019  >=  -2038.4 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -107.30  <=  6269.6 : True
+      sum: ln R(j_0) = -100.09  <=  6286.9 : True    [1.0s]
+   C  m=4 B0=7  {2^8,3^4}, x=1/1: j_0 = 879, B = 6153, eta = 0.0625
+      (5.5)  max_nonexact ln prod_b E_b = -91.82  <=  2k ln B - j/Lam = 207.10 : True
+      (5.4)  ln E_b(exact bin) = -7.174  >=  -1597.7 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -63.12  <=  6597.9 : True
+      sum: ln R(j_0) = -50.50  <=  6627.3 : True    [0.2s]
+   D  m=2 B0=16 {5^4,6^2}, x=1/1: j_0 = 1735, B = 27760, eta = 0.0294
+      (5.5)  max_nonexact ln prod_b E_b = -69.69  <=  2k ln B - j/Lam = 120.65 : True
+      (5.4)  ln E_b(exact bin) = -7.711  >=  -3394.5 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -54.27  <=  6909.7 : True
+      sum: ln R(j_0) = -52.19  <=  6916.9 : True    [0.5s]
+   E  m=3 B0=16 {5^7,6,7} (no exact map), x=2/1: j_0 = 1685, B = 26960, eta = 0.0294
+      (5.5)  max_nonexact ln prod_b E_b = -107.36  <=  2k ln B - j/Lam = 181.51 : True
+      (5.4)  ln E_b(exact bin) = -10.941  >=  -3893.9 : True
+      per-beta: max_nonexact ln[(omega/prod r!)/(omega*/6^m)] = -74.54  <=  11863.3 : True
+      sum: ln R(j_0) = -67.40  <=  11880.6 : True    [26.5s]
+
+0 failures, 32.6s

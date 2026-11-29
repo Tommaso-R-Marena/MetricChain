@@ -17,9 +17,9 @@ mu(z) = 1 - eta.  Then, with exact big-integer values of Psi_x and of the coeffi
   other bins E_b <= B^{2 r_b}   (r_b >= 1, W_b <= B),   E_b = z^B  (r_b = 0)
 
 Everything is in natural logs.
-usage: python3 t3_bins.py [quick | main | extreme_large_x | extreme_small_x]   (default: main)
-The two "extreme" groups (x = 10^4 and x = 10^-4) handle integers of millions of bits and are run
-separately so that every run stays below ten minutes.
+usage: python3 t3_bins.py [quick | main | extreme_large_x | extreme_small_x | x1e-4]   (default: main)
+The "extreme" groups (x = 10^4 and x = 10^-3) handle integers of up to a million bits and are run
+separately so that every run stays near ten minutes (extreme_large_x: 10.5 min on the referee's machine).
 """
 from math import sqrt, log, ceil, inf, comb, exp
 import sys, time
@@ -141,8 +141,14 @@ elif GROUP == "extreme_large_x":
     CONFIGS = [(10000, 1, 6)]
     RD = [(3, 1), (4, 2), (6, 7)]
 elif GROUP == "extreme_small_x":
-    CONFIGS = [(1, 10000, 6)]
+    # x = 10^-3.  (x = 10^-4, B_0 = 6 needs N = 159162 and integers of ~2 million bits: one bin takes
+    # ~6 minutes; that run was stopped by the 15-minute limit after the exact bin and one overfull bin,
+    # both of which passed -- see t3_bins_x1e-4_PARTIAL_killed_at_15min.out.  Use "x1e-4" to repeat it.)
+    CONFIGS = [(1, 1000, 6)]
     RD = [(3, 1), (4, 2), (6, 7)]
+elif GROUP == "x1e-4":
+    CONFIGS = [(1, 10000, 6)]
+    RD = [(3, 1)]
 else:
     raise SystemExit("unknown group")
 for (p, q, B0) in CONFIGS:

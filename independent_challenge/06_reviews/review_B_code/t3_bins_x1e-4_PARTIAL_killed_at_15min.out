@@ -1,0 +1,6 @@
+
+x = 1/10000 = 0.0001, B_0 = 6:  V = 203.0100, zeta = 0.4901, z_1 = 0.990099; j = 26528, B = 159168, N = 159162, eta = 0.07143, z = 0.989725, Lambda = 11368.6
+  exact bin: ln E_b = 20.557770 (via Psi) = 20.557770 (via law of S_N);  P(|S_N-(1-eta)N| <= eta N) = 0.966873 (>= 0.75);  (5.4) lower bound ln = -16213.1   [407.2s]
+             P(S_N <= N) = 0.982120;  E[S_N; S_N<=N] = 144911.50 vs (1-eta)N = 147793.36
+  overfull bins:   r_c    d/j   feasible     t/d    ln P(S<=N_c)   -t^2/(2aV)   -d^2/(8(B+d)V)    -j/Lam    ln E_c     ln[C(B,2r)P]
+                     3      1   True      0.5000         -4.637       -2.334          -2.333     -2.333     19.489       60.649   [350.7s]

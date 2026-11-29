@@ -26,6 +26,7 @@ def main():
     rng = random.Random(3232)
     done = 0
     total = 0
+    npred = 0
     t0 = time.time()
     shapes = set()
     while done < 250:
@@ -49,12 +50,13 @@ def main():
             if pred != u:
                 print("LEMMA 3.2 FAILS", B, w, r, s, [(bl[a], bl[b]) for a, b in S])
                 sys.exit(1)
+            npred += pred
             if pred and not noncrossing_in_order(system, bl, S, proof_order(B, w, r, s, bl, S)):
                 print("PROOF ORDER CROSSES", B, w, r, s, [(bl[a], bl[b]) for a, b in S])
                 sys.exit(1)
         done += 1
-    print(f"{done} random walled systems, {total} structures: predicate == exhaustive search; proof order "
-          f"non-crossing whenever the predicate holds  [{time.time() - t0:.1f}s]")
+    print(f"{done} random walled systems, {total} structures ({npred} unpseudoknotted): predicate == exhaustive "
+          f"search; proof order non-crossing whenever the predicate holds  [{time.time() - t0:.1f}s]")
     print("m values:", sorted({len(B) for (B, w, r, s) in shapes}), " k values:", sorted({len(w) for (B, w, r, s) in shapes}),
           " max strands:", max(1 + len(w) + r + s for (B, w, r, s) in shapes))
     print("TEST (b2) PASSED")

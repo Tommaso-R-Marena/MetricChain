@@ -24,3 +24,11 @@ Every statement should depend only on `propext`, `Classical.choice`, `Quot.sound
 #print axioms IMC.alt_descFactorial
 #print axioms IMC.saturated_part
 #print axioms IMC.final_estimate
+#print axioms IMC.exp_neg_le_quadratic
+#print axioms IMC.mgf_neg_le
+#print axioms IMC.lower_tail
+#print axioms IMC.mu_z1
+#print axioms IMC.second_moment_bound_z1
+#print axioms IMC.second_moment_bound_mono
+#print axioms IMC.z_lower_bound
+#print axioms IMC.V_gt_five

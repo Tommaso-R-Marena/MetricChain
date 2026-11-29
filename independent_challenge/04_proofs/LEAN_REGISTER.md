@@ -29,6 +29,8 @@ Stored logs of the research session: `lean/logs/build.log` (last lines of the bu
 | `IMC.triple_sum_iff` | `IMC/PackingArithmetic.lean` | Lemma 6.1(b): a triple has total `B_0` iff indices agree and both vertex items are actual or both dummy | complete |
 | `IMC.alt_choose_choose`, `IMC.binom_inversion`, `IMC.g_inversion` | `IMC/ProbeInversion.lean` | binomial inversion used in Lemma 3.5 | complete |
 | `IMC.Zeq_eq`, `IMC.alt_descFactorial`, `IMC.saturated_part` | `IMC/ProbeInversion.lean` | Lemma 3.5, in the two-step form of its proof: `Σ_l (−1)^l/(l! x^l)·Z^=(m−1, l) = (m−1)!·x^{m−1}·Q(m−1, 0)` for every function `Q` | complete for `x ∈ ℚ`, `x ≠ 0`; the collected form with the coefficients `κ_{r,s}` is not formalised (it is checked numerically by `05_computation/check_end_to_end.py`) |
+| `IMC.exp_neg_le_quadratic`, `IMC.mgf_neg_le`, `IMC.lower_tail` | `IMC/LowerTail.lean` | Lemma 5.3 (lower tail bound) | complete, in measure-theoretic form: independent, measurable, non-negative `X i` with `X i` and `(X i)²` integrable and `∫ (X i)² ≤ V`; identical distribution is not needed |
+| `IMC.mu_z1`, `IMC.second_moment_bound_z1`, `IMC.second_moment_bound_mono`, `IMC.z_lower_bound`, `IMC.V_gt_five` | `IMC/Moments.lean` | Lemma 5.2: `μ(z_1) = 1`; the bound for `E ξ²` is increasing in `z` and equals `V` at `z_1`; part (c); `V > 5` | the algebra only, with `r = √x`; the series `Σ l z^l`, `Σ l² z^l` and the identification of `μ`, `E ξ²` with moments of `ξ` are not formalised |
 | `IMC.final_estimate` | `IMC/FinalEstimate.lean` | last step of Lemma 5.5: `j ≥ 4Λ²c_0²m²B_0 + 40Λm²` implies `18m² + m + c_0 m √(jB_0) − j/Λ ≤ −1` | complete for this step |
 
 ## What is not machine-checked (register of unformalised statements)
@@ -38,8 +40,8 @@ Stored logs of the research session: `lean/logs/build.log` (last lines of the bu
 | Lemma 3.2 (characterisation of the structures of a walled packing system) | paper proof | exhaustive: `check_lemma_C.py`, `check_tagged.py` |
 | Proposition 3.4 (probes count free sites) | paper proof (from Lemma 3.2) | exhaustive: `check_probes.py`, `check_end_to_end.py` |
 | Lemma 4.1 (generating function of `Ω_x`) and Proposition 4.2 (soft packing) | paper proof | exhaustive, as polynomial identities: `check_soft_packing.py` |
-| §5.1 (probabilistic form of `Ψ_x`), Lemmas 5.2, 5.3 | paper proof | reviewer's numerical checks (see `06_reviews`) |
-| Lemma 5.5 except its last step | paper proof | `dominance_numerics.py` (illustration); reviewer's checks |
+| §5.1 (probabilistic form of `Ψ_x`); Lemma 5.2: the two series and the definition of `ξ` | paper proof | reviewer's numerical checks (see `06_reviews`) |
+| Lemma 5.5: the assembly (identity (5.3), the Chebyshev step, the existence of an overfull bin, the comparison) — its inputs Lemma 5.3 and the last step are formalised | paper proof | `dominance_numerics.py` (illustration); reviewer's checks |
 | Lemma 6.1: the sum of the sizes; the count of exact maps | paper proof | exhaustive on small graphs: `check_lemma_M.py` |
 | Proposition 7.1 | paper proof | exhaustive: `check_soft_packing.py` (W) |
 | Theorem 1, Theorem 1′ (assembly, running time, error analysis) | paper proof | — |

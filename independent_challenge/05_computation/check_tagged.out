@@ -1,0 +1,12 @@
+OK   (T1) bins [2, 1] items [2] probes (2, 1) | unpseudoknotted: 118 | predicate: 118
+OK   (T1) bins [1, 1] items [1, 2] probes (2, 1) | unpseudoknotted: 656 | predicate: 656
+OK   (T1) bins [2, 2] items [2, 2] probes (1, 1) | unpseudoknotted: 1519 | predicate: 1519
+OK   (T1) bins [3] items [2, 1] probes (1, 2) | unpseudoknotted: 492 | predicate: 492
+OK   (T2) bins [2, 1] items [3] | Gamma = 1 | systems compared: 12
+OK   (T3) bins [2, 1] items [3] x = 2 | 4 = 4
+OK   (T3) bins [2, 1] items [3] x = 1 | 1 = 1
+OK   (T3) bins [2, 1] items [3] x = 2/5 | 4/25 = 4/25
+OK   (T2) bins [1, 1] items [1, 1] | Gamma = 3 | systems compared: 15
+OK   (T3) bins [1, 1] items [1, 1] x = 2 | 8 = 8
+OK   (T3) bins [1, 1] items [1, 1] x = 1 | 2 = 2
+OK   (T3) bins [1, 1] items [1, 1] x = 2/5 | 8/25 = 8/25
