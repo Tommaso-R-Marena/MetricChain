@@ -67,8 +67,9 @@ Q(m − 1, 0) = x^{−(m−1+Γ)} · Σ_{l=0}^{W} (−1)^l x^{−l} · Z^=(m −
 `Z^=(i, l) = Σ_{b,a} Q(b, a) C(b + Γ, i) x^i C(a, l) x^l`.  As `b ≤ m − 1`, `C(b + Γ, m − 1 + Γ)` is `1` if
 `b = m − 1` and `0` otherwise; and `Σ_{l=0}^{W} (−1)^l C(a, l) = [a = 0]` for `a ≤ W`.  ∎
 
-**Theorem 1-ind [P].**  Theorems 1 and 1′ and Corollary 1.1 of Part I hold with `Z^ind_x` in place of
-`Z_x`.
+**Theorem 1-ind [P].**  Theorems 1 and 1′ of Part I, and the hardness statement of Corollary 1.1, hold
+with `Z^ind_x` in place of `Z_x`.  (Whether counting the *classes* of unpseudoknotted structures is in
+#P is not addressed: it would need a polynomial-time canonical representative of a class.)
 
 *Proof.*  Run the algorithm of Part I §8 with the tagged systems, `0 ≤ r ≤ m − 1 + Γ`, `0 ≤ s ≤ W`
 (`Γ = 3m(3m+1)/2`), and `Y` computed by Lemma IV.3 instead of Lemma 3.5.  `Y = Q(m − 1, 0)` is the same
@@ -81,6 +82,16 @@ Lemma IV.3 on three systems at three values of `x`.)
 
 *Remark.*  The same tagged systems can be used in the distinguishable convention (with `g` in place of
 `ĝ`), so one family of instances serves both conventions.
+
+**Corollary 10.1-ind [P].**  The three reductions of Corollary 10.1 exist in the indistinguishable
+convention as well.
+
+*Proof.*  `PF ≤ dPF` by the same binary search.  `dMFE` is the same problem in both conventions.  For
+`#SSEL ≤ PF` we need the number of classes with `K` pairs to be computable in polynomial time with a
+#P oracle: let `Γ_s` be the group of the permutations of the strands that preserve sequences (a product
+of symmetric groups, of known order); by the lemma of Cauchy–Frobenius ("Burnside") the number of
+classes is `|Γ_s|^{−1}` times the number of pairs `(γ, S)` with `γ ∈ Γ_s`, `S ∈ Ω(s)`, `|S| = K` and
+`γ·S = S`, and that number is a #P function (Proposition II.6).  Then use Theorem 1-ind.  ∎
 
 ---
 

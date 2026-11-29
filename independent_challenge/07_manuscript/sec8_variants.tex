@@ -89,9 +89,17 @@ $\sum_{l=0}^{W}(-1)^l\binom al=[a=0]$ for $a\le W$.
 \end{proof}
 
 \begin{theorem}\label{thm:ind}
-Theorems~\ref{thm:main} and~\ref{thm:main-real} and Corollary~\ref{cor:count} hold with
-$Z^{\mathrm{ind}}_x$ in place of $Z_x$.
+Theorems~\ref{thm:main} and~\ref{thm:main-real}, and the hardness statement of
+Corollary~\ref{cor:count}, hold with $Z^{\mathrm{ind}}_x$ in place of $Z_x$.
 \end{theorem}
+
+\noindent(We do not address whether counting the \emph{classes} of structures is in \#P; this would need a
+polynomial-time canonical representative of a class.) Corollary~\ref{cor:grey} also holds in this
+convention: $\dMFE$ is the same problem, $\PF\le\dPF$ is the same binary search, and for $\SSEL\le\PF$ the
+number of classes with $K$ pairs is computable with a \#P oracle, because by the Cauchy--Frobenius lemma
+it equals $|\Gamma|^{-1}$ times the number of pairs $(\gamma,S)$ with $\gamma$ in the group $\Gamma$ of
+sequence-preserving permutations of the strands, $S$ an unpseudoknotted structure with $K$ pairs and
+$\gamma S=S$.
 
 \begin{proof}
 Run the algorithm of Section~\ref{sec:proofs} with the tagged systems, for $0\le r\le m-1+\Gamma$ and

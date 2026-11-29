@@ -35,3 +35,19 @@
   B=(1, 1) w=(1, 1)  (r up to 4, s up to 2, up to 9 strands):  Q(m-1,0) = [0, 0, 2]   identity holds   [4 s]
   B=(3,) w=(1, 2)  (r up to 3, s up to 3, up to 9 strands):  Q(m-1,0) = [0, 0, 0, 2]   identity holds   [6 s]
   B=(1, 1, 1) w=(2,)  (r up to 3, s up to 2, up to 7 strands):  Q(m-1,0) = []   identity holds   [6 s]
+  B=(2, 2) w=(2, 2)  (r up to 4, s up to 4, up to 11 strands):  Q(m-1,0) = [0, 0, 0, 0, 2]   identity holds   [284 s]
+
+--- Lemma IV.3 as an algebraic identity for random Q(b,a) (exact rationals, random x) ---
+
+=== test_IV summary ===
+IV.1 checks                                                  39453
+IV.2 systems                                                 58
+IV.3 algebraic trials                                        300
+IV.3 systems                                                 9
+cross-checks literal identification vs one-base invariant    124
+degenerate-case counterexamples to Prop. IV.2 as stated      5
+structures (algo II.6)                                       1933967
+structures (bf)                                              151085
+systems identified by the one-base invariant only            1
+time 285 s
+RESULT (excluding the degenerate case, reported separately): ALL AGREE
