@@ -1,0 +1,13 @@
+exact-model design L ['(75, 45; sigma 60)', '(105, 15; sigma 60)', '(75, 75; sigma 60)', '(60, 45; sigma 60)'] [8.8, 7.2, 6.5, 6.3]
+exact-model design T ['(15, 15; sigma 30)', '(15, -15; sigma 15)', '(-15, 45; sigma 15)', '(15, -45; sigma 15)'] [332.8, 151.4, 64.1, 58.8]
+written rehearsal_pilot_L_10000.json  (24 repetitions, 12 s)
+written rehearsal_pilot_T_10000.json  (24 repetitions, 11 s)
+written rehearsal_exact_L_10000.json  (24 repetitions, 9 s)
+written rehearsal_exact_T_10000.json  (24 repetitions, 9 s)
+written rehearsal_umbrella_both_10000.json  (24 repetitions, 3 s)
+written rehearsal_pilot_L_100000.json  (24 repetitions, 42 s)
+written rehearsal_pilot_T_100000.json  (24 repetitions, 40 s)
+written rehearsal_exact_L_100000.json  (24 repetitions, 27 s)
+written rehearsal_exact_T_100000.json  (24 repetitions, 20 s)
+written rehearsal_umbrella_both_100000.json  (24 repetitions, 12 s)
+DONE

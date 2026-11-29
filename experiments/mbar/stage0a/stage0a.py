@@ -4,10 +4,10 @@ docs/engineering/phase3/PROPOSAL.md of the certified-inference division at commi
 
 Certified statements are computed with the certified-inference division's library at that commit, read-only
 (MC_ENG_LIB points to a checkout of it): the likelihood-ratio intervals with proven ends (certinf/lrregion.py), the
-envelopes, the one-sided product test (Theorem M1'') and the two-sided one (Theorem M1); the standard interval is
-their `p3lib.mbar_events` (multistate estimate, delta-method error of the logarithm).  Ours: the population, the
-pilot, the design rule (d9mbar.population, Theorem A3 on the pilot's fitted model), the bookkeeping, and the
-unsampled-target certificate written from the statement of their Theorem M1'.
+envelopes, the one-sided product test (Theorem M1'') and the two-sided one (Theorem M1).  Ours: the population, the
+pilot, the design rule (d9mbar.population, Theorem A3 on the pilot's fitted model), the bookkeeping, the standard
+interval (their formula on our fit; checked against PyMBAR), and the unsampled-target certificate written from the
+statement of their Theorem M1'.
 
     python stage0a.py run --population surrogate|real --seed-base S [--reps 300] [--procs 4] [--arms ...]
 """
@@ -38,11 +38,9 @@ if not os.path.isdir(os.path.join(ENG_LIB, "src", "metricchain_eng")):
     raise SystemExit("set MC_ENG_LIB to a checkout of research/phase2-certified-inference at " + ENG_COMMIT[:8]
                      + "  (git worktree add --detach <dir> " + ENG_COMMIT[:8] + ")")
 sys.path.insert(0, os.path.join(ENG_LIB, "src"))
-sys.path.insert(0, os.path.join(ENG_LIB, "experiments", "eng", "phase3"))
 from metricchain_eng.certinf import lrregion                   # noqa: E402
 from metricchain_eng.certinf.multistate import (certify_upper_event, certify_upper_pooled,   # noqa: E402
                                                 weight_envelopes)
-import p3lib                                                   # noqa: E402
 
 RES = os.path.join(HERE, "results")
 ALPHA_F, DELTA_P, DELTA_1 = 0.02, 0.03, 0.05       # free energies + product test = 0.05; target-only methods 0.05
@@ -114,16 +112,51 @@ def merge(a, b):
 
 
 # ------------------------------------------------------------------------------------------ fit, standard interval
+def _fit_damped(lq, s, w, y0, iters=300, tol=1e-10):
+    """Fallback for the multistate fit: damped Newton on the label objective with the first coordinate fixed."""
+    ls = np.log(s)
+    y = y0.copy()
+    val, pbar, H, _ = lrregion._lobj(y, lq, ls, s, w)
+    for _ in range(iters):
+        g = (pbar - s)[1:]
+        if float(np.max(np.abs(g))) < tol:
+            return y, True
+        try:
+            step = np.linalg.solve(H[1:, 1:], -g)
+        except np.linalg.LinAlgError:
+            step = -g
+        dec = float(-g @ step)
+        if not (math.isfinite(dec) and dec > 0):
+            step, dec = -g, float(g @ g)
+        t = 1.0
+        while t >= 1e-12:
+            yn = y.copy()
+            yn[1:] += t * step
+            vn, pn, Hn, _ = lrregion._lobj(yn, lq, ls, s, w)
+            if math.isfinite(vn) and vn <= val - 1e-4 * t * dec:
+                break
+            t *= 0.5
+        if t < 1e-12:
+            return y, float(np.max(np.abs(g))) < 1e-7
+        y, val, pbar, H = yn, vn, pn, Hn
+    return y, False
+
+
 def fit(lq, n, w, f_init=None):
-    """Multistate fit on rows lq (points x states) with multiplicities w; n[j] > 0 draws of state j; f[0] = 0."""
+    """Multistate fit (solution of the MBAR equations) on rows lq (points x states) with multiplicities w;
+    n[j] > 0 draws of state j; f[0] = 0; nan everywhere if no solution was found.  Newton iteration of the
+    certified-inference library, with a damped Newton iteration of ours as fallback."""
     n = np.asarray(n, float)
     if len(n) == 1:
         return np.zeros(1)
     s = n / n.sum()
+    ww = w / w.sum()
     y0 = np.zeros(len(n)) if f_init is None else np.asarray(f_init, float)
-    y, _, _, _, ok = lrregion._newton(y0, s, lq, np.log(s), s, w / w.sum(), int(np.argmax(s)))
-    if not ok or not np.all(np.isfinite(y)):
-        y = p3lib.fit(lq, n, w, f_init)
+    y, pbar, _, _, ok = lrregion._newton(y0, s, lq, np.log(s), s, ww, int(np.argmax(s)))
+    if not (ok and np.all(np.isfinite(y)) and float(np.max(np.abs(pbar - s))) < 1e-8):
+        y, ok = _fit_damped(lq, s, ww, y0 - y0[0])
+        if not (ok and np.all(np.isfinite(y))):
+            return np.full(len(n), np.nan)
     return y - y[0]
 
 
@@ -132,12 +165,28 @@ def cp_upper(k, n, delta=DELTA_1):
 
 
 def mbar_limit(lq, C, ev):
-    """Standard interval for a SAMPLED target (state 0): (estimate, standard error of its logarithm, one-sided
-    asymptotic 95 % upper limit).  `p3lib.mbar_events` of the certified-inference division."""
-    (p, se), = p3lib.mbar_events(lq, C, [ev.astype(float)], target=0)[0]
-    if not (p > 0 and math.isfinite(se)):
-        return float(p), math.inf, 1.0
-    return float(p), float(se), float(min(1.0, p * math.exp(Z95 * se)))
+    """Standard interval for a SAMPLED target (state 0): (multistate estimate of P_target(event), delta-method
+    standard error of its logarithm, one-sided asymptotic 95 % upper limit estimate * exp(1.645 se)).  The
+    asymptotic covariance in its K x K form with the event as an additional unsampled state, as in
+    `p3lib.mbar_events` of the certified-inference division, on our own fit; equal to PyMBAR's
+    compute_expectations (test_stage0a.py)."""
+    n, c = C.sum(axis=1), C.sum(axis=0)
+    fh = fit(lq, n, c)
+    if not np.all(np.isfinite(fh)):
+        return 0.0, math.inf, 1.0
+    W = np.exp(fh + lq - logsumexp(np.log(n) + fh + lq, axis=1)[:, None])        # p_j / (N m) at the points
+    wk = W[:, 0] * ev
+    p = float(c @ wk)
+    if not p > 0:
+        return 0.0, math.inf, 1.0
+    Wa = np.column_stack([W, wk / p])
+    O = (Wa.T * c) @ Wa
+    evals, V = np.linalg.eigh(O)
+    A = (V * np.sqrt(np.clip(evals, 0.0, None))) @ V.T
+    Nd = np.concatenate([n, [0.0]])
+    Th = A @ np.linalg.pinv(np.eye(len(O)) - (A * Nd) @ A, rcond=1e-9, hermitian=True) @ A
+    se = math.sqrt(max(float(Th[0, 0] + Th[-1, -1] - 2 * Th[0, -1]), 0.0))
+    return p, se, float(min(1.0, p * math.exp(Z95 * se)))
 
 
 def mbar_limit_unsampled(lq, n, w, ev):
@@ -146,6 +195,8 @@ def mbar_limit_unsampled(lq, n, w, ev):
     unsampled states of the asymptotic covariance), upper limit.  Formula as in exp_e.py of the same division."""
     n = np.asarray(n, float)
     fh = fit(lq, n, w)
+    if not np.all(np.isfinite(fh)):
+        return 0.0, math.inf, 1.0
     lse = logsumexp(np.log(n) + fh + lq, axis=1)
     wt = np.exp(-(lse - lse.min())) * w                        # target weights of the points (with multiplicity)
     f = ev.astype(float)
@@ -465,6 +516,28 @@ def one_rep_umbrella(args):
     return out
 
 
+def _blank_design():
+    return dict(K=0, n_state=0, cert_one=(1.0, "error"), cert_two=(1.0, "error"), half_width=math.inf, lower_slack=None,
+                seconds_cert=0.0, mbar_prod=(0.0, math.inf, 1.0), seconds_mbar=0.0, oracle=(1.0, "error"),
+                hits_validation=0, mbar_all=(0.0, math.inf, 1.0), windows=["error"])
+
+
+def safe_rep(args):
+    """A repetition that raises is kept as a row in which every method is unusable, with the error text: it is
+    counted, never dropped."""
+    fn, rest = args
+    try:
+        return fn(rest)
+    except Exception as err:                                   # noqa: BLE001
+        if fn is one_rep_umbrella:
+            keys = sorted(rest[1])
+            return dict(r=rest[-1], error=repr(err)[:300], diag=dict(half_width=math.inf, reference=-1, seconds=0.0),
+                        events={k: dict(cert=(1.0, "error"), mbar=(0.0, math.inf, 1.0)) for k in keys})
+        r = rest[6]
+        return dict(r=r, error=repr(err)[:300], pilot=dict(n_pilot=int(PILOT_FRAC * rest[4]), fallback="error", predicted=[]),
+                    seconds_pilot=0.0, designs={m: _blank_design() for m in M_WINDOWS}, cp=(1.0, 0))
+
+
 _POP = {}
 
 
@@ -482,6 +555,11 @@ def exact_design(P, key):
     chosen, hist = greedy_design(Pt, None, P.ind[key], lambda c: P0.window_logq(P.phi, P.psi, dic[c]), max(M_WINDOWS),
                                 ncand=len(dic))
     return [dic[c] for c in chosen], hist
+
+
+def _exact_job(args):
+    pname, events, sha, key = args
+    return exact_design(_population(pname, events, sha), key)
 
 
 # ------------------------------------------------------------------------------------------ runner
@@ -512,6 +590,7 @@ def main():
     ap.add_argument("--arms", default="pilot,exact,umbrella")
     ap.add_argument("--N", default=",".join(str(n) for n in N_VALUES))
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--skip-existing", action="store_true", help="resume: cells whose file exists are not recomputed (same seeds)")
     a = ap.parse_args()
     sha = None
     if a.events:
@@ -538,8 +617,9 @@ def main():
     if a.cmd == "exact-designs" or ("exact" in arms and not os.path.exists(exact_file)):
         t0 = time.time()
         ex = {}
-        for k in keys:
-            wins, hist = exact_design(P, k)
+        with Pool(min(a.procs, len(keys))) as pl:
+            got = pl.map(_exact_job, [(a.population, events, sha, k) for k in keys], chunksize=1)
+        for k, (wins, hist) in zip(keys, got):
             ex[k] = dict(windows=[list(w) for w in wins], n_relvar=hist, text=[P0.fmt_window(w) for w in wins])
             print("exact-model design", k, ex[k]["text"], [round(h, 1) for h in hist], flush=True)
         with open(exact_file, "w") as fh:
@@ -551,6 +631,9 @@ def main():
             cells = keys if arm != "umbrella" else ["both"]
             for key in cells:
                 out = os.path.join(RES, "%s_%s_%s_%d.json" % (a.tag, arm, key, N))
+                if a.skip_existing and os.path.exists(out):
+                    print("kept    %s" % os.path.basename(out), flush=True)
+                    continue
                 t0 = time.time()
                 if arm == "pilot":
                     jobs, fn = [(a.population, events, sha, key, N, a.seed_base, r) for r in range(a.reps)], one_rep
@@ -560,10 +643,11 @@ def main():
                 else:
                     jobs, fn = [(a.population, events, sha, N, a.seed_base, r) for r in range(a.reps)], one_rep_umbrella
                 with Pool(a.procs) as pl:
-                    rows = pl.map(fn, jobs, chunksize=1)
+                    rows = pl.map(safe_rep, [(fn, j) for j in jobs], chunksize=1)
+                nerr = sum("error" in r for r in rows)
                 with open(out, "w") as fh:
-                    json.dump(_jsonable(dict(meta=meta, arm=arm, event=key, N=N, seconds=time.time() - t0, rows=rows)), fh)
-                print("written %s  (%d repetitions, %.0f s)" % (os.path.basename(out), len(rows), time.time() - t0), flush=True)
+                    json.dump(_jsonable(dict(meta=meta, arm=arm, event=key, N=N, seconds=time.time() - t0, errors=nerr, rows=rows)), fh)
+                print("written %s  (%d repetitions, %d errors, %.0f s)" % (os.path.basename(out), len(rows), nerr, time.time() - t0), flush=True)
     print("DONE", flush=True)
 
 
