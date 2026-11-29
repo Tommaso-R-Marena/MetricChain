@@ -1,0 +1,22 @@
+Sun Nov 29 03:50:02 UTC 2026
+770dc43cf92825336364fc97f84769ecd557e524
+exact-model design B ['(-105, 75; sigma 30)', '(-135, 75; sigma 30)', '(-75, 75; sigma 30)', '(-75, 75; sigma 15)'] [23.8, 20.1, 16.9, 16.6]
+exact-model design L ['(75, 75; sigma 60)', '(45, 45; sigma 60)', '(105, 45; sigma 60)', '(45, 75; sigma 60)'] [8.0, 6.5, 6.0, 5.8]
+exact-model design X ['(15, 75; sigma 30)', '(-15, 75; sigma 15)', '(-15, 45; sigma 15)', '(45, 75; sigma 60)'] [102.2, 64.3, 51.9, 41.3]
+written registered_pilot_B_10000.json  (300 repetitions, 0 errors, 140 s)
+written registered_pilot_L_10000.json  (300 repetitions, 0 errors, 143 s)
+written registered_pilot_X_10000.json  (300 repetitions, 0 errors, 142 s)
+written registered_exact_B_10000.json  (300 repetitions, 0 errors, 112 s)
+written registered_exact_L_10000.json  (300 repetitions, 0 errors, 114 s)
+written registered_exact_X_10000.json  (300 repetitions, 0 errors, 107 s)
+written registered_umbrella_both_10000.json  (300 repetitions, 0 errors, 42 s)
+written registered_pilot_B_100000.json  (300 repetitions, 0 errors, 560 s)
+written registered_pilot_L_100000.json  (300 repetitions, 0 errors, 546 s)
+written registered_pilot_X_100000.json  (300 repetitions, 0 errors, 494 s)
+written registered_exact_B_100000.json  (300 repetitions, 0 errors, 332 s)
+written registered_exact_L_100000.json  (300 repetitions, 0 errors, 337 s)
+written registered_exact_X_100000.json  (300 repetitions, 0 errors, 267 s)
+written registered_umbrella_both_100000.json  (300 repetitions, 0 errors, 179 s)
+DONE
+registered run exit 0
+Sun Nov 29 04:52:41 UTC 2026

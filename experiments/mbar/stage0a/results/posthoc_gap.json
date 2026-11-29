@@ -1,0 +1,86 @@
+{
+ "note": "POST HOC; see the docstring of posthoc_gap.py",
+ "cells": [
+  {
+   "event": "B",
+   "windows": 1,
+   "F": 5.132005121342323,
+   "F_oracle": 2.103041112345489,
+   "needed_share": 0.8689456571700962,
+   "median_half_width": 0.03695739570264256,
+   "F_ideal_rough": 2.724044399048586
+  },
+  {
+   "event": "B",
+   "windows": 2,
+   "F": 6.601513455446715,
+   "F_oracle": 1.9106371130178779,
+   "needed_share": 0.8743597477402352,
+   "median_half_width": 0.04489809699016545,
+   "F_ideal_rough": 2.592946103774741
+  },
+  {
+   "event": "B",
+   "windows": 4,
+   "F": 7.12892919451945,
+   "F_oracle": 1.5509100982945718,
+   "needed_share": 0.8298518012697809,
+   "median_half_width": 0.07331474197489829,
+   "F_ideal_rough": 2.5203399780618856
+  },
+  {
+   "event": "L",
+   "windows": 1,
+   "F": 4.309348720953958,
+   "F_oracle": 1.4418812832661052,
+   "needed_share": 0.6309918979979434,
+   "median_half_width": 0.035261369604460246,
+   "F_ideal_rough": 2.3758402466949518
+  },
+  {
+   "event": "L",
+   "windows": 2,
+   "F": 4.788205301159266,
+   "F_oracle": 1.3622318230129542,
+   "needed_share": 0.6678993038782493,
+   "median_half_width": 0.04033601204721571,
+   "F_ideal_rough": 2.433132098156809
+  },
+  {
+   "event": "L",
+   "windows": 4,
+   "F": 5.881046026801263,
+   "F_oracle": 1.4132108293581893,
+   "needed_share": 0.7567526279250908,
+   "median_half_width": 0.050596639499352114,
+   "F_ideal_rough": 2.7150255419538833
+  },
+  {
+   "event": "X",
+   "windows": 1,
+   "F": 4.521920149376791,
+   "F_oracle": 2.097465692211242,
+   "needed_share": 0.8339691196924505,
+   "median_half_width": 0.06741810877675913,
+   "F_ideal_rough": 2.6378045766379423
+  },
+  {
+   "event": "X",
+   "windows": 2,
+   "F": 5.294367294211313,
+   "F_oracle": 1.6179576454344191,
+   "needed_share": 0.7600805027646939,
+   "median_half_width": 0.10843426891388841,
+   "F_ideal_rough": 2.6436542562271232
+  },
+  {
+   "event": "X",
+   "windows": 4,
+   "F": 5.797754415390031,
+   "F_oracle": 1.5022575668073306,
+   "needed_share": 0.7677236258427533,
+   "median_half_width": 0.10949474395078473,
+   "F_ideal_rough": 2.601361631211132
+  }
+ ]
+}

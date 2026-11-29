@@ -4,6 +4,20 @@
 an AI session; **no human has read any of it**, and nothing has been compared with an experiment.
 The work is bounded and has stopped; it does not resume without authorisation.*
 
+## Stage 0a (added 2026-11-29): the finite-population test — criterion not met
+
+Under the research owner's authorization of stage 0a of the certified-inference division's proposal
+(`docs/engineering/phase3/PROPOSAL.md` on their branch at `942c98b1`): the one-sided rare-event
+certificate with windows chosen from a pilot, on the public alanine-dipeptide (φ, ψ) frames as an exact
+finite population.  **Result: the pre-established criterion is not met** (logarithmic excess 4.3 to
+7.1 times the standard interval's at `10⁵` draws; the gate asked for at most 2.5); no certified bound
+was wrong in 23 400 certificates.  Read [`stage0a/STAGE0A_REPORT.md`](stage0a/STAGE0A_REPORT.md);
+protocol frozen before the run: [`stage0a/PROTOCOL_STAGE0A.md`](stage0a/PROTOCOL_STAGE0A.md); generated
+tables and verdicts: [`stage0a/TABLES_STAGE0A.md`](stage0a/TABLES_STAGE0A.md).  Code, data and results:
+`experiments/mbar/stage0a/` (the certified-inference library is needed read-only:
+`git worktree add --detach <dir> 942c98b1; export MC_ENG_LIB=<dir>`).  Stages 0b, 0c and 1 were not
+started.  Not a validation of anything under realistic sampling.
+
 ## Phase III (added 2026-11-28/29; the text below this section is the Phase II snapshot of commit `8d6bb08`)
 
 Correlated sampling and scientific validation, under the research owner's Phase III directive:

@@ -4,6 +4,17 @@
 branches, the Phase II branches of the other divisions and the consolidated archive are not modified).
 Identifier prefix `MBAR-`.  Updated at the last commit of this branch.*
 
+**Stage 0a (2026-11-29; the research owner's authorization "stage 0a only").**  Stage 0a of the
+certified-inference division's `PROPOSAL.md` (their commit `942c98b1`), executed here: the one-sided
+rare-event certificate with windows chosen from a pilot by this division's rule, on the public
+alanine-dipeptide frames as an exact finite population; protocol frozen and pushed before the run
+(`770dc43c`).  **Outcome: the first condition of the proposal's gate is not met** (factor 4.3–7.1 at
+`10⁵` draws against a required 2.5); no certified bound wrong in 23 400 certificates; Theorem M1′ run
+against a known answer for the first time without a wrong bound; the pilot version of the design rule
+works; the standard interval was calibrated (5.5 %).  Report: `docs/mbar/stage0a/STAGE0A_REPORT.md`.
+Sent: `messages/mbar/MBAR-MSG-0005.md` (notice), `MBAR-MSG-0006.md` (result).  Stages 0b, 0c and 1 not
+started; no Modal job, no molecular dynamics; the division has stopped and no process is active.
+
 **Phase III (2026-11-28/29; one bounded checkpoint; the Phase II snapshot is commit `8d6bb08`).**
 Directive "MetricChain Phase III — Certified MBAR: Correlated Sampling and Scientific Validation".
 Done: the frozen local controls executed as registered (allocation prediction met in 9 of 9 cells; two

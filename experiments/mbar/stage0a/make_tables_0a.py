@@ -206,7 +206,8 @@ def main():
                 c1 = summary(*cert_arrays(rows, m, "cert_one")[:2], p)
                 orc = summary(*cert_arrays(rows, m, "oracle")[:2], p)
                 mp = summary(*mbar_arrays(rows, m, "mbar_prod"), p)
-                for nm, s in (("CERT-1 (exact-model windows)", c1), ("ORACLE (exact-model windows)", orc)):
+                c2x = summary(*cert_arrays(rows, m, "cert_two")[:2], p)      # tallied only (added after the run; no verdict uses it)
+                for nm, s in (("CERT-1 (exact-model windows)", c1), ("CERT-2 (exact-model windows)", c2x), ("ORACLE (exact-model windows)", orc)):
                     w = tot_wrong.setdefault(nm, [0, 0])
                     w[0] += s["wrong"]; w[1] += s["n"]
                 loss = None
