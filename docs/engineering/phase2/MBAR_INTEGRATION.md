@@ -7,6 +7,9 @@ unrefereed** unless a different status is given; the numerical checks are named 
 Software: `src/metricchain_eng/certinf/multistate.py`; tests `tests/eng/test_certinf_multistate.py`;
 experiments `experiments/eng/phase2_mbar/` (predictions written before the runs: `PREDICTIONS.md` there).*
 
+> **Closed 2026-11-29 by the research owner (directive D-15): this line of work is not continued.  The
+> mathematics below is kept as a documented result; why the line was closed: `../DEAD_ENDS.md`, ED-16.**
+>
 > **Phase III (2026-11-28/29): read `../phase3/VERIFICATION.md` and `../phase3/REPORT.md` first.**  This note
 > was examined by two independent referees and by the certified-MBAR division.  Its Theorem M1 and its
 > numbers stand, with corrections: two hypotheses of Theorem M1 were missing from its statement; the ends of

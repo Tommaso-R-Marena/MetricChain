@@ -1,5 +1,12 @@
 # Phase III of the Computational Research Division — index
 
+> **CLOSED on 2026-11-29 by the research owner (directive D-15, `../DIRECTIVES.md`).**  The line of work on
+> the multistate rare-event certificate ends here.  Stages 0b, 0c and 1 of `PROPOSAL.md` will not be run;
+> no molecular-dynamics campaign.  Kept as a documented result, not as a capability claim: the corrected
+> statements and proofs (`VERIFICATION.md`), the routines in `src/metricchain_eng/certinf/` with their
+> tests, and every report and negative result below.  Why it was closed, in one page: `../DEAD_ENDS.md`,
+> entry ED-16; the last experiment: `STAGE0A.md`.  Everything below is unchanged.
+
 Branch `research/phase2-certified-inference`; work of the research owner's directive D-13
 (`../DIRECTIVES.md`): one bounded checkpoint on the independent verification and assessment of the combined
 MBAR–MetricChain rare-event certificate, 2026-11-28/29.  **The checkpoint is complete and the division has

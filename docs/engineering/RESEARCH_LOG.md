@@ -616,3 +616,11 @@ large-sample variance formula for a design that does not sample the target is do
 are essentially never drawn, which a first version of a unit test mistook for a bug; the design rule
 minimises the variance of the estimate, which is the wrong objective for the certificate when the event
 borders a populated basin (more windows made it worse there).
+
+**Added 2026-11-29, about 05:52 UTC (directive D-15).**  The research owner answered the recommendation of
+stage 0a with "Close the line".  **The line of work on the multistate rare-event certificate is closed.**
+Nothing of it is to be resumed: not stages 0b, 0c or 1 of `phase3/PROPOSAL.md`, not the molecular-dynamics
+campaign of MBAR-REQ-0001.  What is kept and why it was closed: `DEAD_ENDS.md`, entry ED-16;
+`phase3/README.md`.  No file was deleted, no code changed, no message sent to another division.  The
+division has stopped; nothing is running or scheduled; a new session does only what the research owner
+asks in that session.

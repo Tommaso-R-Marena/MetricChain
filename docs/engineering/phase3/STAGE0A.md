@@ -6,6 +6,9 @@ protocol (`experiments/eng/phase3/stage0a/PROTOCOL.md`) was committed and pushed
 from the population; this file reports the outcome against it.  Stages 0b, 0c and 1 have not been started
 and are not proposed.*
 
+> **Decision, 2026-11-29 (directive D-15).**  The research owner accepted the recommendation of section 9
+> and closed this line of work.  The text below is as it was written before the decision.
+
 ## 1. Answer
 
 **The criterion fixed in advance is not met, in any of the three events.**  At 10⁵ draws the certificate,

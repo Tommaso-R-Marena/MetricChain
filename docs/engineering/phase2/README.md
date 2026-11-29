@@ -8,6 +8,7 @@ automatically resume."); start with `FINAL_REPORT.md`.  **Since the owner's dire
 (a fourth division on multistate free-energy estimation; "Continue your existing bounded research cycles")
 the division works in bounded cycles on that collaboration only: `MBAR_INTEGRATION.md`.
 **Phase III (directive D-13) verified, corrected and assessed that collaboration: `../phase3/README.md`.**
+**That line of work was closed by the research owner on 2026-11-29 (directive D-15; `../DEAD_ENDS.md`, ED-16).**
 
 | file | what |
 |---|---|

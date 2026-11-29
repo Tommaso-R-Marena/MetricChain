@@ -216,3 +216,38 @@ whole range or restrict the range in the code.
 * **`p3lib.fit`** (damped Newton with a fixed decrement tolerance) spins in its line search at the rounding
   floor; minutes per bootstrap resample.  Stop on the absence of measurable decrease, then polish with full
   steps (`certinf/lrregion._newton`).
+
+## ED-16  The multistate rare-event certificate as a practical capability — line closed by the research owner (2026-11-29)
+
+*Idea.*  Combine a finite-sample test (a product of bounded payoffs) with a likelihood-ratio region for the
+free energies of umbrella windows, so that the probability of a rare event gets an upper bound that is
+*guaranteed* at a stated level and still close to the usual multistate (MBAR) error bar (Phase II addendum
+under D-12; Theorems M1, M1′, M1″).
+
+*What showed it not worth pursuing.*
+
+* Phase III (D-13; `phase3/REPORT.md`): with independent exact draws on one-dimensional models the
+  certificate is four to five times wider in logarithm than the standard interval, which was calibrated
+  wherever it was tested; on public umbrella data the certificate is 10 to 7 000 times the estimate; the
+  comparison made in Phase II had flattered it.
+* Stage 0a (D-14; `phase3/STAGE0A.md`), against a criterion fixed before the run: on a two-dimensional
+  landscape, with windows chosen from a pilot, the ratio is 4.0, 12.0 and 4.4 where 2.5 was required; no
+  campaign reaches 2.5; with exact free energies the test would still miss it for one of the three events.
+* The guarantee assumes independent draws.  A simulation does not deliver them; with a trapped chain the
+  certificate was wrong as often as every other method (Phase III, experiment D2); and no experiment of
+  ours tested it on real sampling against a known answer.
+
+*What it is still good for* (kept as a documented result, not as a capability claim).  Where its hypothesis
+held, the certificate was never wrong in any experiment of Phases II and III.  For an event in a region
+the target almost never visits it is tighter than the exact binomial bound (by a third at probability
+7.7·10⁻⁵ in stage 0a).  The corrected statements and proofs are in `phase3/VERIFICATION.md` (Theorems M1′
+and M1″ are checked by their author only); the routines are `src/metricchain_eng/certinf/lrregion.py` and
+`multistate.py`, with their tests.
+
+*What replaces it.*  The standard multistate interval where it is calibrated; where a guarantee is needed
+and unbiased draws exist, the exact binomial bound.  Where the standard interval is not calibrated (in
+stage 0a: the rarest event at the smaller budget, wrong in 15 % of runs at a nominal 5 %) nothing here
+replaces it for real sampling.
+
+*Decision.*  Closed by the research owner on 2026-11-29 (directive D-15).  Stages 0b, 0c and 1 of
+`phase3/PROPOSAL.md` and the molecular-dynamics campaign of MBAR-REQ-0001 are not run.

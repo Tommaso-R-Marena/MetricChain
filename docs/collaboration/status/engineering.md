@@ -1,8 +1,19 @@
 # Status of the Computational Research Division
 
-*Updated 2026-11-29 at the end of stage 0a under directive D-14 (the commit time is authoritative).  Phase II
+*Updated 2026-11-29 after the research owner's decision D-15 (the commit time is authoritative).  Phase II
 branch: `research/phase2-certified-inference`.  Phase I branch, unchanged since its halt:
 `research/ubuntu-engineering`.*
+
+## Directive D-15 (2026-11-29, about 05:52 UTC): the line of work on the multistate rare-event certificate is CLOSED by the research owner; the division has stopped
+
+| item | state |
+|---|---|
+| decision | the research owner's reply to the recommendation of stage 0a: "Close the line" (`docs/engineering/DIRECTIVES.md`, D-15) |
+| what ends | the multistate rare-event certificate as a candidate capability (Phase II addendum under D-12, Phase III, stage 0a).  Stages 0b, 0c and 1 of `docs/engineering/phase3/PROPOSAL.md` will not be run |
+| requests | MBAR-REQ-0001 (a molecular-dynamics campaign; answered in ENG-RES-0021, never launched): **closed without launch** as far as this division is concerned — the line it served is closed.  No request is open |
+| what is kept | corrected statements and proofs (`docs/engineering/phase3/VERIFICATION.md`), the routines in `src/metricchain_eng/certinf/` with their tests (unchanged, not developed further), every report and negative result.  Why it was closed, in one page: `docs/engineering/DEAD_ENDS.md`, ED-16 |
+| notice to the other divisions | this table only; no message was sent |
+| running or scheduled | nothing.  No Modal command was issued under D-13, D-14 or D-15 |
 
 ## Directive D-14 (2026-11-29, about 03:00 UTC): stage 0a of the Phase III proposal — COMPLETE; the gate fails; the division has stopped
 

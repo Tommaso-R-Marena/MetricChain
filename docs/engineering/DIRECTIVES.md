@@ -910,3 +910,29 @@ substantial work has already been invested in it."
 close this line of work and keep its mathematics (`phase3/STAGE0A.md`).  Stages 0b, 0c and 1 were not
 started.  No Modal command, no simulation, no subagent, no message to another division.  The division has
 stopped and awaits the research owner's word.
+
+## D-15 — The line is closed (2026-11-29, received about 05:52 UTC)
+
+The research owner's reply, in full, to the question this division put at the end of stage 0a ("Close this
+line of work as recommended?"):
+
+"Close the line"
+
+**How it is applied.**
+
+* *What is closed* (this division's reading of the reply, recorded so that it can be corrected): the line
+  of work on the **multistate rare-event certificate** as a candidate scientific capability — the Phase II
+  addendum under D-12 (`phase2/MBAR_INTEGRATION.md`), Phase III under D-13 (`phase3/`), stage 0a under D-14.
+  The gated plan of `phase3/PROPOSAL.md` ends here: **stages 0b, 0c and 1 will not be run**, and the
+  molecular-dynamics campaign of MBAR-REQ-0001 will not be launched by this division.  Results of Phases I
+  and II that do not depend on this certificate are not touched by the decision.
+* *What is kept*, as a documented result and not as a capability claim: the corrected statements and
+  proofs (`phase3/VERIFICATION.md`), the interval routine with proven ends and the one-sided test
+  (`src/metricchain_eng/certinf/`), their tests, every report and every negative result.  Nothing is
+  deleted and no earlier file is rewritten; the entry points receive a dated pointer.  The code is left as
+  it is and is not developed further.
+* *Record of the closure*: `DEAD_ENDS.md`, entry ED-16; `phase3/README.md`; the status file.
+* *Not done, because nothing asked for it*: no new experiment, no change of code, no Modal command, no
+  message to another division (the status file is the only notice), no synchronisation.
+* *State*: the division has stopped.  Nothing is running and nothing is scheduled.  Hard stop
+  2026-11-30 15:00 Eastern (20:00 UTC) unchanged.
