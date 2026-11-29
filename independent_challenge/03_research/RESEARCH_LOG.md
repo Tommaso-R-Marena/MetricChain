@@ -65,3 +65,23 @@ clock when the entry is written.
   combination of Lemma 3.5 applied to brute-force partition functions, 3 systems × 4 values of `x`).
 * Lean 4.31.0 with Mathlib v4.31.0 (the pin of the main project) installed; a smoke test builds.
 * Not yet done: independent review of Part I; Parts II–IV; any formalisation.
+
+## 2026-11-29 01:43–02:18 — cycle 3: remaining parts, formalisation, reviews started
+
+* Three background agents started at 01:45: referee A (combinatorial lemmas of Part I, with its own
+  brute-force code), referee B (the analytic lemma, the reduction and the error analysis), and an
+  independent prior-art assessment.  Their reports go to `06_reviews/`.  Not yet returned.
+* Written: Part II (faces, exposure, probe theorem for arbitrary systems, polynomial-time recognition of
+  unpseudoknotted structures, deletion identities), Part III (one unmagnified call suffices at
+  Boltzmann factors with a transcendence measure — an application of the technique of Reinhart–De les
+  Coves; obstruction for general energy models at algebraic Boltzmann factors), Part IV (the convention
+  with indistinguishable strands, by tagged items; the table of what is and is not resolved).
+* Lean (4.31.0, Mathlib v4.31.0): `Crossing.lean` (Lemmas 2.1, 2.2), `PackingArithmetic.lean` (the
+  number-theoretic core of Lemma 6.1), `ProbeInversion.lean` (Lemma 3.5 in the two-step form of its
+  proof), `FinalEstimate.lean` (last step of Lemma 5.5).  Build clean, no `sorry`, standard axioms.
+  Register of what is and is not formalised: `04_proofs/LEAN_REGISTER.md`.
+* `check_tagged.py` passed (indistinguishable strands).
+* `FAILED_APPROACHES.md` written (sixteen items).
+* Assessment at this point: (H1) is settled for every `x > 0` subject to review; (H2) is settled only
+  at transcendental Boltzmann factors of the form `e^{algebraic}` and is open at algebraic ones.  The
+  original question is therefore **not** fully resolved.

@@ -1,0 +1,23 @@
+Lemma 4.1: verified up to z^12 for a = 0..7 (coefficients as polynomials in x)
+B=(2, 3) w=(2, 2) [m=2, different bins]: 501 structures, 211 core; Q(m-1,0) = [0, 0, 0, 0, 6]; 2/4 maps beta with non-zero weight; OK [0.0s]
+B=(3, 2) w=(2, 3) [m=2, exact packing exists]: 1546 structures, 428 core; Q(m-1,0) = [0, 0, 0, 0, 6, 1]; 2/4 maps beta with non-zero weight; OK [0.0s]
+B=(2, 2, 2) w=(2, 2) [m=3, fewer items than bins]: 1045 structures, 365 core; Q(m-1,0) = [0, 0, 0, 0, 6]; 6/9 maps beta with non-zero weight; OK [0.0s]
+B=(1, 2, 1) w=(3, 2) [m=3, bins of size one, item longer than every bin]: 501 structures, 203 core; Q(m-1,0) = []; 0/9 maps beta with non-zero weight; OK [0.0s]
+B=(4,) w=(2, 3) [m=1]: 501 structures, 203 core; Q(m-1,0) = [0, 0, 0, 0, 2]; 1/1 maps beta with non-zero weight; OK [0.0s]
+B=(5,) w=(2, 3) [m=1, exact]: 1546 structures, 428 core; Q(m-1,0) = [0, 0, 0, 0, 10, 2]; 1/1 maps beta with non-zero weight; OK [0.0s]
+B=(7,) w=(2, 2, 2) [m=1, three items in one bin]: 37633 structures, 6658 core; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 42]; 1/1 maps beta with non-zero weight; OK [0.0s]
+B=(2, 1) w=() [k=0]: 1 structures, 1 core; Q(m-1,0) = [1]; 1/1 maps beta with non-zero weight; OK [0.0s]
+B=(2, 2, 3) w=(4, 2) [m=3, item longer than every bin, sum w != sum B]: 37633 structures, 3067 core; Q(m-1,0) = [0, 0, 0, 0, 14, 4]; 6/9 maps beta with non-zero weight; OK [0.0s]
+B=(2, 5) w=(4, 3) [sum w = sum B but no exact packing]: 130922 structures, 6415 core; Q(m-1,0) = [0, 0, 0, 0, 30, 36, 5]; 3/4 maps beta with non-zero weight; OK [0.0s]
+B=(1, 3) w=(2, 2) [a bin of size one]: 209 structures, 111 core; Q(m-1,0) = []; 0/4 maps beta with non-zero weight; OK [0.0s]
+B=(2, 2, 2, 2) w=(2, 2, 2) [m=4]: 93289 structures, 12481 core; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 24]; 24/64 maps beta with non-zero weight; OK [0.0s]
+B=(3, 2, 4) w=(2, 3, 2) [m=3, three different bins, exact packing exists]: 1047376 structures, 50752 core; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 132, 38]; 12/27 maps beta with non-zero weight; OK [0.0s]
+B=(4, 3, 2) w=(3, 2, 2) [m=3, three different bins, two-item bin possible]: 1047376 structures, 50752 core; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 132, 38]; 12/27 maps beta with non-zero weight; OK [0.0s]
+B=(4, 4) w=(2, 2, 2, 2) [m=2, four items, exact packings]: 1441729 structures, 132273 core; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 0, 0, 24]; 6/16 maps beta with non-zero weight; OK [0.0s]
+B=(6, 2) w=(2, 2, 4) [m=2, three items can share a bin]: 1441729 structures, 52969 core; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 96, 48, 4]; 4/8 maps beta with non-zero weight; OK [0.0s]
+B=(3, 5) w=(6, 2) [item longer than every bin]: 1441729 structures, 22693 core; Q(m-1,0) = [0, 0, 0, 0, 70, 168, 90, 12]; 3/4 maps beta with non-zero weight; OK [0.0s]
+PROPOSITION 4.2: identity of polynomials verified on all systems
+negative control (item of length one) B=(2, 2) w=(1, 2): Q(m-1,0) = [0, 0, 0, 4], formula with Psi(a<0):=0 gives [] -> differs, as expected
+negative control (item of length one) B=(3,) w=(1, 1): Q(m-1,0) = [0, 0, 6], formula with Psi(a<0):=0 gives [] -> differs, as expected
+negative control (item of length one) B=(2, 3) w=(2, 1, 2): Q(m-1,0) = [0, 0, 0, 0, 0, 4], formula with Psi(a<0):=0 gives [] -> differs, as expected
+TEST (d) PASSED

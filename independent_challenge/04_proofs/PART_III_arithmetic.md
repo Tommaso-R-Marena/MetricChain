@@ -155,8 +155,9 @@ the decoding is a lattice reduction in dimension `Θ(N)` on numbers of `poly(N)`
 
 If `θ` is algebraic, one value does not determine the level counts: with `q(X) ∈ ℤ[X]` a non-zero
 multiple of the minimal polynomial of `θ`, the count vectors `N` and `N + q` (coefficientwise) give the
-same value.  (For the base-pair model itself: at `x = 2` the strands `TCAAAA` and `ATCG` have the
-partition polynomials `1 + 4x` and `1 + 2x + x²` and the same value `9`.)  A reduction may of course
+same value.  (For the base-pair model itself, in the convention of [DSW] in which adjacent bases of a strand may
+pair: at `x = 2` the strands `TCAAAA` and `ATCG` have the partition polynomials `1 + 4x` and
+`1 + 2x + x²` and the same value `9`; checked by enumeration.)  A reduction may of course
 query other strands; the next theorem shows that for *general* energy models this cannot help.
 
 **Theorem III.5 (obstruction) [P].**  Let `θ > 0` be a real algebraic number.  There

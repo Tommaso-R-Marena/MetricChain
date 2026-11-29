@@ -1,0 +1,1 @@
+B=(3, 3, 3) w=(3, 3, 3): 17572114 structures, 233638 core structures; Q(m-1,0) = [0, 0, 0, 0, 0, 0, 162, 162, 54, 6]; formula = [0, 0, 0, 0, 0, 0, 162, 162, 54, 6]; 6/27 maps with non-zero weight; OK [627s]

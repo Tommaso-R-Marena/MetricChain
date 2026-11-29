@@ -1,0 +1,17 @@
+B=(7, 7) w=(2, 2, 3, 2, 2, 3) x=1: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 3.491e+08; exact maps: 12
+B=(7, 7) w=(2, 2, 3, 2, 2, 3) x=2: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 2.453e+06; exact maps: 12
+B=(7, 7) w=(2, 2, 3, 2, 2, 3) x=1/3: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 3.390e+13; exact maps: 12
+B=(7, 7) w=(2, 2, 3, 2, 2, 3) x=27/10: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 4.135e+05; exact maps: 12
+B=(6, 6, 6) w=(2, 2, 2, 2, 2, 2, 2, 2, 2) x=1: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 7.379e+12; exact maps: 1680
+B=(6, 6, 6) w=(2, 2, 2, 2, 2, 2, 2, 2, 2) x=2: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 5.075e+09; exact maps: 1680
+B=(6, 6, 6) w=(2, 2, 2, 2, 2, 2, 2, 2, 2) x=1/3: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 5.518e+19; exact maps: 1680
+B=(6, 6, 6) w=(2, 2, 2, 2, 2, 2, 2, 2, 2) x=27/10: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 3.420e+08; exact maps: 1680
+B=(5, 4) w=(2, 3, 4) x=1: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 1.592e+05; exact maps: 1
+B=(5, 4) w=(2, 3, 4) x=2: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 5.929e+03; exact maps: 1
+B=(5, 4) w=(2, 3, 4) x=1/3: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 3.912e+08; exact maps: 1
+B=(5, 4) w=(2, 3, 4) x=27/10: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 1.886e+03; exact maps: 1
+B=(9,) w=(3, 3, 3) x=1: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 2.747e+04; exact maps: 1
+B=(9,) w=(3, 3, 3) x=2: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 1.639e+03; exact maps: 1
+B=(9,) w=(3, 3, 3) x=1/3: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 2.771e+07; exact maps: 1
+B=(9,) w=(3, 3, 3) x=27/10: sum kappa Z = Q(m-1,0) = soft packing sum (exact); cancellation sum|kappa Z| / Q(m-1,0) = 6.225e+02; exact maps: 1
+TEST (g) PASSED

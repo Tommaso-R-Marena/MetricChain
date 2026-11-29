@@ -1,0 +1,6 @@
+B=(6,) w=(2, 2, 2): sum_(r,s) kappa Z_bruteforce(r,s) = [0, 0, 0, 0, 0, 0, 6]; formula of Proposition 4.2 = [0, 0, 0, 0, 0, 0, 6]; OK
+TEST (c2) PASSED
+
+real	0m55.104s
+user	0m54.527s
+sys	0m0.051s

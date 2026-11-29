@@ -1,0 +1,52 @@
+cross-check of the DP against explicit enumeration of all m^k maps:
+   A  m=2 B0=7  {2^4,3^2}: n* = 12  (m^k = 64)  ok
+   A' m=2 B0=9  {3^6} (all equal): n* = 20  (m^k = 64)  ok
+   B  m=3 B0=7  {2^6,3^3}: n* = 540  (m^k = 19683)  ok
+   D  m=2 B0=16 {5^4,6^2}: n* = 12  (m^k = 64)  ok
+   E  m=3 B0=16 {5^7,6,7} (no exact map): n* = 0  (m^k = 19683)  ok
+
+=== B  m=3 B0=7  {2^6,3^3}, x = 1/10  (n* = 540, m^k = 19683); proof rate 1/Lambda = 1.621e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 2.259e-02
+   j: ln R(j)   1: 7.04  7: 8.27  13: 7.78  19: 7.41  25: 7.11  31: 6.85  37: 6.64  55: 6.09  85: 5.35  115: 4.65  145: 3.97  175: 3.29  220: 2.26  438: -2.69  870: -12.51  1723: -31.90  1930: -36.61
+   max of R on grid at j = 3 (ln R = 8.56); decreasing after the max: True; j_emp (R < 1/2 from here on) = 391; fitted rate -dlnR/dj = 2.273e-02; J(Lemma 5.5) = 7.220e+10   [64.2s, reached j = 1930, B = 13510]
+
+=== B  m=3 B0=7  {2^6,3^3}, x = 1/1  (n* = 540, m^k = 19683); proof rate 1/Lambda = 2.604e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 7.143e-02
+   j: ln R(j)   1: 7.02  7: 7.18  13: 6.47  19: 5.94  25: 5.47  31: 5.03  37: 4.59  55: 3.29  85: 1.14  115: -1.02  145: -3.17  175: -5.33  220: -8.56  438: -24.23  870: -55.27  975: -62.81
+   max of R on grid at j = 2 (ln R = 8.02); decreasing after the max: True; j_emp (R < 1/2 from here on) = 115; fitted rate -dlnR/dj = 7.186e-02; J(Lemma 5.5) = 3.895e+10   [0.8s, reached j = 975, B = 6825]
+
+=== B  m=3 B0=7  {2^6,3^3}, x = 10/1  (n* = 540, m^k = 19683); proof rate 1/Lambda = 2.300e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 2.259e-01
+   j: ln R(j)   1: 6.59  6: 5.85  11: 4.68  16: 3.54  21: 2.41  26: 1.28  31: 0.15  36: -0.98  45: -3.02  70: -8.68  95: -14.34  120: -19.99  145: -25.65  170: -31.31  195: -36.97  311: -63.23  311: -63.23
+   max of R on grid at j = 2 (ln R = 6.99); decreasing after the max: True; j_emp (R < 1/2 from here on) = 35; fitted rate -dlnR/dj = 2.264e-01; J(Lemma 5.5) = 1.143e+11   [2.0s, reached j = 311, B = 2177]
+
+=== C  m=4 B0=7  {2^8,3^4}, x = 1/1  (n* = 60480, m^k = 16777216); proof rate 1/Lambda = 2.604e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 7.143e-02
+   j: ln R(j)   1: 12.62  7: 12.95  13: 12.07  19: 11.46  25: 10.94  31: 10.47  37: 10.02  55: 8.71  85: 6.55  115: 4.39  145: 2.24  175: 0.08  220: -3.15  438: -18.82  870: -49.86  1093: -65.88
+   max of R on grid at j = 2 (ln R = 14.04); decreasing after the max: True; j_emp (R < 1/2 from here on) = 190; fitted rate -dlnR/dj = 7.186e-02; J(Lemma 5.5) = 6.924e+10   [1.8s, reached j = 1093, B = 7651]
+
+=== C  m=4 B0=7  {2^8,3^4}, x = 5/1  (n* = 60480, m^k = 16777216); proof rate 1/Lambda = 2.549e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 1.597e-01
+   j: ln R(j)   1: 12.41  6: 11.95  11: 10.93  16: 10.07  21: 9.26  26: 8.45  31: 7.64  36: 6.84  45: 5.40  70: 1.39  95: -2.62  120: -6.63  145: -10.64  170: -14.65  195: -18.66  311: -37.27  491: -66.14
+   max of R on grid at j = 2 (ln R = 13.17); decreasing after the max: True; j_emp (R < 1/2 from here on) = 85; fitted rate -dlnR/dj = 1.604e-01; J(Lemma 5.5) = 1.224e+11   [6.1s, reached j = 491, B = 3437]
+
+=== D  m=2 B0=16 {5^4,6^2}, x = 1/10  (n* = 12, m^k = 64); proof rate 1/Lambda = 7.627e-04, heuristic Gaussian rate sqrt(x)/(2 B_0) = 9.882e-03
+   j: ln R(j)   1: 3.08  7: 2.43  13: 2.07  19: 1.93  25: 1.85  31: 1.79  37: 1.73  55: 1.55  85: 1.25  115: 0.95  145: 0.66  175: 0.36  220: -0.09  438: -2.24  870: -6.52  1225: -10.03
+   max of R on grid at j = 1 (ln R = 3.08); decreasing after the max: True; j_emp (R < 1/2 from here on) = 311; fitted rate -dlnR/dj = 9.894e-03; J(Lemma 5.5) = 3.312e+11   [65.8s, reached j = 1225, B = 19600]
+
+=== D  m=2 B0=16 {5^4,6^2}, x = 1/1  (n* = 12, m^k = 64); proof rate 1/Lambda = 1.225e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 3.125e-02
+   j: ln R(j)   1: 2.72  7: 1.88  13: 1.68  19: 1.49  25: 1.30  31: 1.12  37: 0.93  55: 0.37  85: -0.57  115: -1.51  145: -2.45  175: -3.39  220: -4.80  438: -11.62  870: -25.13  1723: -51.82  2162: -65.55
+   max of R on grid at j = 1 (ln R = 2.72); decreasing after the max: True; j_emp (R < 1/2 from here on) = 90; fitted rate -dlnR/dj = 3.129e-02; J(Lemma 5.5) = 1.787e+11   [5.1s, reached j = 2162, B = 34592]
+
+=== D  m=2 B0=16 {5^4,6^2}, x = 10/1  (n* = 12, m^k = 64); proof rate 1/Lambda = 1.082e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 9.882e-02
+   j: ln R(j)   1: 2.08  6: 1.48  11: 0.98  16: 0.49  21: -0.00  26: -0.50  31: -0.99  36: -1.49  45: -2.38  70: -4.85  95: -7.32  120: -9.79  145: -12.26  170: -14.73  195: -17.21  311: -28.67  550: -52.30  692: -66.34
+   max of R on grid at j = 1 (ln R = 2.08); decreasing after the max: True; j_emp (R < 1/2 from here on) = 28; fitted rate -dlnR/dj = 9.886e-02; J(Lemma 5.5) = 5.241e+11   [12.0s, reached j = 692, B = 11072]
+
+summary: instance | x | j_emp | fitted rate | proof rate 1/Lambda | sqrt(x)/(2B_0) | J
+   B  m=3 B0=7  {2^6,3^3}                   | 1/10           | 391    | 2.273e-02 | 1.621e-03 | 2.259e-02 | 7.220e+10
+   B  m=3 B0=7  {2^6,3^3}                   | 1/1            | 115    | 7.186e-02 | 2.604e-03 | 7.143e-02 | 3.895e+10
+   B  m=3 B0=7  {2^6,3^3}                   | 10/1           | 35     | 2.264e-01 | 2.300e-03 | 2.259e-01 | 1.143e+11
+   C  m=4 B0=7  {2^8,3^4}                   | 1/1            | 190    | 7.186e-02 | 2.604e-03 | 7.143e-02 | 6.924e+10
+   C  m=4 B0=7  {2^8,3^4}                   | 5/1            | 85     | 1.604e-01 | 2.549e-03 | 1.597e-01 | 1.224e+11
+   D  m=2 B0=16 {5^4,6^2}                   | 1/10           | 311    | 9.894e-03 | 7.627e-04 | 9.882e-03 | 3.312e+11
+   D  m=2 B0=16 {5^4,6^2}                   | 1/1            | 90     | 3.129e-02 | 1.225e-03 | 3.125e-02 | 1.787e+11
+   D  m=2 B0=16 {5^4,6^2}                   | 10/1           | 28     | 9.886e-02 | 1.082e-03 | 9.882e-02 | 5.241e+11
+
+proof's bounds at j_0 := min{ j : j B_0 - 6 >= 16 V (B_0+1)^2 }:
+
+0 failures, 158.6s

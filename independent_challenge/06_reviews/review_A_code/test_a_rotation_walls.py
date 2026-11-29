@@ -108,9 +108,16 @@ def main():
     # some walled systems (<= 6 strands)
     systems += [walled((2, 1), (2, 1), 1, 1), walled((1, 1, 1), (3,), 2, 1), walled((3,), (2, 2), 0, 2),
                 walled((2, 2), (1, 2), 1, 2), walled((1, 2, 1), (), 3, 0)]
+    # a few generic systems with 6 strands (720 orders each)
+    n6 = 0
+    while n6 < 14:
+        sysm = [''.join(random.choice('AT' if n6 % 2 else 'ACGT') for _ in range(random.randint(1, 2))) for _ in range(6)]
+        if sum(len(s) for s in sysm) <= 9:
+            systems.append(sysm)
+            n6 += 1
     for sysm in systems:
         run_system(sysm, stats)
-    print("systems:", len(systems))
+    print("systems:", len(systems), " max number of strands:", max(len(s) for s in systems))
     print("structures checked:", stats['structures'], " unpseudoknotted:", stats['unpk'])
     print("structures with a wall pattern (X,Y,Z pairwise different):", stats['wall'], "-> all pseudoknotted: OK")
     print("structures with only a degenerate wall pattern (Z = X or Y = X allowed):", stats['wall_weak'],

@@ -12,13 +12,14 @@ status 0 and prints `ALL OK` when every comparison is an exact equality.
 | `check_soft_packing.py` | Part I, Proposition 4.2 (soft packing sum) and Proposition 7.1 (fully paired structures = exact packings) | 18 systems, up to 236 066 structures | 1 min |
 | `check_lemma_M.py` | Part I, Lemma 6.1 (perfect matchings → exact packing) | 10 graphs | < 1 s |
 | `check_end_to_end.py` | Part I, Lemma 3.5 (the linear combination of the `Z(r,s)` that equals the saturated part), on brute-force values of `Z(r,s)` | 3 systems × 4 values of `x` | 2 min |
+| `check_tagged.py` | Part IV, Lemma IV.1, Proposition IV.2, Lemma IV.3 (tagged items; strands of equal sequence identified) | 4 + 47 + 9 comparisons | 9 min |
 | `dominance_numerics.py` | illustration of Lemma 5.5: weight of the non-exact assignments relative to the exact ones as the lengths are scaled | 4 values of `x`, `j ≤ 32` | 2 s |
 
 Reproduce:
 
 ```bash
 cd independent_challenge/05_computation
-for f in check_probes check_lemma_C check_soft_packing check_lemma_M check_end_to_end dominance_numerics; do python3 $f.py > $f.out; done
+for f in check_probes check_lemma_C check_soft_packing check_lemma_M check_end_to_end check_tagged dominance_numerics; do python3 $f.py > $f.out; done
 ```
 
 The stored `*.out` files are the outputs of these commands in the research session (Python 3.13).

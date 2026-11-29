@@ -20,14 +20,17 @@ Reported per instance and x:
       ln E_b(exact bin)  vs  ln(3/4) - 4 sqrt(VN) ln(1/zeta)                        (5.4)
       max over non-exact beta of ln(omega(beta)/omega*) vs the bound of the "Comparison" display.
 
-usage: python3 t4_ratio.py [quick]
+usage: python3 t4_ratio.py [quick | part1 | part2 | part3 | bounds]
+   part1..part3: R(j) tables (split so that each run stays below ten minutes); bounds: section 2 only;
+   quick: a small subset of everything.
 """
 from math import sqrt, log, exp, inf, comb, factorial, lgamma
 from itertools import product
 import sys, time
 from psi_lib import (log_psi, V_of, zeta_of, z1_of, solve_mu, rho, mu, logsumexp)
 
-QUICK = len(sys.argv) > 1 and sys.argv[1] == "quick"
+GROUP = sys.argv[1] if len(sys.argv) > 1 else "quick"
+QUICK = GROUP == "quick"
 t00 = time.time()
 fails = 0
 
@@ -188,20 +191,28 @@ for inst in INSTANCES[:3] + INSTANCES[4:6]:
 # ------------------------------------------------------------------------------------------------
 # 1. R(j) tables
 # ------------------------------------------------------------------------------------------------
-if QUICK:
+if GROUP == "quick":
     PLAN = [(INSTANCES[0], [(1, 1)]), (INSTANCES[2], [(1, 1)])]
-else:
+elif GROUP == "part1":
     PLAN = [
         (INSTANCES[0], [(1, 100), (1, 10), (1, 1), (271828, 100000), (10, 1), (100, 1)]),
         (INSTANCES[1], [(1, 100), (1, 1), (100, 1)]),
+    ]
+elif GROUP == "part2":
+    PLAN = [
         (INSTANCES[2], [(1, 10), (1, 1), (10, 1)]),
         (INSTANCES[3], [(1, 1), (5, 1)]),
         (INSTANCES[4], [(1, 10), (1, 1), (10, 1)]),
+    ]
+elif GROUP == "part3":
+    PLAN = [
         (INSTANCES[5], [(1, 1), (5, 1)]),
         (INSTANCES[6], [(1, 1), (4, 1)]),
         (INSTANCES[7], [(1, 1)]),
         (INSTANCES[8], [(1, 1), (1, 4)]),
     ]
+else:
+    PLAN = []
 
 
 def grid(jmax):
@@ -224,7 +235,7 @@ for inst, xs in PLAN:
               f"proof rate 1/Lambda = {1/Lam:.3e}, heuristic Gaussian rate sqrt(x)/(2 B_0) = {gauss_rate:.3e}")
         rows = []
         jmax = 4000 if not QUICK else 400
-        budget = 75 if not QUICK else 20
+        budget = 55 if not QUICK else 20
         for j in grid(jmax):
             lR, lexr, lf = ratio(inst, p, q, j)
             # exact part must be n* omega*
@@ -270,7 +281,7 @@ for s in summary:
 # 2. the proof's bounds at j_0 (smallest j with N >= 16 V (B_0+1)^2)
 # ------------------------------------------------------------------------------------------------
 print("\nproof's bounds at j_0 := min{ j : j B_0 - 6 >= 16 V (B_0+1)^2 }:")
-PLAN2 = [(INSTANCES[0], (1, 1)), (INSTANCES[2], (1, 1))] if QUICK else [
+PLAN2 = [(INSTANCES[0], (1, 1)), (INSTANCES[2], (1, 1))] if QUICK else [] if GROUP != "bounds" else [
     (INSTANCES[0], (1, 1)), (INSTANCES[0], (1, 10)), (INSTANCES[0], (10, 1)),
     (INSTANCES[2], (1, 1)), (INSTANCES[2], (3, 1)), (INSTANCES[3], (1, 1)),
     (INSTANCES[4], (1, 1)), (INSTANCES[5], (2, 1))]

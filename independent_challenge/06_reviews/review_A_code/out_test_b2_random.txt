@@ -1,0 +1,3 @@
+250 random walled systems, 809152 structures: predicate == exhaustive search; proof order non-crossing whenever the predicate holds  [25.8s]
+m values: [1, 2, 3, 4]  k values: [0, 1, 2, 3]  max strands: 9
+TEST (b2) PASSED

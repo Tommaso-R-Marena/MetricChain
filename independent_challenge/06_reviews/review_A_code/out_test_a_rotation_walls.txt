@@ -1,0 +1,6 @@
+systems: 326  max number of strands: 6
+structures checked: 47990  unpseudoknotted: 29097
+structures with a wall pattern (X,Y,Z pairwise different): 4141 -> all pseudoknotted: OK
+structures with only a degenerate wall pattern (Z = X or Y = X allowed): 6588  of which unpseudoknotted: 91
+  example (shows 'pairwise different' is needed): (['CCA', 'GGCG', 'G'], [((0, 0), (1, 3)), ((0, 1), (1, 0)), ((1, 1), (1, 2))])
+ALL CHECKS (R), (R'), (D), (W) PASSED

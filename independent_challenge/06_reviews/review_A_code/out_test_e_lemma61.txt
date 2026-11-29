@@ -1,0 +1,13 @@
+n = 1: all 1 bipartite graphs with minimum degree >= 1 checked
+n = 2: all 7 bipartite graphs with minimum degree >= 1 checked
+n = 3: all 265 bipartite graphs with minimum degree >= 1 checked
+n = 4, m = 8: pm = 2, exact maps = 80640, exact subsets = 16: OK
+n = 4, m = 12: pm = 9, exact maps = 1103619686400, exact subsets = 60: OK
+n = 4, m = 7: pm = 0, exact maps = 0, exact subsets = 16: OK
+n = 4, m = 4: pm = 1, exact maps = 24, exact subsets = 4: OK
+n = 5, m = 10: pm = 2, exact maps = 7257600, exact subsets = 20: OK
+n = 5, m = 8: pm = 1, exact maps = 40320, exact subsets = 12: OK
+n = 6, m = 12: pm = 2, exact maps = 958003200, exact subsets = 24: OK
+random graphs with n in (4, 5), m <= 11: 150 checked
+totals: {'graphs': 430, 'with_pm': 389, 'literal': 60, 'max_m': 12, 'max_pm': 9}
+LEMMA 6.1: PASSED
