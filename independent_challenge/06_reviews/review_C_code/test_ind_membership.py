@@ -7,6 +7,8 @@ a strand Y of K, code_Y(K) := (the words of Y, succ(Y), succ^2(Y), ...; the pair
 ((slot, position), (slot, position)) with slot = index in this rotation).  code(K) := min_Y code_Y(K).
 inv(S) := sorted list of code(K) over the complexes K.  Then
   (i)  inv(S) = inv(S')  <=>  S' = f(S) for a permutation f of the strands preserving sequences;
+  (iii) [added after the authors inserted Corollary 10.1-ind] the Cauchy-Frobenius count: for every K,
+       |Gamma_s| * #{classes with K pairs} = #{(gamma, S) : S in Omega(s), |S| = K, gamma.S = S}.
   (ii) the structure S_can(S) obtained from inv(S) by giving the slots, in order, the smallest unused strand
        index with the right word, lies in the class of S, and exactly one member S of every class has
        S = S_can(S).   (So "S in Omega(s), |S| = K, S = S_can(S)" is a polynomial-time predicate with exactly
@@ -122,6 +124,23 @@ def run(strands, cnt):
     if set(canon_count) != classes or any(v != 1 for v in canon_count.values()):
         cnt['FAIL'] += 1
         print('FAIL: canonical representative', strands)
+    # (iii) Cauchy-Frobenius count used in Corollary 10.1-ind (Part IV): for every K,
+    #       |Gamma_s| * #classes with K pairs = #{(gamma, S): S in Omega(s), |S| = K, gamma.S = S}
+    fixed = {}
+    for P in cls_of:
+        K = len(P)
+        for f in perms:
+            img = frozenset(frozenset(((f[t1], i1), (f[t2], i2))) for ((t1, i1), (t2, i2)) in map(tuple, P))
+            if img == P:
+                fixed[K] = fixed.get(K, 0) + 1
+    percls = {}
+    for c in classes:
+        percls[len(c)] = percls.get(len(c), 0) + 1
+    for K in set(fixed) | set(percls):
+        cnt['Burnside checks'] += 1
+        if fixed.get(K, 0) != len(perms) * percls.get(K, 0):
+            cnt['FAIL'] += 1
+            print('FAIL: Burnside count', strands, K)
     cnt['classes'] += len(classes)
     cnt['systems'] += 1
     if len(perms) > 1:
@@ -139,7 +158,7 @@ FIXED = [
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 11
     nrand = int(sys.argv[2]) if len(sys.argv) > 2 else 300
-    cnt = {'structures': 0, 'classes': 0, 'systems': 0, 'FAIL': 0, 'systems with a non-trivial symmetry group': 0}
+    cnt = {'structures': 0, 'classes': 0, 'systems': 0, 'FAIL': 0, 'systems with a non-trivial symmetry group': 0, 'Burnside checks': 0}
     t0 = time.time()
     for s in FIXED:
         run(s, cnt)

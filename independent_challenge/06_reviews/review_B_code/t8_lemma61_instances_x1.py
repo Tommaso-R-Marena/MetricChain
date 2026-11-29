@@ -18,7 +18,8 @@ j on a logarithmic grid from 1 to 10^24, and at j = J for both choices of consta
         J_sec8  : V^ = 6, L^ = 8, c_0 = 12 + 4 L^ V^ = 204                        (step 2 of §8, x = 1)
 Checks: R decreases strictly on the grid after its maximum; R(j) < 1/2 for every grid j >= J_tight;
 floor(Y/Phi^m) = n* there.  The high-precision evaluation is validated against exact integer arithmetic
-at j = 1, 2, 3 and the Stirling series against exact factorials.
+(every bin weight at j = 1, 2, 3 against exact big-integer binomials; for the two toy instances also the
+whole sum R(j) against exact rationals) and the Stirling series against exact factorials.
 """
 from decimal import Decimal as D, getcontext
 from collections import defaultdict
@@ -39,13 +40,26 @@ def bad(msg):
     print("   FAIL:", msg)
 
 
+LN2PI = (2 * PI).ln()
+_lfact_cache = {}
+
+
 def lfact(n):
     """ln n!  (exact for n < 300, Stirling series beyond; truncation error < 1/(1188 n^9))."""
+    v = _lfact_cache.get(n)
+    if v is not None:
+        return v
     if n < 300:
-        return D(factorial(n)).ln()
-    z = D(n)
-    return (z * z.ln() - z + (2 * PI * z).ln() / 2 + 1 / (12 * z) - 1 / (360 * z ** 3)
-            + 1 / (1260 * z ** 5) - 1 / (1680 * z ** 7))
+        v = D(factorial(n)).ln()
+    else:
+        z = D(n)
+        lz = z.ln()
+        z2 = z * z
+        z3 = z2 * z
+        v = (z * lz - z + (LN2PI + lz) / 2 + 1 / (12 * z) - 1 / (360 * z3)
+             + 1 / (1260 * z3 * z2) - 1 / (1680 * z3 * z2 * z2))
+    _lfact_cache[n] = v
+    return v
 
 
 def lbinom(n, k):
@@ -119,6 +133,7 @@ def R_of_j(sizes, B0, m, j):
     """(ln R(j), ln of the exact part / omega*)  by a DP over subsets; all maps beta are covered."""
     k = len(sizes)
     full = (1 << k) - 1
+    _lfact_cache.clear()
     lr = make_lr(B0, m, j)
     cnt = [0] * (full + 1)
     wsum = [0] * (full + 1)
@@ -204,17 +219,36 @@ def run(name, sizes, B0, m, nstar_expected):
     Jt, Js, Lam = J_values(m, B0)
     print(f"\n=== {name}: k = {len(sizes)}, B_0 = {B0}, m^k = {m**len(sizes)} maps; "
           f"J_tight = {Jt:.3e}, J_sec8 = {Js:.3e}, 1/Lambda = {1/Lam:.2e}")
-    # validation against exact integers at j = 1, 2, 3 (only where the enumeration is small)
-    if m ** len(sizes) <= 20000:
+    # validation 1: every bin weight at j = 1, 2, 3 against exact big-integer binomials
+    k_ = len(sizes)
+    pairs = set()
+    for S in range(1 << k_):
+        pairs.add((bin(S).count("1"), sum(sizes[i] for i in range(k_) if S >> i & 1)))
+    worst = 0.0
+    for j in (1, 2, 3):
+        _lfact_cache.clear()
+        lr = make_lr(B0, m, j)
+        B = j * B0
+        lstar_exact = log(6 * comb(2 * B - 6, B))
+        for (r, w) in pairs:
+            ex = log(factorial(r)) + log(comb(B + j * w - 2 * r, j * w)) - lstar_exact
+            worst = max(worst, abs(lr(r, w) - ex) / max(1.0, abs(ex)))
+    print(f"   bin weights by 90-digit Stirling series vs exact big-integer binomials at j = 1, 2, 3 "
+          f"({len(pairs)} pairs (r, W)): max relative difference of the logarithms = {worst:.1e}")
+    if worst > 1e-12:
+        bad("high-precision bin weights differ from exact ones")
+    # validation 2 (toy instances only): the whole sum against exact rationals
+    if B0 < 100 and m ** len(sizes) <= 20000:
         for j in (1, 2, 3):
             Rex, ns = exact_R(sizes, B0, m, j)
             lR, lex = R_of_j(sizes, B0, m, j)
             ok = abs(lR - (log(Rex.numerator) - log(Rex.denominator))) < 1e-9 and abs(exp(lex) - ns) < 1e-6
             if not ok:
-                bad(f"high-precision evaluation != exact at j={j}")
-        print(f"   high-precision DP agrees with exact integer arithmetic at j = 1, 2, 3 (n* = {ns})")
+                bad(f"high-precision DP != exact at j={j}")
+        print(f"   whole sum R(j) by the DP agrees with exact rational arithmetic at j = 1, 2, 3 (n* = {ns})")
     rows = []
-    for j in sorted(set(GRID + [Jt, Js])):
+    grid = GRID if len(sizes) <= 9 else [j for j in GRID if str(j)[0] == "1" or j < 1000]
+    for j in sorted(set(grid + [Jt, Js])):
         lR, lex = R_of_j(sizes, B0, m, j)
         ns = exp(lex) if lex > -inf else 0.0
         if abs(ns - nstar_expected) > 1e-6 * max(1, nstar_expected):

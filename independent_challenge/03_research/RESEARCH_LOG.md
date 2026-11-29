@@ -114,3 +114,26 @@ clock when the entry is written.
     in (H2) the point `θ = 1` is easy, so hardness cannot hold for every `θ > 0` there.
 * Still open: (H2) at algebraic Boltzmann factors.  Still running: referee B (analysis) and a third
   referee (C) for Parts II–IV, started 02:37.
+
+## 2026-11-29 02:38–03:09 — cycle 5: referee B, manuscript, assessments, more attempts on the open case
+
+* **Referee B (analysis, reductions, error analysis)** returned: no fatal and no major finding; every
+  inequality and constant of Lemma 5.5 re-derived; the new step "read `x` from the oracle" found
+  correct.  Two minor points (the length of the oracle's answers in Theorem 1′; the numerical
+  illustration cited for Lemma 5.5 was not an instance of the lemma) and seven notes.  All addressed;
+  `06_reviews/RESPONSE_TO_REVIEWS.md`, section B.  The referee's computations show that the true
+  threshold of the domination is eight to twelve orders of magnitude below the proved one, and that a
+  growing scaling factor is nevertheless necessary.
+* A third referee (C) for Parts II–IV was started at 02:37; not yet returned at 03:09.
+* Written: `08_assessment/NOVELTY_ASSESSMENT.md`, `08_assessment/SCIENTIFIC_CONSEQUENCES.md`,
+  `03_research/STATEMENT_REGISTER.md`, the manuscript (`07_manuscript/main.pdf`, 23 pages, compiled with
+  pdfLaTeX), `05_computation/check_small_facts.py` (passes).
+* Indistinguishable strands: the claim of #P-*completeness* of the count of classes was withdrawn
+  (hardness only; membership needs a canonical form that we do not provide); the reductions of
+  Corollary 10.1 in that convention are justified by the Cauchy–Frobenius lemma.
+* The open case ((H2) at algebraic Boltzmann factors) was attacked again without success; four more
+  entries in `FAILED_APPROACHES.md` (F17–F21 in total): the junk is factorial, so domination cannot
+  work for packing instances; a reformulation as a succession statistic of permutations; code words;
+  interpolation in the scale; overlapping windows.  The case remains open.
+* Expenditure cannot be monitored from inside the session.  Work is being closed in bounded steps:
+  after referee C's report is addressed, the archive is finalised and the session stops.

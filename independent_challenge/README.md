@@ -42,7 +42,7 @@ therefore **not** fully resolved.  See `04_proofs/PART_IV_status.md`, section IV
 | 3 | Novelty assessment | `08_assessment/NOVELTY_ASSESSMENT.md`; the independent search: `06_reviews/PRIOR_ART_ASSESSMENT.md` |
 | 4 | Lean proofs and verification logs | `04_proofs/lean/` (sources, pinned toolchain, `logs/`), `04_proofs/LEAN_REGISTER.md` |
 | 5 | Adversarial referee reports | `06_reviews/REVIEW_A_combinatorics.md`, `REVIEW_B_analysis.md`, `REVIEW_C_parts_II_IV.md`, with code in `review_*_code/`; responses: `06_reviews/RESPONSE_TO_REVIEWS.md` |
-| 6 | Failed strategies and counterexamples | `03_research/FAILED_APPROACHES.md` (F1–F20); chronology: `03_research/RESEARCH_LOG.md` |
+| 6 | Failed strategies and counterexamples | `03_research/FAILED_APPROACHES.md` (F1–F21); chronology: `03_research/RESEARCH_LOG.md` |
 | 7 | Computational certificates and reproduction | `05_computation/` (scripts, stored outputs, `README.md`) |
 | 8 | Manuscript | `07_manuscript/main.pdf` (LaTeX sources alongside; `pdflatex main.tex` twice) |
 | 9 | Scientific consequences | `08_assessment/SCIENTIFIC_CONSEQUENCES.md` |

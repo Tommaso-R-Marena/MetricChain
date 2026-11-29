@@ -3,12 +3,3 @@ Stirling series vs exact ln n! for n in 300..20000: max abs error = 4.28e-26
 two disjoint edges (n=2, m=2): pm(G) = 1; Lemma 6.1(b) predicts n* = pm * m! * prod(deg-1)! = 2
 
 === two disjoint edges (n=2, m=2): k = 6, B_0 = 28807, m^k = 64 maps; J_tight = 9.237e+20, J_sec8 = 3.668e+22, 1/Lambda = 7.23e-07
-   high-precision DP agrees with exact integer arithmetic at j = 1, 2, 3 (n* = 2)
-   j: ln R(j)   1e+00: 1.66  1e+01: 0.656  1e+02: 0.303  1e+03: -3.21  1e+04: -38.4  1e+05: -390  1e+06: -3.9e+03  1e+09: -3.91e+06  1e+12: -3.91e+09  1e+15: -3.91e+12  1e+18: -3.91e+15  1e+21: -3.91e+18  1e+24: -3.91e+21
-   n* = 2 (matches the DP at every j); max of R at j = 1 (ln R = 1.66); strictly decreasing afterwards on the grid: True
-   first grid j with R < 1/2 from there on: 500;  ln R(J_tight) = -3.607e+18, ln R(J_sec8) = -1.432e+20;  R < 1/2 at every grid j >= J_tight: True   [46.0s]
-   the proof's bound on ln R at J_tight (first line of the last display): -4.578e+14
-
-path x1y1, x1y2, x2y2 (n=2, m=3): pm(G) = 1; Lemma 6.1(b) predicts n* = pm * m! * prod(deg-1)! = 6
-
-=== path x1y1, x1y2, x2y2 (n=2, m=3): k = 9, B_0 = 28807, m^k = 19683 maps; J_tight = 2.078e+21, J_sec8 = 8.252e+22, 1/Lambda = 7.23e-07

@@ -67,7 +67,7 @@ No statement has been checked by a human.  "No error found" by an AI referee is 
 
 | statement | status |
 |---|---|
-| (R1)–(R3) in (H2) at Boltzmann factors without (TM), in particular algebraic `θ > 1` | **open**; conjectured true for `θ ≠ 1`; failed approaches F12–F20 |
+| (R1)–(R3) in (H2) at Boltzmann factors without (TM), in particular algebraic `θ > 1` | **open**; conjectured true for `θ ≠ 1`; failed approaches F12–F21 |
 
 The outcome of referee C is recorded in `06_reviews/REVIEW_C_parts_II_IV.md` and in
 `06_reviews/RESPONSE_TO_REVIEWS.md`, section C.

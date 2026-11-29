@@ -165,6 +165,21 @@ number of exact packings: rigid configurations in which an item is split between
 degree zero, and the Ehrhart-type counting polynomials of the flexible configurations have non-zero
 constant terms.
 
+**F21. Simulating the matching polynomial with overlapping windows.**  The matching polynomial of a
+bipartite graph is #P-hard at every fixed non-zero fugacity (classical), so one may try to simulate it:
+a left vertex `u` is a word `W_u`; a right vertex `v` is a region containing the reverse complements of
+the words of its three neighbours as three pairwise overlapping windows, so that at most one neighbour
+can occupy `v`.  (Consistency of the overlaps needs a colouring of the left vertices in which every
+right vertex sees three colours; that part looks feasible.)  With probes one can restrict to helix sets
+covering all left bases.  The construction fails on the junk, for a reason that is general in (H2):
+a piece of length `ℓ` of a word has about `N/4^ℓ` complementary partners in a strand of length `N`, so
+covering the words by pieces of length `ℓ < log_4 N − O(1)` gains an entropy of about `(ln N)/ℓ − ln 4`
+per base, while it loses only `O(1)/ℓ` per base in stacking weight at a fixed `θ`.  Designed long
+helices are therefore exponentially outweighed by promiscuous short ones, whatever the code; only an
+energy scale growing like `ln N` — i.e. magnification — reverses this.  Together with F17 this strongly
+suggests (it is a heuristic estimate, not a theorem) that in (H2) approaches by domination fail and an
+exact algebraic extraction would be needed.
+
 No idea beyond the arithmetic route (Part III: Boltzmann factors with a transcendence measure, i.e.
 `e^{algebraic}` and Lebesgue-almost all) was found for (H2).  The question at algebraic `θ` is left
 open.  Note that `θ = 1` is easy in (H2) (Part IV, remark in IV.2), so a hardness proof must use

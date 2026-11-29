@@ -4,5 +4,6 @@ classes                                       7089
 systems                                       317
 FAIL                                          0
 systems with a non-trivial symmetry group     260
+Burnside checks                               976
 time 2 s
 RESULT: ALL AGREE

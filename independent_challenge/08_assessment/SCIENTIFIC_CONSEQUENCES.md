@@ -67,7 +67,7 @@ probabilistic input, Lemma 5.3, and its final inequality are machine-checked in 
 
 1. Is the partition function of the base-pair **stacking** model (one strand, pseudoknots) #P-hard at
    algebraic Boltzmann factors `θ ≠ 1`, e.g. `θ = 2`?  (`θ = 1` is easy.)  Conjectured yes; see Part IV
-   and `03_research/FAILED_APPROACHES.md`, F12–F20, for what fails and why domination cannot work there.
+   and `03_research/FAILED_APPROACHES.md`, F12–F21, for what fails and why domination cannot work there.
 2. Fixed-temperature hardness for the nearest-neighbour model with unboundedly many strands (hardness
    with magnification is itself only conjectured there).
 3. A reduction with reasonable constants, or a proof that a large blow-up is necessary.
