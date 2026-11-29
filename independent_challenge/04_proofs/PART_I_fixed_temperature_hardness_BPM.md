@@ -532,6 +532,23 @@ below `J`.  So the constant `J` is very wasteful, and a growing scaling factor i
 authors' `05_computation/dominance_numerics.py` is an illustration on a system that is *not* an
 instance of 5.4 (two items per bin) and with a different normalisation.
 
+(5) *The conclusion evaluated at the scaling factor of the algorithm.*  Although brute force is
+impossible there, the weights `ω(β)` can be bounded tightly at any size: by Lemma 4.1′,
+`Ψ_x(a, r; N) = Σ_i t_i` with `t_i = C(a, i) C(N + 2r, 2r + i) x^i` unimodal in `i`
+(`t_{i+1} ≥ t_i ⇔ (a − i)(N − i)x ≥ (i + 1)(2r + i + 1)`), so
+`ln t_max ≤ ln Ψ_x(a, r; N) ≤ ln t_max + ln(min(a, N) + 1)`, where the index of the largest term is
+found exactly and `ln t_max` is evaluated by Stirling's series in 60-digit arithmetic.
+`05_computation/check_domination_at_threshold.py` does this for every map `β`, with `j` equal to the
+scaling factor of §8 (`j ≈ 10^{11}` to `10^{35}`), for two instances of 5.4 and for the instances that
+Lemma 6.1 produces for the graph with edges `u_1v_1, u_1v_2, u_2v_2` and for `K_{2,2}`, at
+`x ∈ {1/2, 1, 2, 27/10, 10}`.  In every case the upper bound obtained for
+`ln(Σ_{β not exact} ω(β)/ω*)` is below `−10^{10}` (the lemma asserts `< ln(1/2)`), and the number of
+exact maps is the predicted one (`6 = 1·3!` and `48 = 2·4!` for the two graphs), so that the last step
+of the algorithm returns `pm(G)`.  For `x = 1` the bounds are cross-checked against the closed form
+`Ψ_1(a, r; N) = C(N + a + 2r, N)`.  This is a numerical evaluation of the conclusion of the lemma, and
+of the last step of §8, at the size at which they are used; the sum over `β` is taken from the formula
+of Proposition 4.2, not from an oracle, and a numerical evaluation on a few instances is not a proof.
+
 ---
 
 ## 6. From perfect matchings to exact packings

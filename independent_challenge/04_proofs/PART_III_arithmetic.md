@@ -1,4 +1,4 @@
-# Part III — The arithmetic of the Boltzmann factor: one unmagnified call suffices at transcendental temperatures, and cannot suffice in general at algebraic ones
+# Part III — The arithmetic of the Boltzmann factor: one unmagnified call suffices when the Boltzmann factor has a transcendence measure, and cannot suffice in general when it is algebraic
 
 Labels: **[P]** proved here, **[K]** quoted from the literature.  Written by an AI session; read by no
 human.  An AI referee report on Parts II–IV is `06_reviews/REVIEW_C_parts_II_IV.md`.
@@ -34,8 +34,8 @@ PF(s, T) = Σ_{k=−K}^{K} N_k θ^k,        N_k = N_k(s) := #{S ∈ Ω_s : ε(S)
 `#SSEL(s, −δk) = N_k`, and `MFE(s) = −δ·max{k : N_k > 0}`.  The base-pair matching model (`ε = |S|`) and
 the base-pair stacking model (`ε = BPS(S)`) are of this kind, with `δ = 1`, `K = n/2`, `h(n) = n log_2 n`
 ([DSW] Lemma 21: fewer than `n!` structures), in every setting; so is the nearest-neighbour model with
-loop energies in `δ·ℤ` when the rotational-symmetry term is absent (one strand, or strands regarded as
-distinguishable).
+loop energies and association penalty in `δ·ℤ` when the rotational-symmetry term is absent (one strand,
+or strands regarded as distinguishable; the ensemble there is that of connected structures).
 
 **Hypothesis (TM).**  `θ > 0` is a real number for which there is a constant `C ≥ 1` with
 
@@ -50,7 +50,10 @@ value at most `H ≥ 1`.
 time polynomial in `p`.
 
 (TM) fails for every algebraic `θ` (take `P` a multiple of the minimal polynomial).  It holds for
-`θ = e^α`, `α ≠ 0` algebraic (Theorem III.1), and for Lebesgue-almost every `θ` (Lemma III.6).
+`θ = e^α`, `α ≠ 0` real algebraic (Theorem III.1), and for Lebesgue-almost every `θ` (Lemma III.6).
+Transcendental numbers without such a measure exist (Liouville numbers); "transcendental" alone is not
+the right hypothesis.  Note that the hypothesis is on the Boltzmann factor `θ = e^{δ/(k_B T)}`, not on
+the temperature: see the remark after Theorem III.5.
 
 **Theorem III.1 (Cijsouw 1974) [K].**  If `α ≠ 0` is an algebraic number, then `θ = e^α` satisfies
 (TM): "there exists an effectively computable number `C_4 = C_4(α) > 0` such that
@@ -98,12 +101,12 @@ p* := ⌈log_2 A⌉.
 (For `Φ` and `θ^K` the algorithm uses the rational bounds `θ_±`: any integer
 `A ≥ (D + 5)·Bd·T_0^{K}·e^{C D²(D + ln H*)}` with `T_0 := max(θ_+, 1)` will do.)
 
-*Powers of `θ`.*  Let `p_0` be an integer with `2^{−p_0} ≤ θ_−/2`, `T_1 := max(2θ_+, 2/θ_−, 1)` and
+*Powers of `θ`.*  Let `p_0 ≥ 0` be an integer with `2^{−p_0} ≤ θ_−/2`, `T_1 := max(2θ_+, 2/θ_−, 1)` and
 `p** := p_0 + ⌈log_2(2 A K T_1^{K+1})⌉`.  If `|θ̃ − θ| ≤ 2^{−p**}`, then `θ̃` and `θ` lie in
-`[θ_−/2, 2θ_+]`, and for an integer `e` with `1 ≤ |e| ≤ K` the derivative of `u ↦ u^e` on this interval
-is at most `K·T_1^{K+1}` in absolute value (for `e ≥ 1`: `e u^{e−1} ≤ K (2θ_+)^{K}`; for `e ≤ −1`:
-`|e| u^{−|e|−1} ≤ K (2/θ_−)^{K+1}`).  So `|A θ̃^e − A θ^e| ≤ A K T_1^{K+1} 2^{−p**} ≤ 1/2`, and rounding
-`A θ̃^e` to the nearest integer gives `q` with `|q − A θ^e| ≤ 1`.
+`[θ_−/2, 2θ_+]`; on this interval `u ≤ T_1` and `1/u ≤ T_1`, and `T_1 ≥ 1`, so for an integer `e` with
+`1 ≤ |e| ≤ K` the derivative `e u^{e−1}` of `u ↦ u^e` is at most `K·T_1^{K+1}` in absolute value.  So
+`|A θ̃^e − A θ^e| ≤ A K T_1^{K+1} 2^{−p**} ≤ 2^{−p_0}/2 ≤ 1/2`, and rounding `A θ̃^e` to the nearest
+integer gives `q` with `|q − A θ^e| ≤ 1`.
 
 *Lattice.*  Compute in this way integers `q_l` with `|q_l − A θ^{l−K}| ≤ 1` (`0 ≤ l ≤ D`) and `q_z` with
 `|q_z − A z| ≤ 1`.  Let `Λ ⊂ ℤ^{D+3}` be the lattice spanned by the `M` linearly independent rows
@@ -155,17 +158,29 @@ computable, the same reductions work for every model that has an input `s_0` who
 is a known non-constant function `c_0 + c_1 θ` of `θ`, with one additional oracle call on `s_0` to
 obtain `θ̃` (oracles of F3: the precision is requested in unary).  For the base-pair model with several
 strands, `s_0 = (A, T)`: `PF = 1 + θ`.  For the stacking model with one strand and pseudoknots,
-`s_0 = CCGG`: `PF = 6 + θ` (the empty structure, four structures with one pair, the two structures with
-two pairs, of which `{(1,4), (2,3)}` has one stacking; the same value for `CCAGG` and `CCAAAGG` if a
-convention forbids short hairpins; checked by enumeration).  The reduction is then instance-preserving
-up to this one call.
+`s_0 = CCAGG`: `PF = 6 + θ` (the empty structure, four structures with one pair, the two structures with
+two pairs, of which `{(1,5), (2,4)}` has one stacking).  The same value is obtained for `CCGG` with
+[DSW]'s definition of pairs as tuples `(i, j)`, `i < j`, and for `CCAAAGG`; `CCAGG` gives `6 + θ` under
+every convention on adjacent pairs and is the one we use (checked by enumeration by us and by referee
+C).  The reduction is then instance-preserving up to this one call.  *Padded thermometers:* for
+`N ≥ 5` the strand `A^{N−5}CCAGG` contains no `T`, so its structures are those of `CCAGG` and
+`PF = 6 + θ`; for (H1), `(A^{N−1}, T)` has `PF = 1 + (N − 1)θ` (Part I §9).  They are needed when the
+precision of the oracle is tied to the length of its input.
 
 **Corollary III.4 (fixed-temperature hardness in the two hard settings, at (TM)-temperatures)
 [P, given the theorems quoted].**  Let `θ = e^{1/(k_B T)}` satisfy (TM).  Then approximating
-`PF(s, T, BPS)` (one strand, all structures, pseudoknots allowed) to within `2^{−p*(n/2, n log_2 n)}`
-is #P-hard, because the number of structures with a given number of stackings is #P-complete ([DSW]
-Theorem 32, [K]).  The same holds for `PF(s, T, BPM)` for unpseudoknotted structures of many strands
-by [DSW] Theorem 37 — or, without that theorem and for **every** `θ > 0`, by Theorem 1′ of Part I.
+`PF(s, T, BPS)` (one strand, all structures, pseudoknots allowed) to within `2^{−p*(n/2, n log_2 n)}`,
+`n` the length of the strand, is #P-hard.  The analogous statement holds for `PF(s, T, BPM)` for
+unpseudoknotted structures of many strands by [DSW] Theorem 37 — or, without that theorem, for
+**every** `θ > 0` and with its own precision polynomial, by Theorem 1′ of Part I.
+
+*Proof.*  The number of structures with a given number of stackings is #P-complete ([DSW] Theorem 32,
+[K]); by Theorem III.2 it is obtained from one approximation of `PF` on the input strand and an
+approximation `θ̃` of `θ` to within `2^{−p**(n/2, n log_2 n)}`.  If `θ` is computable in polynomial time,
+`θ̃` is computed.  Otherwise (pointed out by referee C: the oracle of this task returns on a strand of
+length `n′` only `p*(n′/2, n′ log_2 n′)` bits) query the padded thermometer `A^{N−5}CCAGG` with `N` so
+large that `p*(N/2, N log_2 N) ≥ p**(n/2, n log_2 n) + 3 + log_2(6 + θ_+)`; such an `N` is polynomial in
+`n` because `p*(N/2, ·) ≥ N` and `p**` is a polynomial.  For (H1) use `(A^{N−1}, T)` in the same way.  ∎
 
 *Remark (the nearest-neighbour model and Shalaby–Woods 2026).*  For `c = O(1)` strands the
 nearest-neighbour partition function is computable in polynomial time (Dirks et al.), and so is its
@@ -191,15 +206,18 @@ query other strands; the next theorem shows that for *general* energy models thi
 **Theorem III.5 (obstruction) [P].**  Let `θ > 0` be a real algebraic number.  There
 is an energy model `M_θ` in the sense of [DSW] Definition 6 — single strands, ensemble all
 unpseudoknotted structures, `ΔG(S) = −δ·ε(S)` with `ε(S) ∈ ℤ` computable in polynomial time from the
-strand and `S`, `|ε(S)|` bounded by a constant, temperature independent — such that, at the temperature
-with `e^{δ/(k_B T)} = θ`:
+strand and `S`, `|ε(S)|` bounded by a constant, temperature independent — such that, at the Boltzmann
+factor `θ`, i.e. for `PF(s) := Σ_S θ^{ε(S)}` (if `θ > 1` this is the partition function at the
+temperature `T` with `e^{δ/(k_B T)} = θ`; `θ = 1` is `T = ∞`; for `θ < 1` replace `ε` by `−ε` and `θ` by
+`1/θ`):
 
 1. `s ↦ PF(s, T, M_θ) = Σ_S θ^{ε(S)}` is computable in polynomial time, exactly as an element of `ℚ(θ)`
    and hence to any number of bits;
 2. `#SSEL(·, T, M_θ)` is #P-hard;
 3. `dMFE(·, T, M_θ)` is NP-hard.
 
-Consequently, unless every #P function is polynomial-time computable, there is **no** polynomial-time
+Consequently, in the bit model (reductions are polynomial-time oracle Turing machines; the PF oracle
+is that of F3), unless every #P function is polynomial-time computable, there is **no** polynomial-time
 Turing reduction from `#SSEL_{T, M_θ}` to `PF_{T, M_θ}` (no grey replacement of [DSW] Theorem 22 for
 this model); and unless P = NP there is none from `dMFE_{T, M_θ}` to any problem in P, in particular to
 `dPF_{T, M_θ}` whenever thresholds are compared exactly in polynomial time (Remark (2) below).  For
@@ -260,6 +278,22 @@ numerical comparison whose precision is bounded by Liouville's inequality, [K]).
 is contrived: its purpose is only to show that an answer to the question "can the red arrows be made
 grey", if it is to hold "for any energy model" as the red arrows do, must depend on the arithmetic of
 `θ`; it says nothing about the base-pair or nearest-neighbour models at algebraic `θ`.
+(4) *An unconditional form for model-independent reductions* (suggested by referee C).  Let `M′_θ` be
+`M_θ` with "`φ(a)` is true" replaced by "false" throughout, i.e. `ε′(S) := e⁻_ι` for every legal `S` with
+`ι < κ`.  Then `PF_{M′_θ} = PF_{M_θ}` on every strand, because `q⁺(θ) = q⁻(θ)`, while the number of
+structures at the level `e*` is `0` for `M′_θ` and `c·#SAT(φ)` for `M_θ`.  So a reduction from #SSEL to
+PF that uses the model only through the oracle and through a candidate level set common to the two
+models (for instance all levels `−δe`, `−1 ≤ e ≤ deg q`) — as the reductions of [DSW], which are stated
+"for any energy model", do — returns the same answer for both models and is wrong for one of them on
+every well-formed strand with satisfiable `φ`.  No complexity assumption is needed for this statement.
+(This remark and the padded thermometers of Corollary III.4 are arguments of referee C; they are a few
+lines each and have not been read by an independent referee.)
+(5) *The dichotomy is in `θ`, not in the temperature.*  For every temperature `T_0 > 0`, rational or
+not, the model `M_2` with the quantum `δ := k_B T_0 ln 2` is a temperature-independent integer-level
+model whose Boltzmann factor at `T_0` is `2`; so at every temperature there is a model for which the
+reduction `#SSEL ≤ PF` fails unless #P ⊆ FP.  Corollary III.3 covers the models whose quantum `δ` makes
+`δ/(k_B T)` algebraic.  (6) `M_θ` uses [DSW]'s convention that any `i < j` may pair (the pair inside
+`GAC` closes a hairpin with one unpaired base); under a minimum-hairpin convention use blocks `GAAAC`.
 
 ---
 
@@ -299,13 +333,13 @@ measure zero.  ∎
 Theorem 32].**  In the setting (H2) — one strand, all structures, base-pair stacking model — let
 `θ = e^{1/(k_B T)}` satisfy (TM); this holds for every `T` with `1/(k_B T)` algebraic and for
 Lebesgue-almost every `T > 0`.  Then, with the oracles of F3 and all oracle calls at the temperature
-`T` for the unmagnified model, on the input strand and on the strand `CCGG`:
+`T` for the unmagnified model, on the input strand and on the strand `CCAGG`:
 `#SSEL ≤_T PF`, `dMFE ≤_T dPF`, `PF ≤_T dPF`; and approximating `PF(·, T, BPS)` to polynomially many
 bits is #P-hard.
 
 *Proof.*  Corollary III.3 in its thermometer form and Lemma III.6 (the map `T ↦ e^{1/(k_B T)}` is a
 diffeomorphism of `(0, ∞)` onto `(1, ∞)` and preserves null sets); hardness from Corollary III.4.  For
-`dPF`, the value `PF(CCGG) = 6 + θ` is obtained by binary search on rational thresholds.  ∎
+`dPF`, the value `PF(CCAGG) = 6 + θ` is obtained by binary search on rational thresholds.  ∎
 
 For each such `θ` this is a statement of existence of a reduction: the algorithm has the constant `C`
 and rational bounds for `θ` built in, and for a generic `θ` we cannot name `C`.

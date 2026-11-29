@@ -8,7 +8,7 @@ referees is not external peer review.**  No human has read the proofs or the rep
 |---|---|---|
 | `REVIEW_A_combinatorics.md` | Part I §1–§4, §6, §7 | no fatal, no major; 3 minor, 7 notes — all addressed below |
 | `REVIEW_B_analysis.md` | Part I §5, §8–§10 (reviewed on the version with Theorem 1′ for every real `x`) | no fatal, no major; 2 minor, 7 notes — all addressed in section B |
-| `REVIEW_C_parts_II_IV.md` | Parts II, III, IV | see section C |
+| `REVIEW_C_parts_II_IV.md` | Parts II, III, IV | no fatal, no major in the versions reviewed (one gap that the referee rates major in the first version of Part IV had been repaired by us while the review was running, and the referee checked the repair); 5 minor, 13 notes — all addressed in section C |
 | `PRIOR_ART_ASSESSMENT.md` | novelty of the main statement and of the four ideas | main statement not found (failed search); three ideas have clear ancestors that the first draft did not credit — addressed below |
 
 ---
@@ -52,6 +52,61 @@ test Lemma 5.5 numerically in the range `j ≥ J` in which it is stated.
 
 The referee's observation that `x` enters Theorem 1′ only through finitely many built-in rational
 constants, and that nothing in §5 needs `x > 1`, `x ≥ 1` or `x ≠ 1`, agrees with our reading.
+
+---
+
+## C. Referee C (Parts II, III, IV)
+
+The referee re-derived the proofs and wrote independent brute-force code (`review_C_code/`).  The
+load-bearing Proposition II.6 (recognition of unpseudoknotted structures), implemented as written, agreed
+with the literal definition over all `c!` strand orders on 3 686 072 structures of 61 455 systems.
+Theorem III.2 was run with the parameters of the proof (with an *assumed* constant `C`, since Cijsouw's
+constant is not known explicitly).
+
+| finding | severity | response | where |
+|---|---|---|---|
+| 1. Indistinguishable convention: the first version of Part IV claimed (R1) and "#P-complete" for classes of structures without proving that the number of classes is in FP^{#P} or #P | major in v1/v2; repaired in v3 | We had withdrawn "#P-complete" and added Corollary 10.1-ind (Cauchy–Frobenius count) before the report arrived; the referee checked that repair.  The referee also supplied a canonical-representative lemma, with tests, which gives membership in #P.  We re-read its proof, adopted it as Lemma IV.4 with attribution, and restored "#P-complete" in Theorem 1-ind on that basis.  The sentence for real `x` is added to Corollary 10.1-ind | Part IV, Lemma IV.4, Theorem 1-ind, Corollary 10.1-ind |
+| 2. Proposition IV.2 is false when the template is the single letter `A` (then it equals an A-probe) | minor | Accepted.  IV.1.1 now assumes `|τ| ≥ 2` and records the counterexample.  No consequence for Theorem 1-ind (`B = jB_0`) | Part IV, IV.1.1 |
+| 3. Corollary III.4: for a non-computable `θ` the decoder needs `θ̃`, and an oracle whose precision is tied to the input length gives only a few bits on `CCGG` | minor | Accepted, with the referee's repair: padded thermometers `A^{N−5}CCAGG` (and `(A^{N−1}, T)` for (H1)); Corollary III.4 now has a proof.  "The same holds … by Theorem 1′" is reworded | Part III, Corollary III.3 (thermometer paragraph), Corollary III.4 |
+| 4. Reading 1 is per fixed temperature, not uniform in an input `T`; it needs `δ/(k_B T)` algebraic, not only `T` rational; "needs `Θ(n³ log n)` bits" should be "uses" | minor | Accepted in full.  Reading 1 is rewritten with four explicit caveats, including the observation that at *every* temperature some integer-level model (with another quantum) fails | Part IV, IV.2; Part III, Remark (5) after Theorem III.5 |
+| 5. "(P4): … a complete answer" is too strong | minor | Accepted; replaced by the precise statement and the list of what is not covered | Part IV, IV.2 |
+| 6. Reading 2 drops the complexity assumption | minor | Accepted: "unless #P ⊆ FP" added; and the referee's unconditional statement for reductions that use the model only through the oracle (the twin model `M′_θ`) is added as Remark (4) after Theorem III.5 | Part III, Part IV |
+| N1. Admissible probe letter sets in Theorem II.5 | note | Added | Part II |
+| N2. One branch of the algorithm of Proposition II.6 never fires | note | Recorded as a remark, with the size of the referee's test | Part II |
+| N3. "Powers of θ": `p_0 ≥ 0` is needed; two parenthetical bounds wrong when `2θ_+ < 1` or `2/θ_− < 1` | note | Fixed: `p_0 ≥ 0`; the bound is now derived from `u ≤ T_1`, `1/u ≤ T_1`, `T_1 ≥ 1` | Part III, Theorem III.2 |
+| N4. Theorem III.5 for `θ < 1`: no such temperature | note | The theorem is now stated for the function `Σ_S θ^{ε(S)}`, with the translation to temperatures | Part III |
+| N5. Title and wording: it is the Boltzmann factor that is algebraic or has a transcendence measure; "α real algebraic" | note | Title and sentence changed | Part III |
+| N6. Nearest-neighbour model: association penalty, connected structures | note | Added | Part III §III.1 |
+| N7. Legitimacy of `M_θ`; hairpin convention | note | Remark (6) added (`GAAAC` under a minimum-hairpin convention) | Part III |
+| N8. `check_tagged.py` does not form classes from the definition | note | The `[X]` line of Part IV now cites the referee's test and says what ours does not test | Part IV |
+| N9. `CCGG` relies on ordered pairs; `CCAGG` is convention-free | note | `CCAGG` is now the standard thermometer everywhere | Part III, Part IV, manuscript |
+| N10. Theorem 1-ind: form of the queried systems, range of `r`, constants | note | Added to the proof | Part IV |
+| N11. Status table: existence-only caveat for generic `θ`; [DSW] Theorems 32/37 needed only for hardness | note | Added to the table | Part IV |
+| N12. Conjecture and F17 are expectations | note | They are labelled so; unchanged | — |
+| N13. Classical facts not listed in IV.3 | note | Added | Part IV, IV.3 |
+
+**Addendum of referee C** (the referee re-read the revised Parts II–IV against the complete diff and
+found no new mathematical error).
+
+| point | response |
+|---|---|
+| A1. A figure copied from a draft of the report ("39 453 structures of 63 tagged systems") is wrong | Corrected to "39 396 structures of 58 tagged systems" |
+| A2. A blank line split the table of dependencies in IV.3 | Fixed |
+| A3. A garbled sentence in IV.1.1 | Reworded as the referee proposes |
+| A4. Remark (4) after Theorem III.5: [DSW]'s reductions also use the candidate level set | The remark now says "through the oracle and through a candidate level set common to the two models" |
+| A5. Lemma IV.4, Remark (4) after Theorem III.5 and the padded thermometers are the referee's own arguments and have not been refereed independently | Stated in the text at each of the three places, in the manuscript, and here.  Only the word "complete" in Theorem 1-ind depends on Lemma IV.4; the hardness statements and the reductions (R1)–(R3) do not |
+| A.3. Theorem III.5 is a statement in the bit model | "in the bit model" added to the statement |
+
+## After the reviews: one more check of the lemma that could not be tested
+
+All three referees noted that Lemma 5.5 cannot be tested by enumeration at the size at which it is
+used.  Using the closed form of Lemma 4.1′ (which is due to referee A), the conclusion of the lemma —
+and the final rounding step of the algorithm — can be evaluated numerically at the algorithm's own
+scaling factor from the formula of Proposition 4.2: `05_computation/check_domination_at_threshold.py`
+(four instances, among them the reduction instances of a three-edge graph and of `K_{2,2}`; five values
+of `x`; `j` up to `10^{35}`).  The non-exact assignments weigh less than `e^{−10^{10}}` of one exact
+assignment in every case and the rounding returns the correct number of perfect matchings.  No referee
+has seen this script.
 
 ---
 

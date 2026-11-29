@@ -109,16 +109,18 @@ oracle ``$\PF\ge k$?'' on rational thresholds yields such an approximation; then
 \end{enumerate}
 If $\theta$ satisfies only \textup{(TM)}, the same holds for BPM and BPS with one additional oracle call
 on a fixed instance from which $\theta$ is read off: $\PF(\nA,\nT)=1+\theta$ for BPM with several
-strands, and $\PF(\mathtt{CCGG})=6+\theta$ for BPS with one strand and pseudoknots.
+strands, and $\PF(\mathtt{CCAGG})=6+\theta$ for BPS with one strand and pseudoknots.
 Consequently, for every $\theta$ with \textup{(TM)}, approximating the BPS partition function of one
 strand with pseudoknots to polynomially many bits is \#P-hard.
 \end{corollary}
 
 \begin{proof}
-(i), (ii) are Theorem~\ref{thm:decode}. For $\mathtt{CCGG}$: the structures are the empty one, four with
-one pair, and two with two pairs, of which $\{(1,4),(2,3)\}$ has one stacking. The hardness statement
+(i), (ii) are Theorem~\ref{thm:decode}. For $\mathtt{CCAGG}$: the structures are the empty one, four with
+one pair, and two with two pairs, of which $\{(1,5),(2,4)\}$ has one stacking. The hardness statement
 follows from the \#P-completeness of counting the structures with a given number of
-stackings~\cite[Theorem~32]{DSW25}.
+stackings~\cite[Theorem~32]{DSW25}; if the precision of the oracle is tied to the length of its input
+and $\theta$ is not computable, $\theta$ is read from a padded instance $\nA^{N-5}\mathtt{CCAGG}$, which
+has the same structures because the strand contains no $\nT$.
 \end{proof}
 
 By Lemma~\ref{lem:metric} and Cijsouw's theorem, Corollary~\ref{cor:tm} applies at every temperature
@@ -139,16 +141,18 @@ energy models this does not help.
 Let $\theta>0$ be a real algebraic number. There is an energy model $M_\theta$ in the sense
 of~\cite[Definition~6]{DSW25} --- single strands, all unpseudoknotted structures,
 $\Delta G(S)=-\delta\,\varepsilon(S)$ with $\varepsilon(S)\in\Z$ bounded and computable in polynomial
-time, temperature independent --- such that at the temperature with $e^{\delta/k_BT}=\theta$:
+time, temperature independent --- such that at the Boltzmann factor $\theta$, that is, for
+$\PF(\sys)=\sum_S\theta^{\varepsilon(S)}$ (for $\theta>1$ this is the temperature with
+$e^{\delta/k_BT}=\theta$; for $\theta<1$ exchange $\varepsilon$ and $-\varepsilon$):
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em,itemsep=1pt]
 \item $\sys\mapsto\PF(\sys,T,M_\theta)$ is computable in polynomial time, exactly as an element of
 $\Q(\theta)$;
 \item $\SSEL(\cdot,T,M_\theta)$ is \#P-hard;
 \item $\dMFE(\cdot,T,M_\theta)$ is NP-hard.
 \end{enumerate}
-Consequently there is no polynomial-time Turing reduction from $\SSEL$ to $\PF$ for $M_\theta$ at this
-temperature unless $\sharpP\subseteq\FP$. For $\theta\ne1$ the magnified reductions of~\cite{DSW25} do
-exist for $M_\theta$.
+Consequently, in the bit model, there is no polynomial-time Turing reduction from $\SSEL$ to $\PF$ for
+$M_\theta$ at this Boltzmann factor unless $\sharpP\subseteq\FP$. For $\theta\ne1$ the magnified
+reductions of~\cite{DSW25} do exist for $M_\theta$.
 \end{theorem}
 
 \begin{proof}
@@ -182,8 +186,20 @@ magnification $j$ gives a value that is an affine function of $\#\mathrm{SAT}(\v
 slope $q^{+}(\theta^{j})-q^{-}(\theta^{j})$.
 \end{proof}
 
-The model $M_\theta$ is contrived. Its only purpose is to show that an answer to the question of
+\begin{remark}\label{rem:obstruction}
+(1) The model $M_\theta$ is contrived. Its only purpose is to show that an answer to the question of
 \cite{DSW25} that is to hold ``for any energy model'', as their magnified reductions do, must depend on
 the arithmetic of the Boltzmann factor; it says nothing about BPM, BPS or the nearest-neighbour model
 at algebraic $\theta$. For BPM, Theorem~\ref{thm:main} shows that the structure of the model can be used
 instead.
+
+(2) For reductions that use the model only through the oracle and through a candidate level set common
+to the two models below, no complexity assumption is needed.
+Let $M'_\theta$ be $M_\theta$ with ``$\varphi(a)$ is true'' replaced by ``false'' throughout. Then
+$\PF_{M'_\theta}=\PF_{M_\theta}$ on every strand, because $q^{+}(\theta)=q^{-}(\theta)$, while the number
+of structures at the level $e^{*}$ is $0$ for $M'_\theta$ and $c\cdot\#\mathrm{SAT}(\varphi)$ for
+$M_\theta$; such a reduction returns the same answer for both models.
+
+(3) The dichotomy is in the Boltzmann factor, not in the temperature: for every temperature $T_0>0$ the
+model $M_2$ with the quantum $\delta:=k_BT_0\ln2$ has Boltzmann factor $2$ at $T_0$.
+\end{remark}

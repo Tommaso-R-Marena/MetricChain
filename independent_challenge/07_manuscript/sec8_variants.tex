@@ -37,9 +37,10 @@ be the sum of $x^{|S|}$ over the classes of unpseudoknotted structures. In a wal
 items of equal length are identical strands, and the count of classes is not given by
 Proposition~\ref{prop:probes}. We avoid this by tagging the items.
 
-The \emph{tagged} system $\Wsys^{\mathrm{tag}}(B;w;r,s)$ has the template $\tau$ as before, the items
-$U_i=\nT^{w_i}\nG^{i}$ ($i\in[k]$), $r$ strands $\nC$ and $s$ strands $\nA$. The items are pairwise
-different strands, different from $\tau$ and from the probes. Let $\Gamma:=1+2+\dots+k$ be the number of
+The \emph{tagged} system $\Wsys^{\mathrm{tag}}(B;w;r,s)$ has the template $\tau$ as before, with
+$|\tau|\ge2$, the items $U_i=\nT^{w_i}\nG^{i}$ ($i\in[k]$), $r$ strands $\nC$ and $s$ strands $\nA$. The
+items are pairwise different strands, different from $\tau$ and from the probes, and $\tau$ differs from
+the probes because $|\tau|\ge2$. Let $\Gamma:=1+2+\dots+k$ be the number of
 tag $\nG$'s. There is one new type of complementary pair: (IV)~a $\nC$-probe with a tag $\nG$.
 
 \begin{lemma}\label{lem:tagchar}
@@ -89,17 +90,9 @@ $\sum_{l=0}^{W}(-1)^l\binom al=[a=0]$ for $a\le W$.
 \end{proof}
 
 \begin{theorem}\label{thm:ind}
-Theorems~\ref{thm:main} and~\ref{thm:main-real}, and the hardness statement of
-Corollary~\ref{cor:count}, hold with $Z^{\mathrm{ind}}_x$ in place of $Z_x$.
+Theorems~\ref{thm:main} and~\ref{thm:main-real} and Corollaries~\ref{cor:count} and~\ref{cor:grey} hold
+with $Z^{\mathrm{ind}}_x$ in place of $Z_x$ and classes of structures in place of structures.
 \end{theorem}
-
-\noindent(We do not address whether counting the \emph{classes} of structures is in \#P; this would need a
-polynomial-time canonical representative of a class.) Corollary~\ref{cor:grey} also holds in this
-convention: $\dMFE$ is the same problem, $\PF\le\dPF$ is the same binary search, and for $\SSEL\le\PF$ the
-number of classes with $K$ pairs is computable with a \#P oracle, because by the Cauchy--Frobenius lemma
-it equals $|\Gamma|^{-1}$ times the number of pairs $(\gamma,S)$ with $\gamma$ in the group $\Gamma$ of
-sequence-preserving permutations of the strands, $S$ an unpseudoknotted structure with $K$ pairs and
-$\gamma S=S$.
 
 \begin{proof}
 Run the algorithm of Section~\ref{sec:proofs} with the tagged systems, for $0\le r\le m-1+\Gamma$ and
@@ -109,5 +102,8 @@ Lemma~\ref{lem:dominance} and Lemma~\ref{lem:matching} apply unchanged (Lemma~\r
 maps from the $3m$ items, which are distinct objects, to the bins). For Theorem~\ref{thm:main-real} the
 error analysis goes through with the coefficients of Lemma~\ref{lem:taginv}, which are bounded by
 $4\max(1,1/x)^{m+\Gamma+W}$ in absolute value; the system $(\nA^{N-1},\nT)$ used to read off $x$ has two
-different strands, so its partition function is the same in both conventions.
+different strands, so its partition function is the same in both conventions. For the corollaries we
+need the number of classes with $K$ pairs to be a function in \#P; this is
+Proposition~\ref{prop:canonical} in the appendix. Then $\SSEL\le\PF$ follows as before, $\dMFE$ is the
+same problem in both conventions, and $\PF\le\dPF$ is the same binary search.
 \end{proof}

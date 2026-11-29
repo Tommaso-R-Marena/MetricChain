@@ -68,3 +68,25 @@ Conversely, if $S\in\Om(\sys)$, each complex is non-crossing in some order; by L
 every walk ends within $L$ steps and $\mathrm{succ}$ is the cyclic successor map of that order, so the
 tested order is a rotation of it and the test succeeds by Lemma~\ref{lem:rotation}.
 \end{proof}
+
+\begin{proposition}[canonical representatives]\label{prop:canonical}
+There is a polynomial-time map $S\mapsto S_{\mathrm{can}}(S)$ on $\Om(\sys)$ such that
+$S_{\mathrm{can}}(S)$ is obtained from $S$ by a sequence-preserving permutation of the strands, and
+$S_{\mathrm{can}}(S)=S_{\mathrm{can}}(S')$ if and only if $S$ and $S'$ differ by such a permutation.
+Hence the number of classes of unpseudoknotted structures with $K$ pairs is a function in \#P.
+\end{proposition}
+
+\begin{proof}
+(This argument was supplied by one of the AI referees.) The map $\mathrm{succ}$ of
+Lemma~\ref{lem:walk} is defined from $S$ alone, so it commutes with sequence-preserving permutations of
+the strands, and on each complex of $S\in\Om(\sys)$ it is a cyclic permutation. For a complex $K$ and a
+strand $Y$ of $K$ let $\mathrm{code}_Y(K)$ be the list of the words of
+$Y,\mathrm{succ}(Y),\mathrm{succ}^2(Y),\dots$ together with the pairs of $K$ written in the coordinates
+(index in this list, position). Let $\mathrm{code}(K)$ be the smallest $\mathrm{code}_Y(K)$ and
+$\mathrm{inv}(S)$ the sorted list of the codes of the complexes. Then $\mathrm{inv}$ is constant on
+classes; conversely, if $\mathrm{inv}(S)=\mathrm{inv}(S')$, matching complexes with equal codes strand by
+strand is a sequence-preserving permutation carrying $S$ to $S'$. Define $S_{\mathrm{can}}(S)$ from
+$\mathrm{inv}(S)$ by giving the strands of the list, in order, the smallest unused index with the
+required word. The number of classes with $K$ pairs is the number of $S\in\Om(\sys)$ with $|S|=K$ and
+$S=S_{\mathrm{can}}(S)$.
+\end{proof}

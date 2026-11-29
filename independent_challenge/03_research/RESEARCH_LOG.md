@@ -137,3 +137,38 @@ clock when the entry is written.
   interpolation in the scale; overlapping windows.  The case remains open.
 * Expenditure cannot be monitored from inside the session.  Work is being closed in bounded steps:
   after referee C's report is addressed, the archive is finalised and the session stops.
+
+## 2026-11-29 03:09–03:25 — cycle 6: referee C, a check at the true scale, closing
+
+* **Referee C (Parts II–IV)** returned: no fatal and no major finding in the versions it read.  The
+  recognition algorithm of Proposition II.6, implemented as written, agreed with the definition over
+  all strand orders on 3 686 072 structures.  Findings: Proposition IV.2 false when the template is
+  the single letter `A` (hypothesis `|τ| ≥ 2` added); a gap in Corollary III.4 for non-computable
+  Boltzmann factors (padded thermometers); three overstatements in the status section (the "rational
+  temperature" reading is per fixed temperature and is a condition on `δ/(k_B T)`; "(P4) complete";
+  a missing complexity assumption) — all corrected.  The referee had rated the first version of
+  Part IV's claim for indistinguishable strands a major gap; it had been repaired before the report
+  arrived, and the referee supplied a canonical-representative lemma (now Lemma IV.4) that restores
+  "#P-complete" there.  An addendum by the referee on the revised text found one wrong figure, a broken
+  table and a garbled sentence; corrected.  `06_reviews/RESPONSE_TO_REVIEWS.md`, section C.
+* **A check that the referees thought impossible.**  With the closed form of `Ψ_x` (Lemma 4.1′) the
+  weights of Proposition 4.2 can be bounded tightly at any size, so the conclusion of Lemma 5.5 and the
+  final rounding of the algorithm were evaluated numerically at the algorithm's own scaling factor
+  (`j` from `10^{11}` to `10^{35}`): `05_computation/check_domination_at_threshold.py`.  Four instances
+  (two of them produced by Lemma 6.1, for a graph with three edges and for `K_{2,2}`), five values of
+  `x`: the non-exact assignments weigh less than `e^{−10^{10}}` of one exact assignment, the numbers of
+  exact maps are the predicted 6 and 48, and the rounding returns 1 and 2 perfect matchings.  This is
+  numerical evidence at the true scale, based on the formula of Proposition 4.2; not a proof.
+* Final state of the claims: unchanged in substance from the previous entry.  (H1): fixed-temperature
+  #P-hardness for every real `x > 0`, both strand conventions; all red arrows grey.  (H2): grey at
+  Boltzmann factors with a transcendence measure (applied technique); **open at algebraic Boltzmann
+  factors**.  General models: impossible at algebraic Boltzmann factors.  The original question is not
+  fully resolved.
+* What has *not* been done: no human has read anything; the Lean formalisation covers selected steps
+  only; Lemma IV.4, the padded thermometers and Remark (4) after Theorem III.5 are a referee's own
+  arguments and were not refereed independently; the at-threshold script was not seen by a referee;
+  the thesis of A. Shalaby could not be consulted.
+* Expenditure: not measurable from inside the session (reported to the owner).  Four background agents
+  were used in total (three referees, one prior-art assessment); no external compute, no Modal, no
+  molecular dynamics, no sealed material, no other division was started.  The session stops here and
+  does not resume on its own.

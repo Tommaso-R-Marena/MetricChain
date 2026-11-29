@@ -166,6 +166,10 @@ the targets of different probe letters are different letters, so the choices for
 independent, and for each `t` there are `C(r_t, i)[e_{L̄_t}(S)]_i` partial maps with `i` probes
 used.  ∎
 
+(The admissible sets of probe letters are the four singletons and `{A, C}`, `{A, G}`, `{T, C}`,
+`{T, G}`; so `h ≤ 2`.  With complementary probe letters the formula is false — `s = (G)` with probes
+`A`, `T` has `Z = 1 + x` — and Remark (1) below is the replacement.)
+
 Proposition 3.4 of Part I is the special case of walled packing systems (proved there directly from
 Lemma 3.2 without faces).  [X]: `05_computation/check_probes.py`, twelve systems, including systems
 with pairs inside strands, hidden bases, and structures that are non-crossing in several orders; the
@@ -200,6 +204,13 @@ If the algorithm accepts, each complex is non-crossing in an explicit order, so 
 `S ∈ Ω(s)`, each complex is non-crossing in some order; by Lemma II.4 every walk ends within `n` steps
 and `succ` is the cyclic successor map of that order, so the tested order is a rotation of it and the
 test succeeds (Lemma 2.1 of Part I).  The #P and NP statements follow.  ∎
+
+*Remarks (referee C).*  (1) The branch "a walk makes `n` steps without reaching a first base" never
+fires, for any structure: `q ↦ τ(pred(q))` is injective on the bases that are not first bases, and
+`q_0 = τ(ν)` is not in its image, so the `q_i` are pairwise distinct.  For the same reason `succ` is
+always a permutation of the strands.  The other two tests are needed.  (2) The algorithm, implemented
+as written, was compared with the literal definition (all `c!` orders) on 3 686 072 structures of
+61 455 systems, without disagreement (`06_reviews/review_C_code/test_II6.py`).
 
 ---
 

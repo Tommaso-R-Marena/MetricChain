@@ -47,11 +47,17 @@ The reduction is polynomial but its constants are enormous and were not optimise
 factor `x = 2` and a bipartite graph with 3 + 3 vertices and 5 edges, the scaling factor is
 `j ≈ 1.3·10^{27}`, each bin has `B ≈ 6.4·10^{31}` bases and the reduction makes about `1.6·10^{33}`
 oracle calls; for 2 + 2 vertices and 3 edges, `j ≈ 9.6·10^{25}`.  The dominance of exact packings
-(Lemma 5.5) therefore **cannot be observed numerically** at the size where it is proved: at every size
-we can enumerate, the non-exact assignments still dominate.  `05_computation/dominance_numerics.py`
-shows the exponential decay of their relative weight in `j` on a toy instance, as an illustration
-only.  The theorem stands or falls with the written proof of Lemma 5.5 (refereed by AI only; its
-probabilistic input, Lemma 5.3, and its final inequality are machine-checked in Lean).
+(Lemma 5.5) therefore **cannot be observed by enumerating structures** at the size where it is proved:
+at every size we can enumerate, the non-exact assignments still dominate.  What can be done, and was:
+from the closed formula of Proposition 4.2 the conclusion of Lemma 5.5 was evaluated numerically at
+the algorithm's own scaling factor for four small instances (among them the reduction instances of a
+graph with three edges and of `K_{2,2}`) and five values of `x`; the non-exact assignments weigh less
+than `e^{−10^{10}}` of one exact assignment, and the final rounding step returns the correct number of
+perfect matchings (`05_computation/check_domination_at_threshold.py`).  This supports the lemma at
+its own scale but is a numerical evaluation on a few instances.  The theorem stands or falls with the
+written proofs — of Lemma 5.5 (refereed by AI only; its probabilistic input, Lemma 5.3, and its final
+inequality are machine-checked in Lean) and of the combinatorial statements that lead to the formula
+of Proposition 4.2 (tested by enumeration on small systems only).
 
 ## 4. Relation to the MetricChain programme
 

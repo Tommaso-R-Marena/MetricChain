@@ -70,13 +70,19 @@ def lbinom(n, k):
     return lfact(n) - lfact(k) - lfact(n - k)
 
 
-# validation of the Stirling series against exact factorials
-worst = D(0)
-for n in [300, 301, 500, 1000, 5000, 20000]:
-    worst = max(worst, abs(lfact(n) - D(factorial(n)).ln()))
-print(f"Stirling series vs exact ln n! for n in 300..20000: max abs error = {worst:.2e}")
-if worst > D("1e-18"):
-    bad("Stirling series inaccurate")
+def validate_stirling():
+    worst = D(0)
+    for n in [300, 301, 500, 1000, 5000, 20000]:
+        worst = max(worst, abs(lfact(n) - D(factorial(n)).ln()))
+    print(f"Stirling series vs exact ln n! for n in 300..20000: max abs error = {worst:.2e}")
+    if worst > D("1e-18"):
+        bad("Stirling series inaccurate")
+
+
+def ln_ratio_exact(num, den):
+    """ln(num/den) for huge positive integers, accurate to ~1e-15 relative (one big division, then log)."""
+    k = max(0, den.bit_length() - num.bit_length() + 120)
+    return log((num << k) // den) - k * log(2)
 
 
 def lemma61_items(n, edges):
@@ -225,16 +231,19 @@ def run(name, sizes, B0, m, nstar_expected):
     for S in range(1 << k_):
         pairs.add((bin(S).count("1"), sum(sizes[i] for i in range(k_) if S >> i & 1)))
     worst = 0.0
+    sample = sorted(pairs)
+    if len(sample) > 150:
+        sample = sample[:: len(sample) // 150]
     for j in (1, 2, 3):
         _lfact_cache.clear()
         lr = make_lr(B0, m, j)
         B = j * B0
-        lstar_exact = log(6 * comb(2 * B - 6, B))
-        for (r, w) in pairs:
-            ex = log(factorial(r)) + log(comb(B + j * w - 2 * r, j * w)) - lstar_exact
+        star = 6 * comb(2 * B - 6, B)
+        for (r, w) in sample:
+            ex = ln_ratio_exact(factorial(r) * comb(B + j * w - 2 * r, j * w), star)
             worst = max(worst, abs(lr(r, w) - ex) / max(1.0, abs(ex)))
     print(f"   bin weights by 90-digit Stirling series vs exact big-integer binomials at j = 1, 2, 3 "
-          f"({len(pairs)} pairs (r, W)): max relative difference of the logarithms = {worst:.1e}")
+          f"({len(sample)} of the {len(pairs)} pairs (r, W)): max relative difference of the logarithms = {worst:.1e}")
     if worst > 1e-12:
         bad("high-precision bin weights differ from exact ones")
     # validation 2 (toy instances only): the whole sum against exact rationals
@@ -247,7 +256,8 @@ def run(name, sizes, B0, m, nstar_expected):
                 bad(f"high-precision DP != exact at j={j}")
         print(f"   whole sum R(j) by the DP agrees with exact rational arithmetic at j = 1, 2, 3 (n* = {ns})")
     rows = []
-    grid = GRID if len(sizes) <= 9 else [j for j in GRID if str(j)[0] == "1" or j < 1000]
+    grid = GRID if len(sizes) <= 9 else [1, 10, 100, 500, 1000, 2000, 5000, 10 ** 4, 10 ** 5, 10 ** 6, 10 ** 9,
+                                          10 ** 12, 10 ** 15, 10 ** 18, 10 ** 21, 10 ** 24]
     for j in sorted(set(grid + [Jt, Js])):
         lR, lex = R_of_j(sizes, B0, m, j)
         ns = exp(lex) if lex > -inf else 0.0
@@ -281,20 +291,26 @@ def run(name, sizes, B0, m, nstar_expected):
         bad("true ratio exceeds the proof's bound at J")
 
 
-for name, n, edges in INSTANCES:
-    sizes, B0, degs = lemma61_items(n, edges)
-    m = len(edges)
-    assert len(sizes) == 3 * m and sum(sizes) == m * B0 and all(4 * s > B0 and 2 * s < B0 for s in sizes)
-    pm = perfect_matchings(n, edges)
-    expected = pm * factorial(m)
-    for d in degs:
-        expected *= factorial(d - 1)
-    print(f"\n{name}: pm(G) = {pm}; Lemma 6.1(b) predicts n* = pm * m! * prod(deg-1)! = {expected}")
-    run(name, sizes, B0, m, expected)
+def main():
+    validate_stirling()
+    for name, n, edges in INSTANCES:
+        sizes, B0, degs = lemma61_items(n, edges)
+        m = len(edges)
+        assert len(sizes) == 3 * m and sum(sizes) == m * B0 and all(4 * s > B0 and 2 * s < B0 for s in sizes)
+        pm = perfect_matchings(n, edges)
+        expected = pm * factorial(m)
+        for d in degs:
+            expected *= factorial(d - 1)
+        print(f"\n{name}: pm(G) = {pm}; Lemma 6.1(b) predicts n* = pm * m! * prod(deg-1)! = {expected}")
+        run(name, sizes, B0, m, expected)
 
-for name, sizes, B0, m in SMALL:
-    ns = exact_R(sizes, B0, m, 1)[1]
-    run(name, sizes, B0, m, ns)
+    for name, sizes, B0, m in SMALL:
+        ns = exact_R(sizes, B0, m, 1)[1]
+        run(name, sizes, B0, m, ns)
 
-print(f"\n{fails} failures, {time.time()-t00:.1f}s")
-sys.exit(1 if fails else 0)
+    print(f"\n{fails} failures, {time.time()-t00:.1f}s")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()
