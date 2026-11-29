@@ -202,7 +202,8 @@ def J_values(m, B0):
     Jt = 4 * Lam ** 2 * c0 ** 2 * m ** 2 * B0 + 40 * Lam * m ** 2
     c0s = 12 + 4 * 8 * 6
     Js = 4 * Lam ** 2 * c0s ** 2 * m ** 2 * B0 + 40 * Lam * m ** 2
-    return int(Jt) + 1, int(Js) + 1, Lam
+    # J is evaluated in floating point; the factor (1 + 1e-9) makes sure that the integer used is >= J
+    return int(Jt * (1 + 1e-9)) + 1, int(Js * (1 + 1e-9)) + 1, Lam
 
 
 INSTANCES = [
@@ -240,6 +241,10 @@ def run(name, sizes, B0, m, nstar_expected):
         B = j * B0
         star = 6 * comb(2 * B - 6, B)
         for (r, w) in sample:
+            if B - 2 * r < 0:                     # the bin cannot hold r items: weight 0 on both sides
+                if lr(r, w) != -inf or comb(B + j * w - 2 * r, j * w) != 0:
+                    bad("zero weight not recognised")
+                continue
             ex = ln_ratio_exact(factorial(r) * comb(B + j * w - 2 * r, j * w), star)
             worst = max(worst, abs(lr(r, w) - ex) / max(1.0, abs(ex)))
     print(f"   bin weights by 90-digit Stirling series vs exact big-integer binomials at j = 1, 2, 3 "

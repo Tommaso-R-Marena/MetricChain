@@ -520,8 +520,9 @@ only on `x`; the lemma is stated with upper bounds `V′`, `L′` so that an alg
 rational numbers can compute a valid `j`.
 
 (4) *Numerical evidence and its limits (referee B).*  The conclusion of the lemma cannot be observed
-in its own range: `J ≥ 10^{10}` for the smallest instances of 5.4 and `J ≈ 10^{21}` or more for the
-instances produced by Lemma 6.1.  What was computed, with exact integer arithmetic, in the setting and
+in its own range by exact evaluation of `Ψ_x` or by enumeration: `J ≥ 10^{10}` for the smallest
+instances of 5.4 and `J ≈ 10^{21}` or more for the instances produced by Lemma 6.1 (see (5) for what
+can be done there).  What was computed, with exact integer arithmetic, in the setting and
 with the normalisation of the lemma (`06_reviews/review_B_code/`, `t3`, `t4`, `t4b`): every step of the
 proof ((5.2), the Chebyshev event, (5.4), `t ≥ d/2`, the three successive tail bounds, (5.5), the
 comparison) at the smallest `j` allowed by (5.2), for `x ∈ [10^{−4}, 10^{4}]`; and the true ratio
@@ -539,15 +540,21 @@ impossible there, the weights `ω(β)` can be bounded tightly at any size: by Le
 `ln t_max ≤ ln Ψ_x(a, r; N) ≤ ln t_max + ln(min(a, N) + 1)`, where the index of the largest term is
 found exactly and `ln t_max` is evaluated by Stirling's series in 60-digit arithmetic.
 `05_computation/check_domination_at_threshold.py` does this for every map `β`, with `j` equal to the
-scaling factor of §8 (`j ≈ 10^{11}` to `10^{35}`), for two instances of 5.4 and for the instances that
-Lemma 6.1 produces for the graph with edges `u_1v_1, u_1v_2, u_2v_2` and for `K_{2,2}`, at
-`x ∈ {1/2, 1, 2, 27/10, 10}`.  In every case the upper bound obtained for
+scaling factor of §8 (`j ≈ 10^{11}` to `10^{35}`), for two instances of 5.4 and for the instance that
+Lemma 6.1 produces for the graph with edges `u_1v_1, u_1v_2, u_2v_2`, at `x ∈ {1/2, 1, 2, 27/10, 10}`,
+and for the instance of `K_{2,2}` at `x ∈ {1, 2}`.  In every case the upper bound obtained for
 `ln(Σ_{β not exact} ω(β)/ω*)` is below `−10^{10}` (the lemma asserts `< ln(1/2)`), and the number of
 exact maps is the predicted one (`6 = 1·3!` and `48 = 2·4!` for the two graphs), so that the last step
 of the algorithm returns `pm(G)`.  For `x = 1` the bounds are cross-checked against the closed form
 `Ψ_1(a, r; N) = C(N + a + 2r, N)`.  This is a numerical evaluation of the conclusion of the lemma, and
 of the last step of §8, at the size at which they are used; the sum over `β` is taken from the formula
 of Proposition 4.2, not from an oracle, and a numerical evaluation on a few instances is not a proof.
+Referee B carried out the same kind of evaluation independently and before reading our script
+(`06_reviews/review_B_code/`, `t8`: exact at `x = 1`; `t9`: the same bracket at rational `x ≠ 1`), for
+the instances of Lemma 6.1 of three graphs with `n = 2` (two disjoint edges, the path, `K_{2,2}`), for
+`x` from `1/100` to `100`, and over the whole range of `j` from `1` to beyond `J`: the numbers of exact
+maps are `2`, `6`, `48`, the ratio falls below `1/2` at a `j` between `10^3` and `10^6` and stays there,
+and at the seven parameter sets common to both computations the results agree to all printed digits.
 
 ---
 

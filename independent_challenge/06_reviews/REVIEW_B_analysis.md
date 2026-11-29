@@ -14,12 +14,18 @@ file was replaced by commit `b46a308` (842 lines, sha256 `00e83775810f…09d95c2
 versions and re-checked every changed passage in my scope: Lemma 5.3 (`a ≥ 1` added), §8 (positivity
 of `Φ` and the running time now through Lemma 4.1′), §9 (rewritten: `x` no longer assumed computable,
 an approximation of `x` is read from the oracle), the statements of Theorem 1′ and Corollary 1.1, and
-the last paragraph of §10.  **All verdicts and line numbers below refer to `b46a308`.**
+the last paragraph of §10.  **All verdicts and line numbers in §0–§4 refer to `b46a308`.**
+
+A first draft of this report (without §3.4 and §5) was on disk when the authors committed `ae69dcb`
+("Referee B received and addressed") and `79f6390`; those commits change Part I in response to that
+draft and cite it.  **§5 (Addendum)** records what I checked in the current version `79f6390`
+(890 lines, sha256 `09fe96c6a918…c3e9bddf`): the repairs, the two new remarks after Lemma 5.5, and two
+sentences that quote the draft and are superseded by this final report.
 
 **Method.**  Every step was re-derived by hand.  Independently I wrote my own code
 (`06_reviews/review_B_code/`, Python standard library, from the formulas in the text;
-`05_computation/` was opened only after my first round of tests was complete) and re-ran Lean on the
-three Lean files in my scope.
+`05_computation/` was opened only after my first round of tests was complete; ten test scripts,
+0 failures) and re-ran Lean on the three Lean files in my scope.
 
 ## 0. Summary
 
@@ -39,18 +45,26 @@ three Lean files in my scope.
   (`dominance_numerics.py`) is not an instance of setting 5.4 and uses a different normalisation.
 * Seven NOTES (constants extremely conservative; `q(N) = O(N log N)` suffices; degenerate input `n = 0`;
   notation; scope remarks).
+* In the current version `79f6390` both MINOR points and the notes are repaired, correctly (§5).  What
+  remains to fix there is small: two sentences that quote a draft of this report and are superseded
+  by §3.4, one overstatement in the new Remark (5) of §5, and one false accuracy claim in the
+  docstring of the authors' new script (§5.2).
 
-What I could **not** check numerically: the conclusion of Lemma 5.5 in its own range `j ≥ J`
-(`J ≈ 10^{10}`–`10^{15}` for the smallest instances, `≥ 7·10^{20}` for instances of Lemma 6.1), and any
-instance produced by Lemma 6.1 (`B_0 ≥ 12 607`).  In that range the lemma rests on the paper proof
-alone (plus Lean for Lemma 5.3 and for the last inequality).
+How far the numerical evidence goes.  Every *step* of the proof of Lemma 5.5 was checked on exact
+numbers at `j ≈ 10^3`–`10^4`.  Its *conclusion* was checked (a) from the empirical threshold up to
+`j = 6 000` on nine small instances of setting 5.4 for `x ∈ [10^{−4}, 10^4]`, and (b) **in its stated
+range `j ≥ J`** on three instances of Lemma 6.1 with two vertices on each side (`B_0 = 28 807`:
+two disjoint edges, a path, `K_{2,2}`; `J ≈ 10^{21}`–`10^{50}`): exactly at `x = 1`, where `Ψ` is a
+single binomial coefficient, and by rigorous two-sided bounds at `x ∈ {1/100, 1/2, 2, 2.71828, 5, 100}`.
+There `ln(Σ_{β not exact} ω(β)/ω*)` is between `−2.6·10^{18}` and `−7·10^{48}` at `j = J`.  For larger
+graphs the lemma rests on the paper proof (plus Lean for Lemma 5.3 and for the last inequality).
 
 ---
 
 ## 1. Verdict table
 
 "correct" = I re-derived it and found nothing wrong; numerical support is named in brackets
-(`t1`…`t7` are the scripts of `review_B_code/`).
+(`t1`…`t9` are the scripts of `review_B_code/`).
 
 | # | statement / step (lines of `b46a308`) | verdict | justification |
 |---|---|---|---|
@@ -67,14 +81,14 @@ alone (plus Lean for Lemma 5.3 and for the last inequality).
 | 11 | — overfull bin, `d ≥ j`, `t ≥ d/2` (467–471) | **correct** | `Σ_b (W_b − B) = j(Σσ_i − mB_0) = 0`; `W_c − B` is a multiple of `j`; `a_c − N_c = d`; `η(B+d) ≤ (B+d)/(2(B_0+1)) ≤ d/2 ⇔ B ≤ dB_0 ⇔ j ≤ d`.  [`t3`: `t/d ≥ 0.5000` in all 84 overfull bins.] |
 | 12 | — tail bound (472–478) | **correct** | Lemma 5.3 with `a = a_c ≥ d ≥ 1`, `t ≥ d/2`, `a_c ≤ B + d`, and `E_z ξ² ≤ V ≤ V′` at the chosen `z ≤ z_1`; `d²/(B+d)` is increasing.  [`t3`: exact `ln P(S_{a_c} ≤ N_c) ≤ −t²/(2a_cV) ≤ −d²/(8(B+d)V) ≤ −j/Λ` in all 84 cases, `x ∈ [10^{−4}, 10^4]`; tightest case `−4.64` against `−2.33`.] |
 | 13 | — (5.5) incl. the binomial factor (478–485) | **correct** | `z^{N_b − S} ≤ 1`, `C(N_b − S + 2r_b, 2r_b) ≤ C(B, 2r_b) ≤ B^{2r_b}`; `Σ r_b = k`.  [`t3`, `t4 bounds`.] |
-| 14 | — comparison and final estimate (487–504) | **correct** | `Π r_b! ≤ k!`; at most `m^k` maps; `ln(3m) ≤ 3m`, `ln y ≤ 2√y`; `c_0m√(jB_0) ≤ j/(2Λ)` and `18m²+m+1 ≤ 20m² ≤ j/(2Λ)`; result `≤ e^{−1} < 1/2`.  [`t6`: the four lines of the display in 80-digit arithmetic for 6 000 parameter sets at `j ≥ J`; Lean `IMC.final_estimate` re-checked.] |
+| 14 | — comparison and final estimate (487–504) | **correct** | `Π r_b! ≤ k!`; at most `m^k` maps; `ln(3m) ≤ 3m`, `ln y ≤ 2√y`; `c_0m√(jB_0) ≤ j/(2Λ)` and `18m²+m+1 ≤ 20m² ≤ j/(2Λ)`; result `≤ e^{−1} < 1/2`.  [`t6`: the four lines of the display in 80-digit arithmetic for 6 000 parameter sets at `j ≥ J`; Lean `IMC.final_estimate` re-checked; `t8`, `t9`: the conclusion itself at `j ≥ J` on three instances of Lemma 6.1, seven values of `x`.] |
 | 15 | — the statement for `m = 1` | **correct (vacuous)** | One bin, every `β` is exact, the sum is empty and `0 < ω*/2` because `ω* > 0` (`B ≥ 6`). |
 | 16 | §8 step 2: `V̂ ≥ V`, `L̂ ≥ ln(1/ζ)`, `c_0` (637–642) | **correct** | `√x ≤ x̂`, `1/√x ≤ x̂` in both cases `x ≥ 1`, `x < 1`; `ln y ≤ y`; `V̂ ≥ 1`.  [`t6`: 2 394 rational `x`.] |
-| 17 | §8 correctness, `Φ > 0`, output (648–653) | **correct** | `Y = Q(m−1,0)` (Lemma 3.5, `m ≥ 1`) `= Σ_β ω(β)` (Prop. 4.2, all `w_i ≥ 2`, equal bins) `= n*Φ^m + (rest)`, `0 ≤ rest < Φ^m/2` (all weights are `≥ 0` because `x > 0`; Lemma 5.5).  `Φ ≥ 6x^6 C(B,6) > 0` by Lemma 4.1′.  Division by `m!·Π(deg v − 1)!` is Lemma 6.1(b).  [`t5`: `Σκ_{r,s}Z(r,s) = Σ_β ω(β)` on 17 systems with `Z` by brute force from the definitions; `t4`: `⌊Y/Φ^m⌋ = n*` as soon as `R < 1`.] |
+| 17 | §8 correctness, `Φ > 0`, output (648–653) | **correct** | `Y = Q(m−1,0)` (Lemma 3.5, `m ≥ 1`) `= Σ_β ω(β)` (Prop. 4.2, all `w_i ≥ 2`, equal bins) `= n*Φ^m + (rest)`, `0 ≤ rest < Φ^m/2` (all weights are `≥ 0` because `x > 0`; Lemma 5.5).  `Φ ≥ 6x^6 C(B,6) > 0` by Lemma 4.1′.  Division by `m!·Π(deg v − 1)!` is Lemma 6.1(b).  [`t5`: `Σκ_{r,s}Z(r,s) = Σ_β ω(β)` on 17 systems with `Z` by brute force from the definitions; `t4`: `⌊Y/Φ^m⌋ = n*` as soon as `R < 1`; `t8`: `n* = 2, 6, 48 = pm·m!·Π(deg v − 1)!` on three instances of Lemma 6.1.] |
 | 18 | §8 running time (655–661) | **correct** | `B_0 = Θ(n³)`, `j = Θ(B_0³m²) = O(n^{13})`, `B = O(n^{16})`, `W = O(n^{18})`, `m(W+1) = O(n^{20})` queries of `≤ 3mB + 2m` bases; all rationals have polynomial bit length.  Polynomial, with astronomically large constants (Note 5). |
 | 19 | Theorem 1: Turing reduction at fixed `x`; #P-hardness | **correct** | `x` enters only through hard-wired rational constants.  Valiant: the permanent of 0/1 matrices (= perfect matchings of bipartite graphs with equal parts) is #P-complete under polynomial-time Turing reductions; composition gives the claim. |
 | 20 | Corollary 1.1 (77–79, 663) | **correct**, membership **given Prop. II.6** | Hardness: Theorem 1 at `x = 1` (nothing in §5 degenerates at `x = 1`: `V = 6`, `ζ = 1/8`, `z_1 = 1/2`). |
-| 21 | §9, `x̃` from the oracle (675–678) | **correct** | `(A^{N−1}, T)` has `1 + (N−1)x`; `|x̃ − x| = |z_A − Z|/(N−1) ≤ 2^{−q}(1/(N−1) + x) ≤ 2^{−q}(1+X)`.  [`t6`: `Z` by brute force over all strand orders; `|x̃ − x|·2^p ≤ 0.73`.] |
+| 21 | §9, `x̃` from the oracle (675–678) | **correct** | `(A^{N−1}, T)` has `Z = 1 + (N−1)x`; the error of `x̃` is the error of `z_A` divided by `N−1`, hence `≤ 2^{−q}(1/(N−1) + x) ≤ 2^{−q}(1+X)`.  [`t6`: `Z` by brute force over all strand orders; observed error of `x̃` at most `0.73·2^{−p}`.] |
 | 22 | §9 (i) (695–696) | **correct** | Matchings on `≤ N_0` points number at most `N_0!`; `Z ≥ 1`. |
 | 23 | §9 (ii) (698–700) | **correct** | `Σ_{l≥s} C(l,s)/l! = e/s!`; derivative term by term.  [`t6`: 5 460 exact checks of (ii), (iii).] |
 | 24 | §9 (iii) (702–707) | **correct** | `ρ_y(1/2) = 1 + y`; degree `≤ B`, non-negative coefficients, `Φ ≥ 6y^6C(B,6)`; `P′ ≤ (B/y)P`. |
@@ -124,16 +138,17 @@ one rational number; say "in lowest terms").
 
 *What is wrong.*  The script uses bins `[5, 5]` and items `[2, 3, 2, 3]`.  That is not an instance of
 setting 5.4: there are `2m`, not `3m`, items; an exact bin holds two items; and `3 > B_0/2 = 2.5`.  It
-prints (non-exact weight)/(total exact weight) `= R/n*`, not the quantity `R = Σ_{β not exact} ω(β)/ω*` of the lemma, and stops at `j = 32`.  Multiplying its numbers by `n* = 4`: at `x = 1/2` the
-lemma's ratio would be `1.98, 3.38, 2.62, 1.51, 0.71, 0.22` for `j = 1, 2, 4, 8, 16, 32` — above `1/2`
+prints (non-exact weight)/(total exact weight) `= R/n*`, not the quantity
+`R = Σ_{β not exact} ω(β)/ω*` of the lemma, and stops at `j = 32`.  Multiplying its numbers by
+`n* = 4`: at `x = 1/2` the lemma's ratio would be `1.98, 3.38, 2.62, 1.51, 0.71, 0.22` for `j = 1, 2, 4, 8, 16, 32` — above `1/2`
 until `j = 32`.  The tag says "illustration only", which is honest, but a reader of the register will
 take it for evidence about Lemma 5.5.  (I reproduced the script's numbers with my own code; they are
 right for what they compute.)
 
-*Repair.*  Cite a computation in the setting of the lemma and with its normalisation.  §3.3 below
-(`review_B_code/t4_ratio.py`, `t4b_all_j.py`, `t3_bins.py`) is one: nine instances of setting 5.4,
-`x ∈ [10^{−4}, 10^4]`, every map `β`, exact `Ψ`.  Say explicitly that the range `j ≥ J` of the lemma is
-out of numerical reach.
+*Repair.*  Cite a computation in the setting of the lemma and with its normalisation.  §3.3 and §3.4
+below are two: nine instances of setting 5.4 with exact `Ψ` and every map `β`
+(`review_B_code/t4_ratio.py`, `t4b_all_j.py`, `t3_bins.py`), and three instances of Lemma 6.1 up to and
+beyond `j = J` (`t8_lemma61_instances_x1.py`, `t9_lemma61_instances_any_x.py`).
 
 ### Finding 3 — NOTE — degenerate inputs of the algorithm of §8
 
@@ -168,8 +183,11 @@ No error.  For the record, because it limits what can be verified:
 * *Sizes.*  With the constants of §8 at `x = 1` (`V̂ = 6`, `L̂ = 8`, `c_0 = 204`): the single-edge graph
   (`n = m = 1`, `B_0 = 12 607`) gets `j ≈ 7.7·10^{20}`, `B ≈ 9.7·10^{24}`, and `≈ 10^{25}` oracle calls
   on systems of `≈ 3·10^{25}` bases; `K_{2,2}` gets `j ≈ 1.5·10^{23}`, `7·10^{28}` calls; at `x = 5` the
-  single edge already needs `j ≈ 8·10^{28}`.  Asymptotically `O(n^{20})` calls of `O(n^{18})` bases.
-  So Theorem 1 cannot be run, and Lemma 5.5 cannot be observed in its own range.
+  single edge already needs `j ≈ 8·10^{28}`.  The rational bounds of step 2 make `j` grow like
+  `x̂^{16}` (`V̂ ~ x̂³`, `c_0 ~ 8x̂^5`): at `x = 100` or `1/100` two disjoint edges get `j ≈ 2·10^{50}`,
+  against `J ≈ 10^{22}` with the true `V`, `ζ`.  Asymptotically `O(n^{20})` calls of `O(n^{18})` bases.
+  So Theorem 1 cannot be run, and Lemma 5.5 can be observed in its own range only where `Ψ` can be
+  evaluated without summing its terms (§3.4).
 * *Where the slack is.*  (i) (5.4): the exact `ln E_b` of an exact bin is between `−4 589` (`x = 10^4`)
   and `+20.6` (`x = 10^{−4}`) in my runs, e.g. `−7.17` at `x = 1`, `B_0 = 7`, against the bound
   `−1 598`; this `e^{−Θ(√N)}` loss is what forces the term `4Λ²c_0²m²B_0`.  It is inherent in
@@ -183,8 +201,8 @@ No error.  For the record, because it limits what can be verified:
   instance at `x = 1`), eight to twelve orders of magnitude below `J`.
 * *But a growing threshold is necessary.*  At small `j` the non-exact assignments dominate by far
   (`R(2) ≈ 10^9` for `m = 5`, `B_0 = 7`, `x = 1`), and `j_emp` grows with `m`, with `B_0` and like
-  `1/√x` as `x → 0` (`43`, `≤ 438`, between `3 000` and `4 500` for `x = 1, 10^{−2}, 10^{−4}`).  A reader should not
-  conclude from Remark (2) that a bounded scaling factor might do.
+  `1/√x` as `x → 0` (`43`, `≤ 438`, between `3 000` and `4 500` for `x = 1, 10^{−2}, 10^{−4}`).  A
+  reader should not conclude from Remark (2) that a bounded scaling factor might do.
 
 ### Finding 6 — NOTE — notation and wording in §5 and §9
 
@@ -206,9 +224,10 @@ No error.  For the record, because it limits what can be verified:
 All three statements are true.  (b) and (c) are generic consequences of hardness: they hold for *every*
 problem in FP^{#P} resp. P^{#P} in place of #SSEL and dMFE, and say nothing specific about those two
 problems beyond "they are not harder than #P".  The text now says the reductions are not
-instance-preserving (lines 753–754); I would also say this.  Two clauses are missing: (i) for rational
-`x` in the oracle model F3 (approximate PF) the exact value is recovered by rounding
-`q^{⌊N/2⌋}·z` to the nearest integer once `2^{−p}·N!max(p,q)^{N} < 1/2`; (ii) the binary search of
+instance-preserving (lines 753–754); it should also say that (b) and (c) are generic in this sense.
+Two clauses are missing: (i) for rational `x = u/v` in the oracle model F3 (approximate PF) the exact
+value is recovered by rounding `v^{⌊N/2⌋}·z` to the nearest integer once the relative accuracy `ε`
+of the oracle satisfies `ε·N!·max(u,v)^N < 1/2`; (ii) the binary search of
 line 750 needs the a-priori bounds `1 ≤ Z_x(s) ≤ N!·X^N` with a hard-wired rational `X ≥ max(1, x)`.
 For uncomputable `x` the reductions are non-uniform in `x` only through finitely many rational
 constants (`x_−`, `x_+`, `p_0`, the coefficients of `q`), which is what "fixed `x`" allows.
@@ -242,8 +261,9 @@ response to it could exist.  Make the sentence true at the time of each commit.
 ## 3. What I verified numerically, and what I did not
 
 All code is in `06_reviews/review_B_code/` (`README.md` there lists files, sizes, run times and the
-commands).  Exact integer / rational arithmetic throughout; floating point only for logarithms of
-exact integers and for the root `z` of `μ(z) = 1 − η`.  **0 failures in every script.**
+commands).  Exact integer / rational arithmetic in §3.1–§3.3 and §3.5, with floating point only for
+logarithms of exact integers and for the root `z` of `μ(z) = 1 − η`; §3.4 uses a 90-digit Stirling
+series, validated against exact integers.  **0 failures in every script.**
 
 ### 3.1 Identities (exact)
 
@@ -267,11 +287,11 @@ exact integers and for the root `z` of `μ(z) = 1 − η`.  **0 failures in ever
 * `t2` — Lemma 5.2 for 16 values of `x` from `10^{−6}` to `10^6` (moments by direct summation against
   the closed forms; `E ξ² ≤ V` on 6 400 points; (c)); exact checks with rational `√x`; Lemma 5.3
   on 7 071 exact tail events with the tightest admissible `V`.
-* `t3` — for 14 pairs `(x, B_0)` (`x ∈ {10^{−4}, 10^{−3}, 10^{−2}, 1/4, 1, 2, e, 10, 10^2, 10^4}`,
+* `t3` — for 14 pairs `(x, B_0)` (`x ∈ {10^{−4}, 10^{−3}, 10^{−2}, 1/4, 1, 2, 2.71828, 10, 10^2, 10^4}`,
   `B_0 ∈ {3, 6, 7, 9, 10, 13, 16, 20, 30}`) I took the smallest `j` with `N = jB_0 − 6 ≥
   16V(B_0+1)²` — what the proof needs for (5.2); far below `J` — and computed with exact big integers
   (`B` up to 159 168, integers of up to two million bits): (5.2); `ζ ≤ z ≤ z_1`; the exact probability
-  of the Chebyshev event (`≥ 0.967`); `E_b` of the exact bin in two independent ways; for overfull
+  of the Chebyshev event (`≥ 0.966`); `E_b` of the exact bin in two independent ways; for overfull
   bins with `r_c ∈ {3,4,5,6,8}`, `d/j ∈ {1,2,3,7,14}` the exact `P_z(S_{a_c} ≤ N_c)` against the
   three successive bounds, `t ≥ d/2`, and `E_c ≤ C(B,2r_c)P`; `E_b ≤ B^{2r_b}` for non-overfull bins.
   The run for `x = 10^{−4}` is **incomplete** (stopped by a 15-minute limit after the exact bin and
@@ -304,7 +324,43 @@ without exact map, `Y/Φ^m → 0`, as it must.  At the smallest `j` allowed by (
 pairs) the true `ln R` is between `−30` and `−223`, (5.5) holds with `max_β ln Π_b E_b ≤ −31` against
 a bound `≥ +102`, and the "Comparison" bound holds for every `β`.
 
-### 3.4 §8 and §9
+### 3.4 Genuine instances of Lemma 6.1, up to and beyond `j = J`
+
+The instances of Lemma 6.1 have `B_0 ≥ 12 607`, far beyond the exact method of §3.3.  Two devices make
+them accessible.
+
+* `t8` — **`x = 1`, exact.**  At `x = 1`, `Ψ_1(a,r;N) = C(N+a+2r, a+2r)`, so
+  `ω(β)/ω* = Π_b r_b!·C(B+W_b−2r_b, W_b) / (6·C(2B−6, B))^m`, which a 90-digit Stirling series evaluates
+  for any `B` (validated against exact big-integer binomials at `j = 1, 2, 3` and, on two toy
+  instances, against the exact rational `R(j)`).  Sum over **all** maps `β` by a dynamic programme over
+  subsets.  Instances built from the formulas of Lemma 6.1 for `n = 2` (`R = 15`, `D = 960`,
+  `B_0 = 28 807`): two disjoint edges (`m = 2`, 64 maps), the path `x_1y_1, x_1y_2, x_2y_2` (`m = 3`,
+  19 683 maps), `K_{2,2}` (`m = 4`, `1.7·10^7` maps).  Results: the number of exact maps is `2`, `6`,
+  `48` `= pm(G)·m!·Π(deg v − 1)!`, as Lemma 6.1(b) says; `R(1) = e^{1.7}, e^{4.5}, e^{8.2}`; `R` is
+  strictly decreasing on the grid (`j = 1, 2, 3, 5, 10, …, 5·10^{24}`; 18 points for `K_{2,2}`); `R < 1/2` from the grid points
+  `j = 500, 1 000, 2 000` on; the decay rate is `3.91·10^{−3}` per unit `j`
+  `= 15²/(2B_0)` (the smallest non-zero deviation of a triple from `B_0` is `R = 15`); and at
+  `j = J ≈ 9·10^{20}, 2·10^{21}, 4·10^{21}` (true `V`, `ζ`) `ln R = −3.6·10^{18}, −8.1·10^{18},
+  −1.4·10^{19}`, below the proof's own bound (`−4.6·10^{14}, −1.0·10^{15}, −1.8·10^{15}`) as it must
+  be.  Likewise at the `j` of step 2 of §8.  The toy instances of §3.3 at `j = J ≈ 10^{10}`:
+  `ln R = −1.2·10^9`, `−2.8·10^9`.
+* `t9` — **rational `x ≠ 1`, rigorous bracket.**  By Lemma 4.1′, `Ψ_x(a,r;N) = Σ_i T_i` with
+  `T_i = C(a,i)C(N+2r,2r+i)x^i ≥ 0` and `T_{i+1}/T_i` decreasing, so
+  `T_max ≤ Ψ ≤ (min(a,N)+1)·T_max`; the maximising `i` is found by exact integer bisection.  This gives
+  `R_low(j) ≤ R(j) ≤ R_up(j)` over all maps (bracket checked against exact `Ψ` at `j = 1` and against
+  the exact `x = 1` values of `t8`).  For two disjoint edges and
+  `x ∈ {1/100, 1/2, 1, 2, 271828/100000, 5, 100}`, the path and `x ∈ {1/2, 2, 5}`, `K_{2,2}` and
+  `x = 2`: `R_up(j) < 1/2` at every grid point `j ≥ J` (grid `10^0 … 10^{31}`, for `K_{2,2}` to
+  `10^{28}`, and both values of `J`),
+  with `ln R_up(J)` between `−2.6·10^{18}` and `−1.4·10^{21}` for the true constants and down to
+  `−7·10^{48}` for the constants of §8; the bracket is below `1/2` from `j = 10^3`–`10^6` on, and the
+  rate is `15²√x/(2B_0)` for every `x` tried.
+
+So for these three graphs and these `x` the conclusion of Lemma 5.5 holds in its stated range; at
+`x = 1` the exponent is about 8 000 times larger than the proof guarantees (40 times on the toy
+instances).
+
+### 3.5 §8 and §9
 
 * `t6` — step 2 of §8 for 2 394 rational `x ∈ [1/399, 399]`; the last display of Lemma 5.5 (first line
   without any simplification, then the three printed lines) at `j = J, 1.0000001·J, 2J, 1000J` for
@@ -323,14 +379,15 @@ a bound `≥ +102`, and the "Comparison" bound holds for every `β`.
   lines 503–504; `Moments.lean` is the algebra of Lemma 5.2 with `r = √x`.  Nothing under
   `04_proofs/lean` was written by me.
 
-### 3.5 What I did NOT verify
+### 3.6 What I did NOT verify
 
-* **Lemma 5.5 for `j ≥ J`** on numbers: out of reach (`J ≥ 10^{10}`).  The largest `j` I reached is
-  6 000.  My numerical support covers every *step* of the proof at `j ≈ 10^3`–`10^4` and the
-  *conclusion* from `j_emp` up to the reach of the computation, not the lemma in its stated range.
-* **Any instance of Lemma 6.1** (`B_0 ≥ 12 607`; for two edges `B_0 = 28 807` and the empirical
-  threshold would already be `j ≈ 10^4`, `B ≈ 3·10^8`).  My instances are small hand-made instances
-  of setting 5.4.
+* **Lemma 5.5 for `j ≥ J` beyond the cases of §3.4**: only three graphs with `n = 2` (and two toy
+  instances at `x = 1`), seven values of `x`.  For `n ≥ 3` the number of maps (`≥ 9^{27}` for
+  `K_{3,3}`) is beyond my subset DP.  The per-step checks of §3.2 use exact `Ψ` only up to
+  `B = 159 168`.
+* **Instances of Lemma 6.1 with exact `Ψ` at `x ≠ 1`**: §3.4 uses a bracket there, which is rigorous
+  but not sharp below `j ≈ 10^4`; the exact threshold `j_emp` of those instances is known to me only
+  at `x = 1`.
 * **An end-to-end run of the algorithm of §8 with more than one bin** and an oracle computed from the
   definitions (12 or more T's are beyond brute force).  The two halves are checked separately:
   `Y = Σ_β ω(β)` by brute force on small systems (`t5`), `⌊Σ_β ω(β)/Φ^m⌋ = n*` on instances of 5.4
@@ -340,6 +397,9 @@ a bound `≥ +102`, and the "Comparison" bound holds for every `β`.
 * A from-scratch Lean build; irrational `x` in exact arithmetic (I used rational stand-ins such as
   `271828/100000`; nothing in the proofs depends on rationality).
 * The `x = 10^{−4}` per-bin run is partial (§3.2).
+* Floating point enters §3.4 only after the 90-digit evaluation of each bin weight (sums of
+  logarithms of size up to `10^{49}` in doubles); this cannot affect the sign of `ln R − ln(1/2)` at
+  the values found, but it is not interval arithmetic.
 
 ---
 
@@ -350,13 +410,16 @@ a bound `≥ +102`, and the "Comparison" bound holds for every `β`.
    so cheap a trick and found none: the three accuracy requirements (`p_0`, `p`, `p + c_X`) are
    consistent and nothing circular is introduced.  It does make Finding 1 matter more.
 2. **How far `J` is from the truth** — ten orders of magnitude on the smallest instances, and
-   `7·10^{20}` for a single edge.  The proof is elementary because it is wasteful, and the price is
-   that the main lemma cannot be observed in its own range.  (5.4) alone loses a factor `e^{1590}` at
-   `x = 1`, `B_0 = 7`.
+   `7·10^{20}` for a single edge (`10^{50}` at `x = 100` with the constants of §8).  The proof is
+   elementary because it is wasteful, and the price is that the main lemma can be observed in its own
+   range only through a closed form (`x = 1`) or a bracket (§3.4).  (5.4) alone loses a factor
+   `e^{1590}` at `x = 1`, `B_0 = 7`.
 3. **Unscaled instances are dominated by the wrong assignments** — `R ≈ e^{20}` for `m = 5` at
    `j = 2` — and `R(j)` first *increases*.  The scaling is not a technical convenience.
-4. **The measured decay rate is `√x/(2B_0)` to within 1 %** in every instance whose cheapest
-   error is a single transfer of `j` between two three-item bins.  A two-line Gaussian heuristic
+4. **The measured decay rate is `d²√x/(2B_0)` to within 1 %** (`d` = the smallest non-zero deviation
+   of a triple from `B_0`, in units of `j`: `d = 1` in my toy instances, `d = R = 15` in the instances
+   of Lemma 6.1 with `n = 2`) in every instance whose cheapest error is a single transfer between two
+   three-item bins.  A two-line Gaussian heuristic
    (`Var_{z_1}ξ = 2/√x`, both bins pay) predicts the true constant; the proof's constant has the
    opposite monotonicity in `x` for large `x`.
 5. **`E_b` of an exact bin exceeds 1 for small `x`** (`e^{6.9}` at `x = 10^{−2}`, `e^{20.6}` at
@@ -399,3 +462,72 @@ with `M = B − 6`.
 `(2m−1)log₂ Φ_max + log₂ E_2 ≤ 2mlog₂Φ_max + log₂(BX′) = O(mB)`;
 `log₂(m^{3m}+1) ≤ 3mlog₂ m + 1`; `2mlog₂(1/Φ_min) ≤ 12mlog₂ X′`.  With `m, W, mB ≤ N_0`:
 `log₂ E_3 ≤ N_0log₂ N_0 + 3mlog₂ m + C_xN_0`.
+
+---
+
+## 5. Addendum — the version `79f6390` (changes made in response to a draft of this report)
+
+I diffed `b46a308` against `79f6390` and re-checked every changed line in my scope.  Line numbers in
+this section refer to `79f6390`.
+
+### 5.1 Status of the findings
+
+| finding | what changed | my check |
+|---|---|---|
+| 1 (answer length) | Theorem 1′ (68–75) now asks for an integer `a ≥ 0` with `z = a/2^{q(N)+2}`; Theorem 1: "in lowest terms" (77); §9 (758–762) states the lengths | **resolved.**  Existence: rounding `Z ≥ 1` to the grid costs `≤ 2^{−q−3} ≤ 2^{−q}Z`.  Length: `z ≤ 2Z`, so `a ≤ 2^{q(N)+3}Z`.  `x̃ = (z_A − 1)/(mB − 1)` then has `O(q + log Z_max)` bits and `κ_{r,s}(x̃)`, `Φ(x̃)^m` polynomially many.  The error analysis is unchanged. |
+| 2 (`[X]` evidence for Lemma 5.5) | the `[X]` line is replaced by Remarks (4), (5) (522–550) | **resolved, with two corrections needed** — see 5.2. |
+| 3 (`n = 0`, simple graph) | Theorem 1 (59), §8 (669–670) | **resolved.** |
+| 4 (`q(N) = O(N log N)`) | recorded as Remark (2) of §9 (768–772), not used | fine. |
+| 5 (`J` conservative) | recorded in Remark (4) | fine (no change was required). |
+| 6 (notation) | Lemma 5.3 with `v` (399–409); the list "all that is used" (437–439); "`N_b < 0` does not occur" (456–457); `2^{−p′}` in §9; `x = u/v` in §10 | **resolved**; the added inequality `B ≥ j ≥ 40Λm² > 6m` is right (`Λ > 93`). |
+| 7 (§10) | rounding for an approximate oracle (786–787); a-priori interval for the binary search (795); "generic consequences" (797–799) | **resolved**; `ε·v^{⌊N/2⌋}Z ≤ ε·N!·max(u,v)^N < 1/2` is what is needed. |
+| 8 (header) | — | true as of the commit that contains this file. |
+| 9 (hidden assumptions) | simple graph, `n ≥ 1`, answer length now stated | **resolved.** |
+
+No new error was introduced by these changes.
+
+### 5.2 Two sentences that quote the draft and are no longer right, and two small inaccuracies
+
+1. **Remark (4), line 522–523**, attributes to me: "The conclusion of the lemma cannot be observed in
+   its own range".  `RESPONSE_TO_REVIEWS.md`, section B, says: "It could not, and nobody can, test
+   Lemma 5.5 numerically in the range `j ≥ J`".  Both come from the draft.  They are superseded by
+   §3.4 of this report (`t8`: exact at `x = 1`; `t9`: rigorous bracket at `x ≠ 1`; both up to and
+   beyond `j = J`, on instances of Lemma 6.1) and by the authors' own Remark (5), which follows
+   Remark (4) and says the opposite.  *Repair:* in Remark (4) write "cannot be observed by exact
+   evaluation of `Ψ` (`J ≥ 10^{10}`); see (5)", and correct the sentence of the response.
+2. **Remark (5), lines 542–544**: "for two instances of 5.4 and for the instances that Lemma 6.1
+   produces for the graph with edges `u_1v_1, u_1v_2, u_2v_2` and for `K_{2,2}`, at
+   `x ∈ {1/2, 1, 2, 27/10, 10}`".  For `K_{2,2}` the script runs only `x = 1` and `x = 2`
+   (`xs = … if m <= 3 else [F(1), F(2)]`; the stored output has two lines for `K_{2,2}`).  Say so.
+3. **`05_computation/check_domination_at_threshold.py`, docstring**: "Stirling's series … (error far
+   below 1e-30 for n ≥ 30; exact below)".  With the four correction terms used, the truncation error
+   is about `1/(1188 n^9)`: `4·10^{−17}` at `n = 30`, below `10^{−30}` only for `n ≳ 1000`.  The results
+   are not affected (all arguments are `≥ 10^{11}`, except in the final "for comparison" line, which
+   is printed to four decimals), but the sentence is false; use exact factorials below `n ≈ 2000`
+   or correct the claim.  (My `t8` uses exact factorials below 300 and measures the error:
+   `4.3·10^{−26}`.)
+
+### 5.3 The authors' new computation against mine
+
+`check_domination_at_threshold.py` (which I read after `t8`, `t9` were finished) uses the same
+bracket `t_max ≤ Ψ ≤ (min(a,N)+1)t_max` as my `t9`, at the single value `j = ⌈J⌉` of step 2 of §8, and
+prints an upper bound of `ln R`.  I checked the code (bisection predicate, treatment of empty bins and of
+bins with `B < 2r_b`, the lower bound for `ω*`) and found it correct.  Its numbers agree with mine to
+all printed digits wherever the parameters coincide (my `j` is larger by a factor `1 + 10^{−9}`, to be
+safely `≥ J` in floating point):
+
+| instance | `x` | `j` | authors (upper bound of `ln R`) | this report |
+|---|---|---|---|---|
+| toy `m = 2`, `B_0 = 7` | 1 | `6.873·10^{11}` | `−4.9387·10^{10}` | `−4.939·10^{10}` (`t8`, exact) |
+| toy `m = 3`, `B_0 = 7` | 1 | `1.546·10^{12}` | `−1.1112·10^{11}` | `−1.111·10^{11}` (`t8`, exact) |
+| path, `B_0 = 28 807` | 1 | `8.252·10^{22}` | `−3.2227·10^{20}` | `−3.223·10^{20}` (`t8`, exact) |
+| path | 2 | `9.606·10^{25}` | `−5.3051·10^{23}` | `−5.305·10^{23}` (`t9`, upper bound) |
+| path | 1/2 | `9.606·10^{25}` | `−2.6526·10^{23}` | `−2.653·10^{23}` (`t9`) |
+| `K_{2,2}` | 1 | `1.467·10^{23}` | `−5.7293·10^{20}` | `−5.729·10^{20}` (`t8`, exact) |
+| `K_{2,2}` | 2 | `1.708·10^{26}` | `−9.4314·10^{23}` | `−9.431·10^{23}` (`t9`) |
+
+My runs add: the graph with two disjoint edges; `x = 1/100`, `2.71828`, `5`, `100`; the exact value
+(not only an upper bound) at `x = 1`; the lower bound `R_low`; and the whole range of `j` from 1 to
+`10^{24}`–`10^{31}`, which shows where the ratio actually crosses `1/2` and that it is monotone
+afterwards.  Remark (5)'s closing caveat — the sum over `β` is taken from the formula of
+Proposition 4.2, not from an oracle, and a few instances are not a proof — applies to §3.4 as well.

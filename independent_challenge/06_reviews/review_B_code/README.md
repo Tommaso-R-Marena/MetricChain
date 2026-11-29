@@ -5,10 +5,12 @@ Python 3 standard library only (run with Python 3.13).  Everything was written f
 tests of the first round had finished (afterwards one cross-check against the numbers printed in
 `05_computation/dominance_numerics.out` was made; they agree to all printed digits).
 
-The review was started on version `255ac96` of the text and finished on version `b46a308`
+The review was started on version `255ac96` of the text and carried out on version `b46a308`
 (sha256 `00e83775…95c2e`), which appeared while the tests were running.  The tests marked † were added
 or changed for the passages that are new in `b46a308` (Lemma 4.1′ used in §8; in §9 the approximation
-of `x` read from the oracle).
+of `x` read from the oracle).  The addendum of the report covers version `79f6390`; nothing in the
+formulas tested here changed between `b46a308` and `79f6390`.  `t8`, `t9` were written before the
+authors' `05_computation/check_domination_at_threshold.py` was read; the two agree (report, §5.3).
 
 These scripts test statements; they prove nothing.  Every script exits with status 0 iff no check failed.
 
@@ -27,6 +29,8 @@ These scripts test statements; they prove nothing.  Every script exits with stat
 | `t5_bruteforce_chain.py full` → `.out` | `Σ_{r,s} κ_{r,s} Z(r,s) = Σ_β Π_b r_b! x^{2r_b} Ψ_x(…)` with `Z(r,s)` by brute force from the definitions; the reduced enumerator is validated against a fully naive one (labelled probes, all strand orders) | 17 systems, up to 3 bins / 3 items / 3 173 888 reduced structures; 4 values of `x` | 3.5 min |
 | `t6_sec8_sec9.py` → `.out` | step 2 of §8; the last display of Lemma 5.5 at `j ≥ J` (80-digit decimals, 6 000 parameter sets); sizes produced by the algorithm of §8; §9 (ii), (iii); † §9 simulated with adversarial oracle answers on brute-forced systems, `x̃` read from the answer for `(A^{N−1}, T)` (whose `Z = 1 + (N−1)x` is confirmed by brute force); whole pipeline for three `m = 1` instances of setting 5.4 | see output | 3 min |
 | `t7_precision_vs_size.py` → `.out` | † `p = log₂E_3 + 3` and `p + c_X` of §9 for the parameters of §8, against `N log₂ N` | 60 rows | < 1 s |
+| `t8_lemma61_instances_x1.py` → `.out` | Lemma 5.5 on **genuine instances of Lemma 6.1** (`n = 2`, `B_0 = 28 807`: two disjoint edges, a path, `K_{2,2}`) and two toy instances at `x = 1`, where `Ψ` is one binomial coefficient: exact `R(j)` over all maps (subset DP, 90-digit Stirling series validated against exact integers) for `j = 1 … 5·10^{24}` **including `j = J`**; `n*` against Lemma 6.1(b) | up to `1.7·10^7` maps, `j` up to `5·10^{24}` | 3.5 min |
+| `t9_lemma61_instances_any_x.py` → `.out` | the same instances at rational `x ≠ 1` by the rigorous bracket `T_max ≤ Ψ ≤ (min(a,N)+1)T_max` (Lemma 4.1′; maximising term by exact integer bisection): `R_up(j) < 1/2` at every grid `j ≥ J` | 11 (instance, `x`) pairs, `x ∈ {1/100,…,100}`, `j` up to `10^{31}` and `J` up to `2·10^{50}` | 45 s |
 
 Reproduce:
 
@@ -40,6 +44,8 @@ python3 t4b_all_j.py > t4b_all_j.out
 python3 t5_bruteforce_chain.py full > t5_bruteforce_chain.out
 python3 t6_sec8_sec9.py > t6_sec8_sec9.out
 python3 t7_precision_vs_size.py > t7_precision_vs_size.out
+python3 t8_lemma61_instances_x1.py > t8_lemma61_instances_x1.out
+python3 t9_lemma61_instances_any_x.py > t9_lemma61_instances_any_x.out
 ```
 
 The stored `t4_ratio_part1..3.out` and `t4_ratio_bounds.out` were produced before `t4_ratio.py` was
@@ -50,7 +56,6 @@ Lean: the three files in the scope of this review (`IMC/LowerTail.lean`, `IMC/Mo
 `IMC/FinalEstimate.lean`) were re-checked with `lake env lean <file>` against the existing build cache
 (exit status 0, no message, no `sorry`); nothing under `04_proofs/lean` was written.
 
-What is **not** reached: `j ≥ J` (for the smallest instances `J ≈ 10¹⁰`–`10¹⁵`, for the instances of
-Lemma 6.1 `J ≥ 7·10²⁰`); any instance produced by Lemma 6.1 (`B_0 ≥ 12 607`) other than through the
-closed-form size computations in `t6`, `t7`; an end-to-end run of the algorithm of §8 with more than
-one bin and an oracle computed from the definitions.
+What is **not** reached: `j ≥ J` with exact `Ψ` at `x ≠ 1` (only the bracket of `t9`); instances of
+Lemma 6.1 with `n ≥ 3` (too many maps for the subset DP); an end-to-end run of the algorithm of §8
+with more than one bin and an oracle computed from the definitions.

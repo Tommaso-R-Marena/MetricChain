@@ -25,7 +25,7 @@ No statement has been checked by a human.  "No error found" by an AI referee is 
 | §5.1, identity (5.1) | P | no | B: 8 640 exact cases | B: correct |
 | Lemma 5.2 (moments) | P | part (the algebra) | B | B: correct for all `x > 0` |
 | Lemma 5.3 (lower tail) | P | yes | B: 7 071 exact tail events | B: correct |
-| Lemma 5.5 (domination) | P | part (inputs and last step) | B: every step at moderate `j`; the true ratio for `j ≤ 6000`.  au: the conclusion at the algorithm's `j` (`10^{11}`–`10^{35}`), numerically, from the formula of Prop. 4.2, 4 instances × up to 5 values of `x`.  Not testable by enumeration of structures at that size | B: every inequality and constant correct |
+| Lemma 5.5 (domination) | P | part (inputs and last step) | B: every step at moderate `j`; the true ratio for `j ≤ 6000`.  au and, independently, B (`t8`, `t9`): the conclusion at and beyond the threshold (`j` up to `10^{35}`), numerically, from the formula of Prop. 4.2, on small instances including those of Lemma 6.1 for graphs with `n = 2`, `x` from `1/100` to `100`; the two computations agree.  Not testable by enumeration of structures at that size | B: every inequality and constant correct |
 | Lemma 6.1 (matchings → exact packings) | P | part (arithmetic core) | A: 430 graphs; au | A: correct |
 | Proposition 7.1 (maximum structures = exact packings) | P | no | A: 12 systems; au | A: correct after adding "unpseudoknotted" |
 | **Theorem 1** (#P-hardness of `Z_x`, rational `x`, exact oracle) | P | no | B: the two halves separately; au: the last step at the algorithm's `j` returns `pm(G)` for two graphs (numerical); no end-to-end run with an oracle is possible | B: correct |

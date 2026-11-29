@@ -249,8 +249,8 @@ Theorem 1 does **not** depend on [DSW] Theorem 37 or on the reduction of Condon�
 2. Lemma 5.5 — the only analytic step; its constants are far from optimal and were not optimised.  It
    cannot be tested by enumeration at the scale at which it is used: at enumerable sizes the non-exact
    assignments are not yet dominated.  Its conclusion was evaluated numerically at that scale from the
-   formula of Proposition 4.2 (`05_computation/check_domination_at_threshold.py`), but the theorem
-   rests on the proof of this lemma (referee B; partly in Lean).
+   formula of Proposition 4.2 (`05_computation/check_domination_at_threshold.py`, and independently
+   by referee B), but the theorem rests on the proof of this lemma (referee B; partly in Lean).
 3. Whether Theorem 1 (or the statement for `x = 1`: counting unpseudoknotted multi-strand structures is
    #P-hard) is already known; see `06_reviews/PRIOR_ART_ASSESSMENT.md` — in particular the thesis of
    A. Shalaby (Maynooth, defended November 2026) was not accessible.

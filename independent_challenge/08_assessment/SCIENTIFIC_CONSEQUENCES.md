@@ -53,8 +53,10 @@ from the closed formula of Proposition 4.2 the conclusion of Lemma 5.5 was evalu
 the algorithm's own scaling factor for four small instances (among them the reduction instances of a
 graph with three edges and of `K_{2,2}`) and five values of `x`; the non-exact assignments weigh less
 than `e^{−10^{10}}` of one exact assignment, and the final rounding step returns the correct number of
-perfect matchings (`05_computation/check_domination_at_threshold.py`).  This supports the lemma at
-its own scale but is a numerical evaluation on a few instances.  The theorem stands or falls with the
+perfect matchings (`05_computation/check_domination_at_threshold.py`; `K_{2,2}` at two values of `x`).
+Referee B did the same kind of evaluation independently, on three graphs, for `x` from `1/100` to
+`100` and all scales, with matching numbers.  This supports the lemma at its own scale but is a
+numerical evaluation on a few instances.  The theorem stands or falls with the
 written proofs — of Lemma 5.5 (refereed by AI only; its probabilistic input, Lemma 5.3, and its final
 inequality are machine-checked in Lean) and of the combinatorial statements that lead to the formula
 of Proposition 4.2 (tested by enumeration on small systems only).

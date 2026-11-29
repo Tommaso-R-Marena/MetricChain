@@ -77,7 +77,8 @@ pdflatex main.tex
   referee reports that found no error, exhaustive tests of the combinatorial lemmas on small systems,
   and a Lean formalisation of selected steps.  The key analytic lemma (Part I, Lemma 5.5) cannot be
   tested by enumeration at the size at which it is used; its conclusion was evaluated numerically at
-  that size on four instances from the closed formula of Proposition 4.2.
+  that size, on a few small instances, from the closed formula of Proposition 4.2 — by the authoring
+  session and, independently, by referee B.
 * That the result is certainly new.  Two bounded literature searches found no earlier statement; a
   directly relevant doctoral thesis (defended November 2026) was not accessible.
 * That the question of Ducloz–Shalaby–Woods is closed.  It is not.

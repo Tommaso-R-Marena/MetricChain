@@ -172,3 +172,21 @@ clock when the entry is written.
   were used in total (three referees, one prior-art assessment); no external compute, no Modal, no
   molecular dynamics, no sealed material, no other division was started.  The session stops here and
   does not resume on its own.
+
+## 2026-11-29 03:30–03:52 — correction after the final report of referee B
+
+* The report of referee B that was addressed at 03:01 was a draft that the referee had written to
+  disk while still working.  Its **final** report arrived after the previous entry.  The verdict is
+  unchanged (no fatal, no major; all nine findings resolved; no new error introduced by the repairs).
+  It adds an independent evaluation of Lemma 5.5 at and beyond its threshold on the instances of
+  Lemma 6.1 for three graphs (`t8`, `t9`), done before the referee read our script, and a check of our
+  script: the two computations agree to all printed digits.
+* So two statements of the previous entry and of commit `79f6390` were wrong and are corrected here:
+  "a check that the referees thought impossible" (referee B did it too) and "the at-threshold script
+  was not seen by a referee" (it has been read and checked by referee B).
+* The referee's addendum found three inaccuracies in our latest text, now corrected: a sentence of
+  Remark (4) after Lemma 5.5 that still quoted the draft; Remark (5) listed five values of `x` for
+  `K_{2,2}`, which was run at two; the script's docstring overstated the accuracy of Stirling's series
+  for small arguments (the script now uses exact factorials below 2000; its output is unchanged).
+* The branch now tracks its remote branch explicitly (the clone's fetch configuration covered only the
+  session's default branch, so the pushes were on the remote but invisible locally).

@@ -2,15 +2,15 @@ T_max <= Psi <= (min(a,N)+1) T_max verified against exact big-integer Psi at j =
 
 === two disjoint edges (n=2, m=2), x = 1/100: B_0 = 28807, 64 maps; J_tight = 1.098e+22, J_sec8 = 1.836e+50, 1/Lambda = 1.88e-07
    j: [ln R_low, ln R_up]   1e+00: [-17.9, 23.1]  1e+02: [-29.1, 30.4]  1e+04: [-42.2, 35.7]  1e+06: [-438, -342]  1e+10: [-3.91e+06, -3.91e+06]  1e+16: [-3.91e+12, -3.91e+12]  1e+22: [-3.91e+18, -3.91e+18]
-   first grid j from which R_up < 1/2: 1000000;  ln R_up(J_tight) = -4.288e+18, ln R_up(J_sec8) = -7.172e+46;  R_up < 1/2 at every grid j >= J_tight: True   [0.5s]
+   first grid j from which R_up < 1/2: 1000000;  ln R_up(J_tight) = -4.288e+18, ln R_up(J_sec8) = -7.172e+46;  R_up < 1/2 at every grid j >= J_tight: True   [0.6s]
 
 === two disjoint edges (n=2, m=2), x = 1/2: B_0 = 28807, 64 maps; J_tight = 9.427e+20, J_sec8 = 4.269e+25, 1/Lambda = 6.64e-07
    j: [ln R_low, ln R_up]   1e+00: [-18.7, 22.4]  1e+02: [-29.3, 30.2]  1e+04: [-65.9, 12]  1e+06: [-2.81e+03, -2.71e+03]  1e+10: [-2.76e+07, -2.76e+07]  1e+16: [-2.76e+13, -2.76e+13]  1e+22: [-2.76e+19, -2.76e+19]
-   first grid j from which R_up < 1/2: 100000;  ln R_up(J_tight) = -2.603e+18, ln R_up(J_sec8) = -1.179e+23;  R_up < 1/2 at every grid j >= J_tight: True   [0.4s]
+   first grid j from which R_up < 1/2: 100000;  ln R_up(J_tight) = -2.603e+18, ln R_up(J_sec8) = -1.179e+23;  R_up < 1/2 at every grid j >= J_tight: True   [0.5s]
 
 === two disjoint edges (n=2, m=2), x = 1/1: B_0 = 28807, 64 maps; J_tight = 9.237e+20, J_sec8 = 3.668e+22, 1/Lambda = 7.23e-07
    j: [ln R_low, ln R_up]   1e+00: [-18.9, 22.2]  1e+02: [-29.4, 30]  1e+04: [-77.3, 0.597]  1e+06: [-3.95e+03, -3.86e+03]  1e+10: [-3.91e+07, -3.91e+07]  1e+16: [-3.91e+13, -3.91e+13]  1e+22: [-3.91e+19, -3.91e+19]
-   first grid j from which R_up < 1/2: 100000;  ln R_up(J_tight) = -3.607e+18, ln R_up(J_sec8) = -1.432e+20;  R_up < 1/2 at every grid j >= J_tight: True   [0.4s]
+   first grid j from which R_up < 1/2: 100000;  ln R_up(J_tight) = -3.607e+18, ln R_up(J_sec8) = -1.432e+20;  R_up < 1/2 at every grid j >= J_tight: True   [0.5s]
    at x = 1 the bracket contains the exact value computed in t8 (j = 1, 100, 10^6, J_tight)
 
 === two disjoint edges (n=2, m=2), x = 2/1: B_0 = 28807, 64 maps; J_tight = 1.061e+21, J_sec8 = 4.269e+25, 1/Lambda = 7.44e-07
@@ -19,19 +19,19 @@ T_max <= Psi <= (min(a,N)+1) T_max verified against exact big-integer Psi at j =
 
 === two disjoint edges (n=2, m=2), x = 271828/100000: B_0 = 28807, 64 maps; J_tight = 1.188e+21, J_sec8 = 1.556e+27, 1/Lambda = 7.40e-07
    j: [ln R_low, ln R_up]   1e+00: [-19.2, 21.9]  1e+02: [-29.7, 29.8]  1e+04: [-103, -24.7]  1e+06: [-6.49e+03, -6.39e+03]  1e+10: [-6.44e+07, -6.44e+07]  1e+16: [-6.44e+13, -6.44e+13]  1e+22: [-6.44e+19, -6.44e+19]
-   first grid j from which R_up < 1/2: 10000;  ln R_up(J_tight) = -7.649e+18, ln R_up(J_sec8) = -1.002e+25;  R_up < 1/2 at every grid j >= J_tight: True   [0.6s]
+   first grid j from which R_up < 1/2: 10000;  ln R_up(J_tight) = -7.649e+18, ln R_up(J_sec8) = -1.002e+25;  R_up < 1/2 at every grid j >= J_tight: True   [0.5s]
 
 === two disjoint edges (n=2, m=2), x = 5/1: B_0 = 28807, 64 maps; J_tight = 1.633e+21, J_sec8 = 3.951e+30, 1/Lambda = 7.08e-07
    j: [ln R_low, ln R_up]   1e+00: [-19.4, 21.6]  1e+02: [-29.9, 29.6]  1e+04: [-126, -47.7]  1e+06: [-8.78e+03, -8.68e+03]  1e+10: [-8.73e+07, -8.73e+07]  1e+16: [-8.73e+13, -8.73e+13]  1e+22: [-8.73e+19, -8.73e+19]
-   first grid j from which R_up < 1/2: 10000;  ln R_up(J_tight) = -1.426e+19, ln R_up(J_sec8) = -3.450e+28;  R_up < 1/2 at every grid j >= J_tight: True   [0.5s]
+   first grid j from which R_up < 1/2: 10000;  ln R_up(J_tight) = -1.426e+19, ln R_up(J_sec8) = -3.450e+28;  R_up < 1/2 at every grid j >= J_tight: True   [0.6s]
 
 === two disjoint edges (n=2, m=2), x = 100/1: B_0 = 28807, 64 maps; J_tight = 3.592e+22, J_sec8 = 1.836e+50, 1/Lambda = 3.29e-07
    j: [ln R_low, ln R_up]   1e+00: [-19.9, 21.2]  1e+02: [-33, 26.5]  1e+04: [-429, -351]  1e+06: [-3.91e+04, -3.9e+04]  1e+10: [-3.91e+08, -3.91e+08]  1e+16: [-3.91e+14, -3.91e+14]  1e+22: [-3.91e+20, -3.91e+20]
-   first grid j from which R_up < 1/2: 1000;  ln R_up(J_tight) = -1.403e+21, ln R_up(J_sec8) = -7.172e+48;  R_up < 1/2 at every grid j >= J_tight: True   [0.7s]
+   first grid j from which R_up < 1/2: 1000;  ln R_up(J_tight) = -1.403e+21, ln R_up(J_sec8) = -7.172e+48;  R_up < 1/2 at every grid j >= J_tight: True   [0.6s]
 
 === path x1y1, x1y2, x2y2 (n=2, m=3), x = 1/2: B_0 = 28807, 19683 maps; J_tight = 2.121e+21, J_sec8 = 9.606e+25, 1/Lambda = 6.64e-07
    j: [ln R_low, ln R_up]   1e+00: [-26, 35.6]  1e+02: [-41.8, 47.4]  1e+04: [-83.2, 33.7]  1e+06: [-2.83e+03, -2.69e+03]  1e+10: [-2.76e+07, -2.76e+07]  1e+16: [-2.76e+13, -2.76e+13]  1e+22: [-2.76e+19, -2.76e+19]
-   first grid j from which R_up < 1/2: 100000;  ln R_up(J_tight) = -5.857e+18, ln R_up(J_sec8) = -2.653e+23;  R_up < 1/2 at every grid j >= J_tight: True   [4.1s]
+   first grid j from which R_up < 1/2: 100000;  ln R_up(J_tight) = -5.857e+18, ln R_up(J_sec8) = -2.653e+23;  R_up < 1/2 at every grid j >= J_tight: True   [3.8s]
 
 === path x1y1, x1y2, x2y2 (n=2, m=3), x = 2/1: B_0 = 28807, 19683 maps; J_tight = 2.387e+21, J_sec8 = 9.606e+25, 1/Lambda = 7.44e-07
    j: [ln R_low, ln R_up]   1e+00: [-26.6, 35]  1e+02: [-42.2, 47]  1e+04: [-111, 6.1]  1e+06: [-5.59e+03, -5.45e+03]  1e+10: [-5.52e+07, -5.52e+07]  1e+16: [-5.52e+13, -5.52e+13]  1e+22: [-5.52e+19, -5.52e+19]
@@ -39,10 +39,10 @@ T_max <= Psi <= (min(a,N)+1) T_max verified against exact big-integer Psi at j =
 
 === path x1y1, x1y2, x2y2 (n=2, m=3), x = 5/1: B_0 = 28807, 19683 maps; J_tight = 3.674e+21, J_sec8 = 8.889e+30, 1/Lambda = 7.08e-07
    j: [ln R_low, ln R_up]   1e+00: [-27, 34.6]  1e+02: [-42.6, 46.7]  1e+04: [-143, -26]  1e+06: [-8.8e+03, -8.66e+03]  1e+10: [-8.73e+07, -8.73e+07]  1e+16: [-8.73e+13, -8.73e+13]  1e+22: [-8.73e+19, -8.73e+19]
-   first grid j from which R_up < 1/2: 10000;  ln R_up(J_tight) = -3.208e+19, ln R_up(J_sec8) = -7.762e+28;  R_up < 1/2 at every grid j >= J_tight: True   [4.1s]
+   first grid j from which R_up < 1/2: 10000;  ln R_up(J_tight) = -3.208e+19, ln R_up(J_sec8) = -7.762e+28;  R_up < 1/2 at every grid j >= J_tight: True   [3.9s]
 
 === K_{2,2} (n=2, m=4), x = 2/1: B_0 = 28807, 16777216 maps; J_tight = 4.243e+21, J_sec8 = 1.708e+26, 1/Lambda = 7.44e-07
    j: [ln R_low, ln R_up]   1e+00: [-33.3, 48.8]  1e+02: [-54.3, 64.7]  1e+04: [-127, 28.3]  1e+06: [-5.61e+03, -5.42e+03]  1e+10: [-5.52e+07, -5.52e+07]  1e+16: [-5.52e+13, -5.52e+13]  1e+22: [-5.52e+19, -5.52e+19]
-   first grid j from which R_up < 1/2: 1000000;  ln R_up(J_tight) = -2.344e+19, ln R_up(J_sec8) = -9.431e+23;  R_up < 1/2 at every grid j >= J_tight: True   [19.1s]
+   first grid j from which R_up < 1/2: 1000000;  ln R_up(J_tight) = -2.344e+19, ln R_up(J_sec8) = -9.431e+23;  R_up < 1/2 at every grid j >= J_tight: True   [18.0s]
 
-0 failures, 44.0s
+0 failures, 42.6s

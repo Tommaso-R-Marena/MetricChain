@@ -35,8 +35,10 @@ The referee's tests are kept in `review_A_code/` with their outputs; they are ci
 ## B. Referee B (the analytic lemma, the reductions, the error analysis)
 
 The referee re-derived every step of §5, §8, §9, §10, re-ran the three Lean files in scope, and wrote
-independent code (`review_B_code/`).  It found no mathematical error.  It could not, and nobody can,
-test Lemma 5.5 numerically in the range `j ≥ J` in which it is stated.
+independent code (`review_B_code/`).  It found no mathematical error.  (An earlier version of this
+response, written from a draft of the report, said that Lemma 5.5 could not be tested numerically in
+the range `j ≥ J` in which it is stated.  The referee's final report does test it there — `t8`, `t9`,
+§3.4 of the report — and so does our script; see the last section of this file.)
 
 | finding | severity | response | where |
 |---|---|---|---|
@@ -105,8 +107,18 @@ and the final rounding step of the algorithm — can be evaluated numerically at
 scaling factor from the formula of Proposition 4.2: `05_computation/check_domination_at_threshold.py`
 (four instances, among them the reduction instances of a three-edge graph and of `K_{2,2}`; five values
 of `x`; `j` up to `10^{35}`).  The non-exact assignments weigh less than `e^{−10^{10}}` of one exact
-assignment in every case and the rounding returns the correct number of perfect matchings.  No referee
-has seen this script.
+assignment in every case and the rounding returns the correct number of perfect matchings.
+
+When this section was first written no referee had seen the script.  The final report of referee B
+(§3.4, §5.3) contains an independent evaluation of the same kind, done before the referee read our
+script — exact at `x = 1`, the same bracket at `x ≠ 1`, three graphs with `n = 2`, `x` from `1/100` to
+`100`, all `j` from 1 to beyond `J` — and a check of our code; the two computations agree to all
+printed digits at the seven common parameter sets.  The referee's addendum also found three
+inaccuracies in our text, now corrected: a sentence in Remark (4) of Lemma 5.5 that still quoted the
+draft ("cannot be observed in its own range"); Remark (5) listed five values of `x` for `K_{2,2}`,
+which was run at `x = 1, 2` only; and the docstring of the script claimed a Stirling error "far below
+1e-30 for n ≥ 30", which is true only for `n ≳ 1000` (the script now uses exact factorials below
+`n = 2000`; no result changes).
 
 ---
 

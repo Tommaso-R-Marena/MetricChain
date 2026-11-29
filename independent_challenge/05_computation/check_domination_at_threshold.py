@@ -10,8 +10,9 @@ the largest term is found exactly by binary search with integer arithmetic (x ra
 
     ln t_max  <=  ln Psi_x(a, r; N)  <=  ln t_max + ln(min(a, N) + 1).
 
-ln t_max is evaluated through Stirling's series for ln n! in 60-digit decimal arithmetic (error far
-below 1e-30 for n >= 30; exact below).  For every map beta : items -> bins this gives an upper bound
+ln t_max is evaluated through ln n!: exactly (60-digit logarithm of the exact factorial) for n < 2000,
+and by Stirling's series with four correction terms for n >= 2000, whose truncation error is about
+1/(1188 n^9) < 1e-32 there.  For every map beta : items -> bins this gives an upper bound
 for ln omega(beta), and a lower bound for ln omega* (the weight of an exact map).  The script prints
 
     U := ln( sum_{beta not exact} [upper bound of omega(beta)] ) - [lower bound of ln omega*],
@@ -44,7 +45,7 @@ _cache = {}
 def lnfact(n):
     v = _cache.get(n)
     if v is None:
-        if n < 30:
+        if n < 2000:
             v = D(factorial(n)).ln()
         else:
             x = D(n)

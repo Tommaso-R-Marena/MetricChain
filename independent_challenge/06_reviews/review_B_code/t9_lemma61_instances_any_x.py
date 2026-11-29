@@ -133,7 +133,8 @@ def J_values(m, B0, x):
     Vh = (1 + xh) * (2 + xh) * xh; Lh = 2 * (1 + xh) ** 2
     Lams = 8 * (B0 + 1) * Vh; c0s = 12 + 4 * Lh * Vh
     Js = 4 * Lams ** 2 * c0s ** 2 * m ** 2 * B0 + 40 * Lams * m ** 2
-    return int(Jt) + 1, int(Js) + 1, Lam
+    # J is evaluated in floating point; the factor (1 + 1e-9) makes sure that the integer used is >= J
+    return int(Jt * (1 + 1e-9)) + 1, int(Js * (1 + 1e-9)) + 1, Lam
 
 
 # ---- validation of the bracket against exact Psi at j = 1 (two disjoint edges) --------------------
