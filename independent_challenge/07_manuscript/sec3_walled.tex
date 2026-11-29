@@ -1,0 +1,162 @@
+\section{Walled packing systems}\label{sec:walled}
+
+\subsection{The systems and their structures}
+
+Let $m\ge1$, $k\ge0$, $B_1,\dots,B_m\ge1$, $w_1,\dots,w_k\ge1$ and $r,s\ge0$ be integers. The
+\emph{walled packing system} $\Wsys=\Wsys(B;w;r,s)$ consists of
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item the \emph{template} $\tau=\nA^{B_1}\nG\nA^{B_2}\nG\cdots\nG\nA^{B_m}$, with $m$ \emph{bins}
+$\nA^{B_\ell}$ and $m-1$ \emph{separators} $\nG$;
+\item the \emph{items} $U_i=\nT^{w_i}$, $i\in[k]$;
+\item $r$ \emph{$\nC$-probes}, each the one-letter strand $\nC$, and $s$ \emph{$\nA$-probes}, each the
+one-letter strand $\nA$.
+\end{itemize}
+The only complementary pairs of bases are: (I)~an $\nA$ of the template with a $\nT$ of an item;
+(II)~a separator with a $\nC$-probe; (III)~an $\nA$-probe with a $\nT$ of an item. For a structure $S$
+and an item $U$ let $P_U\subseteq\{1,\dots,|\tau|\}$ be the set of positions of $\tau$ paired with bases of
+$U$, and $R_U\subseteq\{1,\dots,w_U\}$ the set of positions of $U$ paired with bases of $\tau$; thus
+$|P_U|=|R_U|$.
+
+\begin{lemma}[characterisation]\label{lem:char}
+A structure $S$ of $\Wsys$ is unpseudoknotted if and only if
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=3em,itemsep=1pt]
+\item for every item $U$ the pairs between $U$ and $\tau$ are antiparallel: if $(\tau,p)$--$(U,u)$ and
+$(\tau,p')$--$(U,u')$ are in $S$ and $p<p'$, then $u>u'$;
+\item for any two different items $U,V$ with $P_U,P_V\neq\emptyset$: $\max P_U<\min P_V$ or
+$\max P_V<\min P_U$;
+\item no $\nC$-probe is paired with a separator at a position $q$ with $\min P_U<q<\max P_U$ for some
+item $U$ with $P_U\ne\emptyset$;
+\item no $\nA$-probe is paired with a base $(U,u)$ with $\min R_U<u<\max R_U$, where $U$ is an item with
+$R_U\neq\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Necessity.} Let $S$ be $\pi$-non-crossing; by Lemma~\ref{lem:rotation} let $\pi$ begin with $\tau$.
+
+(C1): if $p<p'$ and $u<u'$ then, the positions of $U$ being larger than $|\tau|$ and increasing with the
+index, $p<p'<\pos(U,u)<\pos(U,u')$, a crossing.
+
+(C2): the sets $P_U,P_V$ are disjoint. If neither inequality holds then $\min P_V<\max P_U$ and
+$\min P_U<\max P_V$. If $\min P_U<\min P_V$, then $\min P_U<\min P_V<\max P_U$, and Lemma~\ref{lem:walls}
+with $X=\tau$, $Y=U$, $Z=V$ gives a contradiction. If $\min P_V<\min P_U$, then
+$\min P_V<\min P_U<\max P_V$, and Lemma~\ref{lem:walls} with $Y=V$, $Z=U$ does.
+
+(C3): Lemma~\ref{lem:walls} with $X=\tau$, $Y=U$ and $Z$ the $\nC$-probe.
+(C4): Lemma~\ref{lem:walls} with $X=U$, $Y=\tau$ and $Z$ the $\nA$-probe.
+
+\emph{Sufficiency.} Assume (C1)--(C4). Let $\mathcal A$ be the set of strands paired with $\tau$: the
+items with $P_U\neq\emptyset$ and the $\nC$-probes paired with a separator. For $Y\in\mathcal A$ let
+$I_Y=[\min P_Y,\max P_Y]$, an interval of positions of $\tau$ (a single point for a $\nC$-probe). These
+intervals are pairwise disjoint: for two items by (C2); for an item $U$ and a $\nC$-probe at $q$ because
+$q\notin P_U$ and, by (C3), $q$ is not strictly between $\min P_U$ and $\max P_U$; for two $\nC$-probes
+because a base lies in at most one pair. Number the elements of $\mathcal A$ as $Y_1,\dots,Y_t$ in
+increasing order of their intervals.
+
+For an item $U$ define its \emph{block} $\mathrm{Bl}(U)$: the $\nA$-probes paired with bases $(U,u)$,
+$u<\min R_U$, in decreasing order of $u$; then $U$; then the $\nA$-probes paired with bases $(U,u)$,
+$u>\max R_U$, in decreasing order of $u$. If $R_U=\emptyset$, all $\nA$-probes paired with $U$ are put
+after $U$, in decreasing order of $u$. By (C4) every $\nA$-probe paired with $U$ belongs to
+$\mathrm{Bl}(U)$. For a $\nC$-probe $Y$ let $\mathrm{Bl}(Y)=(Y)$. Let $\pi$ be the order
+\[
+\tau,\ \mathrm{Bl}(Y_t),\ \mathrm{Bl}(Y_{t-1}),\ \dots,\ \mathrm{Bl}(Y_1),\ \text{the blocks of the items
+not in $\mathcal A$},\ \text{the unpaired probes}.
+\]
+We check that no two pairs of $S$ cross in $\pi$, writing positions as bases.
+
+(a) Two pairs of the same item $U$ with $\tau$, at $p<p'$: by (C1), $p<p'<(U,u')<(U,u)$; nested.
+
+(b) Pairs $(p_a,y_a)$, $(p_b,y_b)$ of $Y_a,Y_b\in\mathcal A$ with $\tau$, $a<b$: $p_a<p_b$ because the
+intervals are disjoint and ordered, and $\mathrm{Bl}(Y_b)$ precedes $\mathrm{Bl}(Y_a)$; so
+$p_a<p_b<y_b<y_a$; nested.
+
+(c) A pair $(p,y)$ of $Y_a\in\mathcal A$ with $\tau$ and a pair $e$ of an $\nA$-probe with an item $V$;
+both ends of $e$ lie in $\mathrm{Bl}(V)$. If $V\ne Y_a$, then $\mathrm{Bl}(V)$ lies entirely between $p$
+and $y$ (if $V=Y_b$, $b>a$) or entirely after $y$ (if $V=Y_b$, $b<a$, or $V\notin\mathcal A$): no
+crossing. If $V=Y_a=U$ and $y=(U,u')$ with $u'\in R_U$: either $e=\{z,(U,u)\}$ with $u<\min R_U\le u'$
+and the probe $z$ before $U$, so $p<z<(U,u)<(U,u')$, nested; or $e=\{(U,u),z\}$ with
+$u>\max R_U\ge u'$ and $z$ after $U$, so $p<(U,u')<(U,u)<z$, disjoint.
+
+(d) Two pairs of $\nA$-probes with the same item $U$, at $u<u''$, with probes $z,z''$. Both probes before
+$U$: $z''<z<(U,u)<(U,u'')$, nested. Both after $U$: $(U,u)<(U,u'')<z''<z$, nested. One before and one
+after (only if $R_U\neq\emptyset$): the one before is at $u<\min R_U$ and the one after at
+$u''>\max R_U$, so $z<(U,u)<(U,u'')<z''$, disjoint.
+
+(e) Pairs of $\nA$-probes with different items lie in different blocks: disjoint.
+
+Every pair of $S$ is of one of the kinds considered (pairs of type~(II) are pairs ``of $Y_a$ with
+$\tau$'').
+\end{proof}
+
+\subsection{Core structures and probes}
+
+A \emph{core structure} is a set $S_0$ of pairs of type~(I), every base in at most one pair, satisfying
+(C1) and (C2). It does not involve the probes; the set $\Core=\Core(B;w)$ of core structures depends only
+on the template and the items. For $S_0\in\Core$ define
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item the \emph{free separators}: the separators at positions $q$ such that for no item $U$ with
+$P_U\ne\emptyset$ we have $\min P_U<q<\max P_U$; let $\eG(S_0)$ be their number, $0\le\eG(S_0)\le m-1$;
+\item the \emph{free $\nT$'s}: the bases $(U,u)$ of the items with $R_U\ne\emptyset$ such that
+$u<\min R_U$ or $u>\max R_U$, and all bases of the items with $R_U=\emptyset$; let $\eT(S_0)$ be their
+number, $0\le\eT(S_0)\le W:=\sum_iw_i$.
+\end{itemize}
+
+\begin{proposition}[probes count free sites]\label{prop:probes}
+For all $r,s\ge0$,
+\[
+Z_x\bigl(\Wsys(B;w;r,s)\bigr)=\sum_{S_0\in\Core}x^{|S_0|}\,g_r\bigl(\eG(S_0)\bigr)\,g_s\bigl(\eT(S_0)\bigr),
+\qquad g_r(b):=\sum_{i\ge0}\binom ri\ff bi\,x^i .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:char}, $S\in\Om(\Wsys)$ if and only if its set $S_0$ of pairs of type~(I) is a core
+structure, its pairs of type~(II) join $\nC$-probes to free separators of $S_0$ (this is (C3)), and its
+pairs of type~(III) join $\nA$-probes to free $\nT$'s of $S_0$ (this is (C4), and an $\nA$-probe cannot
+sit on a $\nT$ paired in $S_0$). Since a base lies in at most one pair, the pairs of type~(II) form an
+injective partial map from the $\nC$-probes to the free separators and those of type~(III) an injective
+partial map from the $\nA$-probes to the free $\nT$'s. Conversely every pair of such partial maps gives a
+structure in $\Om(\Wsys)$, and different choices give different structures. The number of injective
+partial maps from $r$ probes to $b$ sites with exactly $i$ probes mapped is $\binom ri\ff bi$.
+\end{proof}
+
+Let
+\[
+Q(b,a):=\sum_{\substack{S_0\in\Core\\ \eG(S_0)=b,\ \eT(S_0)=a}}x^{|S_0|},\qquad
+Q^{*}:=Q(m-1,0),\qquad Z(r,s):=Z_x\bigl(\Wsys(B;w;r,s)\bigr).
+\]
+$Q^{*}$ is the weight of the \emph{saturated} core structures: all separators free, no $\nT$ free.
+
+\begin{lemma}[isolating the saturated part]\label{lem:inversion}
+For $m\ge1$,
+\[
+Q^{*}=\sum_{r=0}^{m-1}\sum_{s=0}^{W}\kappa_{r,s}\,Z(r,s),\qquad
+\kappa_{r,s}:=\frac{(-1)^{m-1-r+s}\binom{m-1}{r}}{(m-1)!\,x^{m-1}}\sum_{l=s}^{W}\frac{\binom ls}{l!\,x^{l}} .
+\]
+\end{lemma}
+
+\begin{proof}
+For $i,l\ge0$ put
+\[
+Z^{=}(i,l):=\sum_{r\le i}\sum_{s\le l}(-1)^{i-r+l-s}\binom ir\binom ls Z(r,s).
+\]
+Since $g_r(b)=\sum_i\binom ri\bigl(\ff bi x^i\bigr)$, binomial inversion gives
+$\sum_{r\le i}(-1)^{i-r}\binom ir g_r(b)=\ff bi x^i$, and by Proposition~\ref{prop:probes}
+\[
+Z^{=}(i,l)=\sum_{b,a}Q(b,a)\,\ff bi x^i\,\ff al x^l .
+\]
+As $b\le m-1$, $\ff b{m-1}$ equals $(m-1)!$ if $b=m-1$ and $0$ otherwise. As $a\le W$,
+$\sum_{l=0}^{W}(-1)^l\ff al/l!=\sum_{l=0}^{a}(-1)^l\binom al$ equals $1$ if $a=0$ and $0$ otherwise.
+Hence
+\[
+\sum_{l=0}^{W}\frac{(-1)^l}{l!\,x^l}\,Z^{=}(m-1,l)=(m-1)!\,x^{m-1}\,Q(m-1,0).
+\]
+Substituting the definition of $Z^{=}$ and collecting the coefficient of $Z(r,s)$ gives the formula.
+\end{proof}
+
+\begin{remark}
+The identity is exact but numerically ill-conditioned: already for three bins of size six the terms
+$\kappa_{r,s}Z(r,s)$ exceed $Q^{*}$ by more than twelve orders of magnitude. This is why
+Theorem~\ref{thm:main} uses exact rational arithmetic and Theorem~\ref{thm:main-real} needs polynomially
+many correct bits.
+\end{remark}

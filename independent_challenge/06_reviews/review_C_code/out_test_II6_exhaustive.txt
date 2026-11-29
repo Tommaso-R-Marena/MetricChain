@@ -1,0 +1,22 @@
+  [ACGT exhaustive part done, 10 s]
+  [AT exhaustive part done, 44 s]
+exhaustive part done: 39926 systems, 682394 structures, 44 s
+
+=== test_II6 summary (mode exhaustive, seed 20261129, nrandom 600) ===
+II.2 checks                                   51050586
+II.3 connected checks                         476800
+II.3 two-nick faces                           6905200
+II.4 checks                                   6780088
+structures                                    682394
+structures with >= 2 complexes                246184
+structures with an intra-strand pair          477843
+systems                                       39926
+systems with 1 strands                        21844
+systems with 2 strands                        13699
+systems with 3 strands                        2748
+systems with 4 strands                        1261
+systems with 5 strands                        374
+unpseudoknotted (bf)                          527896
+rejection branches of the algorithm: {'crossing_in_tested_order': 75712, 'not_cyclic': 78786}
+time 44 s
+RESULT: ALL AGREE

@@ -7,7 +7,7 @@ referees is not external peer review.**  No human has read the proofs or the rep
 | report | scope | outcome |
 |---|---|---|
 | `REVIEW_A_combinatorics.md` | Part I §1–§4, §6, §7 | no fatal, no major; 3 minor, 7 notes — all addressed below |
-| `REVIEW_B_analysis.md` | Part I §5, §8–§10 | see section B |
+| `REVIEW_B_analysis.md` | Part I §5, §8–§10 (reviewed on the version with Theorem 1′ for every real `x`) | no fatal, no major; 2 minor, 7 notes — all addressed in section B |
 | `REVIEW_C_parts_II_IV.md` | Parts II, III, IV | see section C |
 | `PRIOR_ART_ASSESSMENT.md` | novelty of the main statement and of the four ideas | main statement not found (failed search); three ideas have clear ancestors that the first draft did not credit — addressed below |
 
@@ -29,6 +29,29 @@ referees is not external peer review.**  No human has read the proofs or the rep
 | 10. Letters used with two meanings | note | A paragraph listing them is added to the conventions.  The letters were not renamed, to keep the Lean files, scripts and reports consistent with the text. | Part I, conventions |
 
 The referee's tests are kept in `review_A_code/` with their outputs; they are cited from Part I.
+
+---
+
+## B. Referee B (the analytic lemma, the reductions, the error analysis)
+
+The referee re-derived every step of §5, §8, §9, §10, re-ran the three Lean files in scope, and wrote
+independent code (`review_B_code/`).  It found no mathematical error.  It could not, and nobody can,
+test Lemma 5.5 numerically in the range `j ≥ J` in which it is stated.
+
+| finding | severity | response | where |
+|---|---|---|---|
+| 1. In Theorem 1′ / §9 the length of the oracle's answers is not controlled ("a rational `z`" may have exponentially many digits); the sentence "all numbers handled have bit length polynomial" is then unjustified.  Same gap in F3 of the frozen statement | minor | Accepted, with the referee's first repair: the task of Theorem 1′ now asks for an integer `a` with `z = a/2^{q(N)+2}` (exists since `Z ≥ 1`; length polynomial).  §9 states the lengths.  Theorem 1: the oracle returns `Z_x(s)` in lowest terms.  The frozen statement is not edited; a clarification of F3 is recorded in `02_problem/ERRATA_TO_FROZEN_STATEMENT.md` | Part I, Theorem 1′ and §9; errata |
+| 2. The `[X]` evidence cited for Lemma 5.5 (`dominance_numerics.py`) is not an instance of setting 5.4 and uses another normalisation | minor | Accepted.  The `[X]` line is replaced by Remark (4) after Lemma 5.5, which cites the referee's computations in the setting of the lemma (`t3`, `t4`, `t4b`), reports what they show, and says that the range `j ≥ J` is out of numerical reach.  The register and the computation README say the same | Part I, Lemma 5.5, Remark (4); `LEAN_REGISTER.md`; `05_computation/README.md` |
+| 3. Degenerate input `n = 0`; simple graph assumed in the size bounds | note | Accepted: "if `n = 0` output 1"; "simple bipartite graph, `m ≤ n²`" in Theorem 1 and §8 | Part I, Theorem 1, §8 |
+| 4. The precision of Theorem 1′ is `O(N log N)` bits | note | Recorded as Remark (2) of §9, attributed to the referee; not re-derived by us and not used | Part I, §9 |
+| 5. `J` is correct but extremely conservative; a growing threshold is necessary; measured decay rate `√x/(2B_0)` | note | Recorded in Remark (4) after Lemma 5.5 and in `08_assessment/SCIENTIFIC_CONSEQUENCES.md`.  No optimisation was attempted | Part I, Lemma 5.5 |
+| 6. Notation: `V` re-bound in Lemma 5.3 and Lemma 5.5; two more properties of `ζ` are used; `N_b < 0` does not occur; `q`, `p` used twice | note | Accepted: Lemma 5.3 is stated with a neutral letter `v`; the list "all that is used" now includes `0 < ζ ≤ 1` and `ln(1/ζ) = L′`; a sentence says that `N_b < 0` does not occur for `j ≥ J`; the accuracy in §9 is called `2^{−p′}`; in §10 `x = u/v` | Part I, §5, §9, §10 |
+| 7. §10: (b), (c) are generic consequences of hardness; two missing clauses (rounding for rational `x` with an approximate oracle; a-priori bounds for the binary search) | note | Accepted; all three points are now stated in §10 | Part I, §10 |
+| 8. The header of Part I cited this report before it existed | note | True at the time of commit `b46a308`.  The header is accurate from the commit that adds the report and this response | Part I, header |
+| 9. List of hidden assumptions | note | Agreed with all entries; those that were unstated (simple graph, `n ≥ 1`, answers of polynomial length) are now stated | — |
+
+The referee's observation that `x` enters Theorem 1′ only through finitely many built-in rational
+constants, and that nothing in §5 needs `x > 1`, `x ≥ 1` or `x ≠ 1`, agrees with our reading.
 
 ---
 

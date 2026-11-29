@@ -1,0 +1,8 @@
+=== test_ind_membership (seed 11, 17 fixed + 300 random systems) ===
+structures                                    22860
+classes                                       7089
+systems                                       317
+FAIL                                          0
+systems with a non-trivial symmetry group     260
+time 2 s
+RESULT: ALL AGREE

@@ -1,0 +1,79 @@
+\section{The saturated part is a soft packing sum}\label{sec:soft}
+
+From now on all items have length $w_i\ge2$. Put
+\[
+\Omega_x(a,b):=\sum_{j\ge0}\binom aj\binom bj x^j,\qquad
+\rho(z):=1+\frac{xz}{1-z},\qquad
+\Psi_x(a,r;N):=[z^N]\,\rho(z)^a(1-z)^{-(2r+1)}
+\]
+for integers $a,b,r,N\ge0$, and $\Psi_x(a,r;N):=0$ for $N<0$. $\Omega_x(a,b)$ is the weight of two
+antiparallel strands of lengths $a$ and $b$ whose pairs are nested: choose $j$ bases on each and pair
+them in order.
+
+\begin{lemma}\label{lem:gf}
+\textup{(a)} $\sum_{b\ge0}\Omega_x(a,b)z^b=\rho(z)^a/(1-z)$ for every $a\ge0$.
+\textup{(b)} $\Psi_x(a,r;N)=\sum_{i=0}^{a}\binom ai\binom{N+2r}{2r+i}x^i$. In particular $\Psi_x(a,r;N)$
+is a polynomial in $x$ with non-negative integer coefficients and constant term $\binom{N+2r}{2r}$.
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_b\sum_j\binom aj\binom bj x^jz^b=\sum_j\binom aj x^j\sum_{b\ge j}\binom bj z^b
+=\sum_j\binom aj x^jz^j(1-z)^{-j-1}=(1-z)^{-1}\rho(z)^a$.
+(b) $\rho(z)^a(1-z)^{-(2r+1)}=\sum_i\binom ai x^iz^i(1-z)^{-(i+2r+1)}$ and
+$[z^{N-i}](1-z)^{-(i+2r+1)}=\binom{N+2r}{i+2r}$.
+\end{proof}
+
+For a map $\beta\colon[k]\to[m]$, an \emph{assignment} of the items to the bins, write
+$r_\ell(\beta)=|\beta^{-1}(\ell)|$ and $W_\ell(\beta)=\sum_{\beta(i)=\ell}w_i$.
+
+\begin{proposition}[soft packing]\label{prop:soft}
+Let all $w_i\ge2$ and $m\ge1$. Then
+\[
+Q^{*}=\sum_{\beta\colon[k]\to[m]}\ \prod_{\ell=1}^{m} r_\ell!\;x^{2r_\ell}\;
+\Psi_x\bigl(W_\ell-2r_\ell,\ r_\ell;\ B_\ell-2r_\ell\bigr),
+\qquad r_\ell=r_\ell(\beta),\ W_\ell=W_\ell(\beta).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $S_0\in\Core$ with $\eG(S_0)=m-1$ and $\eT(S_0)=0$.
+
+(i) Every item $U$ has $R_U\neq\emptyset$ (otherwise its bases are free $\nT$'s), $\min R_U=1$ and
+$\max R_U=w_U$ (otherwise $(U,1)$ or $(U,w_U)$ is a free $\nT$). As $w_U\ge2$, the bases $(U,1)$ and
+$(U,w_U)$ are paired with two different template positions; by (C1), $(U,w_U)$ is paired with $\min P_U$
+and $(U,1)$ with $\max P_U$, and $L_U:=\max P_U-\min P_U+1\ge2$.
+
+(ii) No separator lies strictly between $\min P_U$ and $\max P_U$, because all separators are free. The
+elements of $P_U$ are positions of $\nA$'s, so the interval $I_U=[\min P_U,\max P_U]$ lies inside one
+bin; call it $\beta(U)$.
+
+(iii) By (C2) the intervals $I_U$ are pairwise disjoint.
+
+(iv) The remaining pairs of $U$ join $j_U\ge0$ of the $w_U-2$ bases $(U,u)$, $1<u<w_U$, to $j_U$ of the
+$L_U-2$ template positions strictly inside $I_U$, and by (C1) the pairing between the two chosen sets is
+the order-reversing bijection.
+
+Conversely, choose: a map $\beta$; for every bin a linear order of the items assigned to it; pairwise
+disjoint intervals $I_U$ of length $L_U\ge2$ inside the bins, the intervals inside a bin being arranged
+from left to right in the chosen order; and for every item two sets of equal size $j_U$ as in~(iv).
+Pairing $(U,w_U)$ with $\min I_U$, $(U,1)$ with $\max I_U$ and the chosen sets by the order-reversing
+bijection gives a set $S_0$ that satisfies (C1) and (C2), has all separators free (each $I_U$ lies inside
+a bin) and no free $\nT$ (since $[\min R_U,\max R_U]=[1,w_U]$). The two constructions are inverse to
+each other, and $|S_0|=\sum_U(2+j_U)$.
+
+It remains to count. Fix $\beta$ and the orders ($\prod_\ell r_\ell!$ choices). In bin $\ell$, with
+items $V_1,\dots,V_r$ from left to right ($r=r_\ell$), the intervals are determined by the numbers
+$g_0,\dots,g_r\ge0$ of template positions before, between and after them and by the numbers
+$\nu_i:=L_{V_i}-2\ge0$, subject to $\sum_ig_i+\sum_i\nu_i=B_\ell-2r$. For given $\nu_i$ the choices
+in~(iv) for $V_i$, weighted by $x^{j}$, sum to $\Omega_x(w_{V_i}-2,\nu_i)$. So the bin contributes
+\begin{align*}
+x^{2r}\!\!\sum_{g_0+\dots+g_r+\nu_1+\dots+\nu_r=B_\ell-2r}\ \prod_{i=1}^{r}\Omega_x(w_{V_i}-2,\nu_i)
+&=x^{2r}\,[z^{B_\ell-2r}]\,(1-z)^{-(r+1)}\prod_{i=1}^{r}\frac{\rho(z)^{w_{V_i}-2}}{1-z}\\
+&=x^{2r}\,\Psi_x(W_\ell-2r,\ r;\ B_\ell-2r)
+\end{align*}
+by Lemma~\ref{lem:gf}(a); for $r=0$ the bin contributes $1=\Psi_x(0,0;B_\ell)$. The product over the
+bins and the sum over $\beta$ and the orders give the statement.
+\end{proof}
+
+The hypothesis $w_i\ge2$ is needed: for $B=(2,2)$, $w=(1,2)$ one finds $Q^{*}=4x^{3}$, while the
+right-hand side is not defined.

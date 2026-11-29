@@ -1,0 +1,193 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+A system of nucleic-acid strands at equilibrium visits a secondary structure $S$ with probability
+proportional to $e^{-\Delta G(S)/k_BT}$; the normalising constant
+$\PF=\sum_{S}e^{-\Delta G(S)/k_BT}$ is the \emph{partition function}. Ducloz, Shalaby and
+Woods~\cite{DSW25} studied five computational problems attached to an energy model $M$ and a
+temperature~$T$: the minimum free energy $\MFE$, the partition function $\PF$, their decision versions
+$\dMFE$ and $\dPF$, and the number $\SSEL$ of structures at a given energy level. They proved
+polynomial-time Turing reductions between them (their Figure~2) and derived that $\PF$ is \#P-hard in two
+settings: for unpseudoknotted structures of an unbounded number of strands in the base-pair matching
+(BPM) model, where $\Delta G(S)=-|S|$ (their Theorem~38, building on the NP-hardness proof of Condon,
+Hajiaghayi and Thachuk~\cite{CHT21}); and for one strand with pseudoknots in the base-pair stacking (BPS)
+model (their Theorem~33, building on Lyngs{\o}~\cite{Lyngso04}).
+
+Three of their reductions, $\SSEL\le\PF$, $\dMFE\le\dPF$ and $\PF\le\dPF$, use what they call the
+\emph{magnification trick}: the oracle is called for the energy model scaled by a factor that depends on
+the instance. For temperature-independent models such as BPM and BPS this amounts to calling the oracle
+at other temperatures. In particular the hardness of $\PF$ is proved for an oracle that answers at
+polynomially many temperatures. Their list of open problems contains~\cite[\S1.3, item~3]{DSW25}:
+\begin{quote}
+``Figure~2 has arrows of two colours: red that means the reduction uses our magnification trick, and grey
+does not. Can all red arrows be made grey? This involves replacing our magnification trick with a
+completely different strategy.''
+\end{quote}
+The follow-up work~\cite{SW26} shows that the nearest-neighbour partition function of $O(1)$ strands
+remains polynomial under magnification and decodes the whole energy landscape from one \emph{magnified}
+call; it does not address the question above.
+
+We formalise ``grey'' as follows. Fix a setting, a temperature-independent model $M$ and a temperature
+$T$, and let $x=e^{\delta/k_BT}$ be the Boltzmann factor of the energy quantum $\delta$ of $M$. A
+reduction is \emph{magnification-free at $x$} if it is a polynomial-time Turing reduction all of whose
+oracle calls are for the model $M$ at the temperature $T$; it is \emph{instance-preserving} if moreover
+all oracle calls are on the input strands themselves. In the two hard settings $\SSEL$ is
+\#P-complete~\cite{DSW25}, so a magnification-free reduction $\SSEL\le\PF$ at $x$ exists if and only if
+the partition function at the fixed Boltzmann factor $x$ is \#P-hard. The question thus contains a
+natural one: \emph{is the partition function hard at a fixed temperature?}
+
+\subsection{Results}
+
+Let $Z_x(\sys)=\sum_{S}x^{|S|}$, the sum over the unpseudoknotted secondary structures of a multiset
+$\sys$ of strands (definitions in Section~\ref{sec:model}).
+
+\begin{theorem}\label{thm:main}
+Let $x>0$ be rational. Given an oracle for $\sys\mapsto Z_x(\sys)$, the number of perfect matchings of a
+simple bipartite graph can be computed in polynomial time. Hence $\sys\mapsto Z_x(\sys)$ is \#P-hard under
+polynomial-time Turing reductions. All oracle calls are on systems consisting of one strand over
+$\{\nA,\nG\}$, strands $\nT^{w}$, and strands of length one.
+\end{theorem}
+
+\begin{theorem}\label{thm:main-real}
+Let $x>0$ be real. There is a polynomial $q$ such that the following task is \#P-hard: given a system
+$\sys$ with $N$ bases, output an integer $a\ge0$ such that $z:=a/2^{q(N)+2}$ satisfies
+$|z-Z_x(\sys)|\le 2^{-q(N)}Z_x(\sys)$.
+\end{theorem}
+
+\noindent(Such an $a$ exists because $Z_x(\sys)\ge1$. The answer is a dyadic rational with a prescribed
+denominator so that its length is polynomial. In Theorem~\ref{thm:main} the oracle returns the rational
+number $Z_x(\sys)$ in lowest terms.)
+
+\begin{corollary}\label{cor:count}
+Counting the unpseudoknotted secondary structures of a multiset of strands is \#P-complete under
+polynomial-time Turing reductions.
+\end{corollary}
+
+\begin{corollary}\label{cor:grey}
+In the BPM model for unpseudoknotted structures of an unbounded number of strands, for every $x>0$
+there are magnification-free reductions $\SSEL\le\PF$, $\dMFE\le\dPF$ and $\PF\le\dPF$ at $x$.
+\end{corollary}
+
+Theorems~\ref{thm:main} and~\ref{thm:main-real} hold in both conventions for strands of equal sequence
+(distinguishable, as in~\cite{DSW25}, or indistinguishable); see Section~\ref{sec:variants}. The
+temperature range $0<T<\infty$ corresponds to $x>1$; the theorems also cover $x\le1$.
+
+For the stacking model with pseudoknots we have no combinatorial argument. Section~\ref{sec:arithmetic}
+records what an existing arithmetic technique gives and where it stops:
+
+\begin{itemize}[leftmargin=2em]
+\item If the Boltzmann factor $\theta$ satisfies a polynomial transcendence measure (hypothesis (TM) of
+Section~\ref{sec:arithmetic}), then for \emph{every} model with integer energy levels one sufficiently
+precise value of the unmagnified partition function determines all level counts in polynomial time.
+This is the argument of Reinhart and De les Coves~\cite[Lemma~42]{RD26}, who use Cijsouw's
+transcendence measure for $e$~\cite{Cijsouw74} and lattice reduction for an Ising model; we only
+transpose it. (TM) holds for $\theta=e^{\alpha}$ with $\alpha\ne0$ algebraic~\cite{Cijsouw74}, hence
+whenever $1/k_BT$ is rational, and for Lebesgue-almost every $\theta$. At such $\theta$ all three
+reductions can be made magnification-free and instance-preserving, in both hard settings
+(Corollary~\ref{cor:tm}).
+\item If $\theta$ is algebraic, there is an energy model, in the sense of~\cite{DSW25}, whose partition
+function at $\theta$ is computable in polynomial time while $\SSEL$ is \#P-hard and $\dMFE$ is NP-hard
+(Theorem~\ref{thm:obstruction}). So a magnification-free strategy that works ``for any energy model'',
+as magnification does, cannot exist at algebraic Boltzmann factors; the structure of the model must be
+used, as Theorem~\ref{thm:main} does for BPM.
+\item For the BPS model with pseudoknots at algebraic $\theta\ne1$ the question is open. At $\theta=1$
+the partition function is computable in polynomial time, in contrast with Corollary~\ref{cor:count}.
+\end{itemize}
+
+\noindent The original question is therefore \emph{not} fully resolved; Table~\ref{tab:status} in
+Section~\ref{sec:status} summarises its status.
+
+\subsection{Ideas of the proof of Theorem~\ref{thm:main}}
+
+At a fixed $x$ the partition function sums over an enormous set of structures, while hardness is known
+for the count of the extremal ones (all bases paired). Magnification isolates the extremal structures by
+scaling the energy. We isolate them by changing the instance instead.
+
+\emph{Walled packing systems.} The template is $\nA^{B_1}\nG\nA^{B_2}\nG\cdots\nG\nA^{B_m}$; the
+\emph{items} are strands $\nT^{w_i}$; in addition there are $r$ strands $\nC$ and $s$ strands $\nA$, the
+\emph{probes}. A $\nC$ paired with a separator $\nG$ is a \emph{wall}: no item can be paired on both
+sides of it without creating a pseudoknot (Lemma~\ref{lem:walls}). We characterise the unpseudoknotted
+structures of such a system exactly (Lemma~\ref{lem:char}).
+
+\emph{Probes.} A $\nC$-probe can attach exactly to the separators that are not enclosed by an item, and an
+$\nA$-probe exactly to the unpaired $\nT$'s outside the span of their item. Hence the partition function
+with $r$ and $s$ probes is a known polynomial weight of the numbers of such free sites
+(Proposition~\ref{prop:probes}), and a linear combination of the partition functions for
+$0\le r\le m-1$, $0\le s\le\sum w_i$, \emph{at the same $x$}, equals the weight $Q^{*}$ of the
+\emph{saturated} structures, in which all separators are free and no $\nT$ is free
+(Lemma~\ref{lem:inversion}).
+
+\emph{Soft packing.} In a saturated structure every item is anchored at its two ends inside one bin, but
+it may bind a stretch of the bin of any length, with bulges on both sides. The weight $Q^{*}$ is a sum
+over \emph{all} assignments of items to bins of an explicit product of coefficients of rational
+generating functions (Proposition~\ref{prop:soft}).
+
+\emph{Entropy instead of energy.} Multiply all lengths by $j$. An item of length $w$ bound to a stretch
+of length $L$ retains only a fraction $e^{-\Theta((w-L)^2/w)}$ of its internal pairings, so an
+assignment that overfills some bin by at least $j$ bases loses a factor $e^{-\Omega(j)}$ against an
+assignment that fills all bins exactly; a polynomial $j$ makes the non-exact assignments sum to less than
+half the weight of one exact assignment (Lemma~\ref{lem:dominance}), and the number of exact assignments
+is read off by a division with rounding. Only Chebyshev's inequality and an exponential Markov
+inequality are used.
+
+\emph{From matchings to packings.} A variant of the Garey--Johnson construction maps a bipartite graph to
+a packing instance with three items per bin whose exact packings number
+$\pmatch(G)\cdot m!\cdot\prod_v(\deg v-1)!$ (Lemma~\ref{lem:matching}).
+
+\subsection{Relation to earlier work}\label{sec:related}
+
+\emph{The statement.} We found no statement of fixed-temperature hardness for the multi-strand BPM
+partition function, nor of the hardness of counting all unpseudoknotted structures of many strands;
+Shalaby and Woods~\cite[\S1.3]{SW25} ask whether ``problems counting numbers of structures'' are
+\#P-complete, and~\cite{DSW25} answers this for structures with a prescribed number of pairs. Our search
+was bounded (it is documented in the accompanying archive) and a doctoral thesis on the subject,
+defended in November 2026, was not accessible to us; we therefore claim novelty only to the best of
+that search. For $x=e^{\alpha}$, $\alpha\neq0$ algebraic, fixed-temperature hardness in this setting
+already follows from~\cite{DSW25} and the technique of~\cite{RD26}; what Theorem~\ref{thm:main} adds is
+all other $x$ (rational $x$, $x=1$, arbitrary real $x$), an exact oracle, and independence from the
+reduction of~\cite{CHT21}. In the coarser \emph{domain-level} model of~\cite{Demaine24} with one-domain
+strands and an arbitrary bipartite binding relation, structures are the matchings of a bipartite graph,
+and hardness of that partition function at every fixed temperature follows from classical results on
+the matching polynomial; Theorem~\ref{thm:main} concerns a sequence-level model with the non-crossing
+constraint.
+
+\emph{The programme.} Proving hardness at each fixed value of a parameter by modifying the instance is
+classical in counting complexity~\cite{Valiant79enum,Jerrum87,JVW90}.
+
+\emph{Walls.} The principle that a stretch of $\nG$ on a template, bound to a separate strand of $\nC$,
+isolates what lies on its two sides is the trim/trim-complement device of Condon, Hajiaghayi and
+Thachuk~\cite{CHT21} (their domains $\nG^{E}$ and strands $\nC^{E}$), used again in~\cite{DSW25}. Our
+walls are that device with $E=1$; what differs is what stands between the walls and the fact that the
+occupancy of the walls is measured by varying the number of wall strands. Reductions from numerical
+partition problems to structure prediction exist for one strand with pseudoknots in the stacking
+model~\cite{Lyngso04,DSW25}, for energy barriers~\cite{Manuch11}, and for multi-strand minimum free
+energy with repeat strands in a richer energy model~\cite{BBWP24}.
+
+\emph{Probes.} Adding $k$ auxiliary one-site particles so that every configuration is multiplied by a
+known function of its number of unsaturated sites, varying $k$ and inverting a linear system, is
+Valiant's reduction from perfect matchings to all matchings~\cite[reduction~6]{Valiant79enum} (pendant
+vertices), see also~\cite{Jerrum87} and, for a common pool of auxiliary vertices,~\cite{Curticapean16}.
+Our probes transpose this device to strands. Two things differ: strands cannot be attached to chosen
+bases, so there is one pool (falling factorials and binomial inversion); and the non-crossing constraint
+decides which unpaired bases a probe can reach.
+
+\emph{Length scaling.} Changing the instance so that the wanted term dominates and then truncating is the
+blow-up technique of counting complexity~\cite{Valiant79enum,JerrumBook,SinclairNotes}; the
+``thickening'' of~\cite{JVW90} (see~\cite{GoldbergJerrum08}) is exactly magnification performed on the
+instance. In those cases the transformation yields an exact identity. For strands, scaling the lengths
+changes the structure space and no identity is available; Lemma~\ref{lem:dominance} replaces it by a
+domination estimate. The two-strand weight that appears, $\sum_j\binom aj\binom bj x^j$, is that of a
+homogeneous pairing model of two strands of unequal lengths, studied in physics as the generalised
+Poland--Scheraga model.
+
+\emph{Counting packings.} Counting versions of the Garey--Johnson reductions to numerical partition
+problems are known~\cite{GJ79,DSW25,Bosboom20}; Lemma~\ref{lem:matching} is a variant, proved here in
+full for the sake of the exact form we need.
+
+\subsection{Organisation and status of verification}
+
+Sections~\ref{sec:model}--\ref{sec:proofs} prove Theorems~\ref{thm:main}, \ref{thm:main-real} and their
+corollaries. Section~\ref{sec:variants} treats indistinguishable strands and records a by-product.
+Section~\ref{sec:arithmetic} contains the arithmetic results and Section~\ref{sec:status} the status of
+the question, open problems, and the state of verification of this manuscript.

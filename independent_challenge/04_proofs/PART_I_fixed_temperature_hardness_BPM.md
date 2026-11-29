@@ -56,7 +56,7 @@ Thachuk require `i < j − 1` inside a strand.  No strand of the systems used be
 complementary letters, so the two conventions give the same `Ω(s)` for them.
 
 **Theorem 1 [P].**  Let `x > 0` be rational.  There is a polynomial-time algorithm that, given a
-bipartite graph `G` with parts of equal size and given access to an oracle for the function
+simple bipartite graph `G` with parts of equal size and given access to an oracle for the function
 `s ↦ Z_x(s)`, outputs the number of perfect matchings of `G`.  Every system it submits to the oracle
 consists of one strand over `{A, G}`, strands of the form `T^w`, and strands of length one (`C` or
 `A`).  Consequently `s ↦ Z_x(s)` is #P-hard under polynomial-time Turing reductions.
@@ -67,8 +67,14 @@ consists of one strand over `{A, G}`, strands of the form `T^w`, and strands of 
 
 **Theorem 1′ [P].**  Let `x > 0` be a real number.  There is a polynomial `q` such that the following
 task is #P-hard under polynomial-time Turing reductions: given a system `s` with `N` bases in total,
-output a rational `z` with `|z − Z_x(s)| ≤ 2^{−q(N)}·Z_x(s)`.  (That is: every function in #P can be
-computed in polynomial time with any oracle that solves this task.)
+output an integer `a ≥ 0` such that `z := a/2^{q(N)+2}` satisfies `|z − Z_x(s)| ≤ 2^{−q(N)}·Z_x(s)`.
+(That is: every function in #P can be computed in polynomial time with any oracle that solves this
+task.  Such an `a` exists because `Z_x(s) ≥ 1`: round `Z_x(s)` to the nearest multiple of `2^{−q(N)−2}`.
+The answer is required to be a dyadic rational with a prescribed denominator so that its length is
+polynomial — `a ≤ 2^{q(N)+3} Z_x(s)` — as pointed out by referee B; "a rational `z`" alone would allow
+answers of exponential length.)
+
+In Theorem 1 the oracle returns the rational number `Z_x(s)` in lowest terms.
 
 Theorem 1′ covers every temperature `0 < T < ∞` (`x = e^{1/(k_B T)}`), whatever the arithmetic nature of
 `x`; no computability assumption on `x` is needed, because the reduction reads approximations of `x`
@@ -390,16 +396,17 @@ the formula.  At `z_1`: `1 − z_1 = √x/(1 + √x)`, `1 − z_1 + x z_1 = (√
 `x · (1/(1+√x)) · ((2+√x)/(1+√x)) · (1+√x)³/x^{3/2} = V`.  (c) `1 − z + x z ≥ 1 − z`, so
 `1/2 ≤ μ(z) ≤ x z/(1−z)²`, i.e. `z ≥ (1−z)²/(2x) ≥ (1−z_1)²/(2x) = 1/(2(1+√x)²)`.  ∎
 
-**Lemma 5.3 (lower tail) [P] [L].**  Let `ξ_1, …, ξ_a ≥ 0` (`a ≥ 1`) be independent with the same
-distribution, `E ξ² ≤ V`, and `S = ξ_1 + ⋯ + ξ_a`.  For `t > 0`: `P(S ≤ E S − t) ≤ exp(−t² / (2 a V))`.
+**Lemma 5.3 (lower tail) [P] [L].**  Let `v > 0`, let `ξ_1, …, ξ_a ≥ 0` (`a ≥ 1`) be independent with the
+same distribution and `E ξ² ≤ v`, and let `S = ξ_1 + ⋯ + ξ_a`.  For `t > 0`:
+`P(S ≤ E S − t) ≤ exp(−t² / (2 a v))`.
 
 ([L]: `IMC.lower_tail`, in measure-theoretic form, for independent non-negative variables with
 `E ξ_i² ≤ V`; identical distribution is not needed.)
 
 *Proof.*  For `u ≥ 0`, `e^{−u} ≤ 1 − u + u²/2`.  So for `λ ≥ 0`:
-`E e^{−λξ} ≤ 1 − λ Eξ + λ² Eξ²/2 ≤ exp(−λ Eξ + λ² V/2)`, and by Markov's inequality
-`P(S ≤ ES − t) = P(e^{−λS} ≥ e^{−λ(ES − t)}) ≤ e^{λ(ES − t)} (E e^{−λξ})^a ≤ exp(−λ t + a λ² V/2)`.
-Take `λ = t/(aV)`.  ∎
+`E e^{−λξ} ≤ 1 − λ Eξ + λ² Eξ²/2 ≤ exp(−λ Eξ + λ² v/2)`, and by Markov's inequality
+`P(S ≤ ES − t) = P(e^{−λS} ≥ e^{−λ(ES − t)}) ≤ e^{λ(ES − t)} (E e^{−λξ})^a ≤ exp(−λ t + a λ² v/2)`.
+Take `λ = t/(av)`.  ∎
 
 **5.4 Setting.**  Let `m ≥ 1`, `k = 3m`, and let `σ_1, …, σ_k`, `B_0` be positive integers with
 `Σ σ_i = m B_0` and `B_0/4 < σ_i < B_0/2` for all `i`.  For an integer `j ≥ 1` put `w_i = j σ_i`,
@@ -428,8 +435,8 @@ j ≥ J := 4 Λ² c_0² m² B_0 + 40 Λ m²,     Λ := 8 (B_0 + 1) V′,     c_0
 Then `Σ_{β not exact} ω(β) < ω*/2`.
 
 *Proof.*  Write `V` for `V′` and `ζ` for `e^{−L′}` in this proof; all that is used of them is
-`E_z ξ² ≤ V` for `0 < z ≤ z_1` (Lemma 5.2(b)), `z ≥ ζ` in the situation of Lemma 5.2(c), and
-`V > 5` (indeed `(1 + √x)(2 + √x)/√x = 2/√x + 3 + √x ≥ 3 + 2√2`).
+`E_z ξ² ≤ V` for `0 < z ≤ z_1` (Lemma 5.2(b)), `z ≥ ζ` in the situation of Lemma 5.2(c),
+`0 < ζ ≤ 1` and `ln(1/ζ) = L′`, and `V > 5` (indeed `(1 + √x)(2 + √x)/√x = 2/√x + 3 + √x ≥ 3 + 2√2`).
 
 Put `N := B − 6` and `η := 2 √(V/N)`.  From `j ≥ 4Λ²c_0²m²B_0` with `Λ² = 64 (B_0+1)² V²`,
 `c_0 ≥ 12` and `m, B_0 ≥ 1` we get `jB_0 ≥ 4·64·144·(B_0 + 1)² V² ≥ 16 V (B_0+1)² + 6` (as `V > 5`), so
@@ -446,7 +453,8 @@ By Lemma 5.2(a) and the intermediate value theorem there is `z ∈ (0, z_1]` wit
 For `β : [k] → [m]` and a bin `b` put `a_b := W_b − 2r_b ≥ 0` (every item has length `≥ 2`),
 `N_b := B − 2r_b` and, when `N_b ≥ 0`,
 `E_b := E_z[z^{N_b − S_{a_b}} C(N_b − S_{a_b} + 2r_b, 2r_b); S_{a_b} ≤ N_b]`.  If some `N_b < 0` then
-`ω(β) = 0`.  Otherwise, by (5.1),
+`ω(β) = 0`.  (Under the hypothesis on `j` this does not occur: `Λ ≥ 16(3 + 2√2) > 93`, so
+`B ≥ j ≥ 40Λm² > 6m ≥ 2r_b`.)  Otherwise, by (5.1),
 
 ```
 ω(β) = ( Π_b r_b! x^{2 r_b} ) · ρ(z)^{Σ_b a_b} z^{−Σ_b N_b} · Π_b E_b
@@ -511,7 +519,18 @@ pairings.  Scaling all lengths by `j` makes every wrong assignment pay `e^{−Θ
 only on `x`; the lemma is stated with upper bounds `V′`, `L′` so that an algorithm working with
 rational numbers can compute a valid `j`.
 
-([X], illustration only: `05_computation/dominance_numerics.py`.)
+(4) *Numerical evidence and its limits (referee B).*  The conclusion of the lemma cannot be observed
+in its own range: `J ≥ 10^{10}` for the smallest instances of 5.4 and `J ≈ 10^{21}` or more for the
+instances produced by Lemma 6.1.  What was computed, with exact integer arithmetic, in the setting and
+with the normalisation of the lemma (`06_reviews/review_B_code/`, `t3`, `t4`, `t4b`): every step of the
+proof ((5.2), the Chebyshev event, (5.4), `t ≥ d/2`, the three successive tail bounds, (5.5), the
+comparison) at the smallest `j` allowed by (5.2), for `x ∈ [10^{−4}, 10^{4}]`; and the true ratio
+`R(j) = Σ_{β not exact} ω(β)/ω*` over all maps `β` for nine instances and `j ≤ 6000`.  In those runs
+`R(j)` first rises (to `e^{20}` for `m = 5`), then decays like `exp(−j√x/(2B_0))`, and falls below `1/2`
+at a `j` between 1 and about 4500 depending on `x`, `m`, `B_0` — eight to twelve orders of magnitude
+below `J`.  So the constant `J` is very wasteful, and a growing scaling factor is necessary.  The
+authors' `05_computation/dominance_numerics.py` is an illustration on a system that is *not* an
+instance of 5.4 (two items per bin) and with a different normalisation.
 
 ---
 
@@ -630,8 +649,8 @@ check (W).)
 
 ## 8. Proof of Theorem 1
 
-Let `x > 0` be rational and let `G` be the input graph, with parts of size `n` and `m` edges.  If some
-vertex has degree `0`, output `0`.  Otherwise:
+Let `x > 0` be rational and let `G` be the input graph, a simple bipartite graph with parts of size `n`
+and `m ≤ n²` edges.  If `n = 0`, output `1`.  If some vertex has degree `0`, output `0`.  Otherwise:
 
 1. Compute the sizes `σ_1, …, σ_{3m}` and `B_0` of Lemma 6.1.
 2. Compute rational numbers `V̂ ≥ V` and `L̂ ≥ ln(1/ζ)` — for instance, with `x̂ := max(x, 1/x) ≥ 1`:
@@ -674,8 +693,8 @@ of §8 with `x̂ := max(X, X′)` in step 2, so that Lemma 5.5 holds for the tru
 
 *Approximations of `x` from the oracle.*  The system `(A^{N−1}, T)` (two strands, `N ≥ 2` bases) has
 the empty structure and `N − 1` structures with one pair, all unpseudoknotted: `Z_x = 1 + (N − 1)x`.
-If `z_A` is the oracle's answer for it with relative accuracy `2^{−q}`, then `x̃ := (z_A − 1)/(N − 1)`
-satisfies `|x̃ − x| ≤ 2^{−q}(1 + (N − 1)x)/(N − 1) ≤ 2^{−q}(1 + X) ≤ 2^{−q + c_X}`.  We use `N = mB`.
+If `z_A` is the oracle's answer for it with relative accuracy `2^{−p′}`, then `x̃ := (z_A − 1)/(N − 1)`
+satisfies `|x̃ − x| ≤ 2^{−p′}(1 + (N − 1)x)/(N − 1) ≤ 2^{−p′}(1 + X) ≤ 2^{−p′ + c_X}`.  We use `N = mB`.
 
 Let `F := Y/Φ^m`, where `Y = Q(m−1, 0)` and `Φ = 6x^6 Ψ_x(B − 6, 3; B − 6)`.  By §8, `F ∈ [n*, n* + 1/2)`.
 It suffices to compute a rational `F̃` with `|F̃ − F| < 1/4`: then `n* = ⌊F̃ + 1/4⌋`.  Let `p ≥ p_0`, let
@@ -720,14 +739,20 @@ Y = F Φ^m ≤ (m^{3m} + 1) Φ_max^m        (n* is at most the number m^{3m} of 
 
 `log_2 E_3` is bounded by a polynomial `P_1(n)` in `n`, because `m ≤ n²`, `B`, `W`, `N_0` are polynomial
 in `n`, and `X`, `X′` are constants.  Take `p := max(p_0, P_1(n) + 3)`; then `|F̃ − F| ≤ 1/8`.  All
-numbers handled have bit length polynomial in `n`.  Every queried system — including `(A^{mB−1}, T)` —
+numbers handled have bit length polynomial in `n`: the oracle's answers are dyadic rationals
+`a/2^{q(N)+2}` with `a ≤ 2^{q(N)+3} Z_max`, `x̃` has `O(q(N) + log Z_max)` bits, and `κ_{r,s}(x̃)`,
+`Φ(x̃)^m` are evaluated in exact rational arithmetic on numbers of polynomially many bits.  Every
+queried system — including `(A^{mB−1}, T)` —
 has at least `mB ≥ n` bases, so with a non-decreasing polynomial `q` such that
 `q(n) ≥ max(p_0, P_1(n) + 3) + c_X` for all `n`, an oracle of relative accuracy `2^{−q(N)}` on systems
 with `N` bases suffices: its answers on systems with `N ≥ n` bases have relative accuracy at most
 `2^{−q(n)} ≤ 2^{−(p + c_X)}`.  ∎
 
-*Remark.*  If `x` is rational, or if approximations of `x` are computable in polynomial time, the
-query to `(A^{mB−1}, T)` is unnecessary.
+*Remarks.*  (1) If `x` is rational, or if approximations of `x` are computable in polynomial time, the
+query to `(A^{mB−1}, T)` is unnecessary.  (2) The proof bounds the required precision by a polynomial in
+`n` evaluated at `N ≥ n`, which is wasteful.  Referee B derives from the definitions of `E_1`, `E_2`,
+`E_3` that `log_2 E_3 ≤ N_0 log_2 N_0 + 3m log_2 m + C_x N_0`, so that Theorem 1′ holds with
+`q(N) = O(N log N)`; we have not re-derived this and do not use it.
 
 ## 10. Consequences for the reductions of [DSW] in the setting (H1)
 
@@ -738,9 +763,11 @@ strands, and fix a rational `x > 0`, i.e. a temperature and the unmagnified mode
 `#SSEL ≤_T PF`, `dMFE ≤_T dPF` and `PF ≤_T dPF`, by reductions all of whose oracle calls are at the
 same `x` (grey in the sense F2 of the frozen statement).
 
-*Proof.*  (a) `PF ≤_T dPF`: for a system with `N` bases, `q^{⌊N/2⌋} Z_x(s)` is a non-negative integer
-`≤ N!·(pq)^{N}` when `x = p/q`; a binary search with the oracle "is `Z_x(s) ≥ k`?" on rational
-thresholds finds it with polynomially many calls on the same `s`.  (b) `#SSEL ≤_T PF`: the number of
+*Proof.*  Write `x = u/v` with positive integers `u`, `v`.  (a) `PF ≤_T dPF`: for a system with `N`
+bases, `v^{⌊N/2⌋} Z_x(s)` is a positive integer `≤ N!·max(u, v)^{N}`; a binary search with the oracle
+"is `Z_x(s) ≥ k`?" on rational thresholds finds it with polynomially many calls on the same `s`.
+(With an approximate PF oracle in the sense of F3 the exact value is recovered by rounding
+`v^{⌊N/2⌋}·z` to the nearest integer once the relative accuracy is below `1/(2·N!·max(u,v)^N)`.)  (b) `#SSEL ≤_T PF`: the number of
 structures of `s` with exactly `K` pairs is a function in #P — a structure is a polynomial-size object
 and unpseudoknottedness is decidable in polynomial time (Part II, Proposition II.6) — and by Theorem 1
 every function in #P is computable in polynomial time with the oracle `Z_x`.  (c) `dMFE ≤_T dPF`:
@@ -748,7 +775,11 @@ dMFE is in NP ⊆ P^{#P}, and P^{#P} ⊆ P^{Z_x} ⊆ P^{dPF_x} by Theorem 1 and 
 
 For every real `x > 0` the same holds, by Theorem 1′, with the oracles of F3 (approximate PF; rational
 thresholds for dPF), where "computing PF" in `PF ≤_T dPF` means approximating it to any polynomial
-number of bits (binary search) and then, through Theorem 1′ and (b), obtaining all level counts.  So
+number of bits (binary search on the interval `[1, N!·X^N]`, with a built-in rational `X ≥ max(1, x)`)
+and then, through Theorem 1′ and (b), obtaining all level counts.  For an `x` that is not computable the
+reductions depend on `x` only through finitely many built-in rational constants.  Reductions (b) and
+(c) are generic consequences of hardness: they would hold for any function in FP^{#P}, respectively any
+problem in P^{#P}, in place of #SSEL and dMFE.  So
 in (H1) the three magnification-based reductions can be replaced by magnification-free ones at
 **every** temperature `0 < T < ∞`.  These reductions are not instance-preserving: they query walled
 packing systems, not the input strands.

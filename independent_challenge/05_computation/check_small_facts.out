@@ -1,0 +1,19 @@
+OK   (F1) N = 2 polynomial [1, 1]
+OK   (F1) N = 3 polynomial [1, 2]
+OK   (F1) N = 4 polynomial [1, 3]
+OK   (F1) N = 5 polynomial [1, 4]
+OK   (F1) N = 6 polynomial [1, 5]
+OK   (F1) N = 7 polynomial [1, 6]
+OK   (F1) N = 8 polynomial [1, 7]
+OK   (F2) TCAAAA [1, 4] ATCG [1, 2, 1] values at x=2: 9 9
+OK   (F3) CCGG stacking polynomial [6, 1]
+OK   (F3) CCAGG stacking polynomial [6, 1]
+OK   (F3) CCAAAGG stacking polynomial [6, 1]
+OK   (F4) ACGTACGT structures: 49 formula: 49
+OK   (F4) AATTCCGG structures: 49 formula: 49
+OK   (F4) ATATGC structures: 14 formula: 14
+OK   (F4) CCCGGAAT structures: 39 formula: 39
+OK   (F4) TTTTAACG structures: 42 formula: 42
+OK   (F4) GATTACA structures: 26 formula: 26
+OK   (F5) closed form of Psi against the power series: 192 triples (a, r, N)
+ALL OK

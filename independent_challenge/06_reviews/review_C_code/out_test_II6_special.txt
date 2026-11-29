@@ -1,0 +1,21 @@
+special systems done: 29 systems, 18167 structures, 3 s
+
+=== test_II6 summary (mode special, seed 20261129, nrandom 600) ===
+II.2 checks                                   4060066
+II.3 connected checks                         9283
+II.3 two-nick faces                           1127772
+II.4 checks                                   661287
+structures                                    18167
+structures with >= 2 complexes                6503
+structures with an intra-strand pair          12961
+systems                                       29
+systems with 1 strands                        2
+systems with 2 strands                        4
+systems with 3 strands                        8
+systems with 4 strands                        7
+systems with 5 strands                        5
+systems with 6 strands                        3
+unpseudoknotted (bf)                          6869
+rejection branches of the algorithm: {'crossing_in_tested_order': 3576, 'not_cyclic': 7722}
+time 3 s
+RESULT: ALL AGREE

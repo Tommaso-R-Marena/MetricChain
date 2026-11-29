@@ -1,0 +1,159 @@
+\section{Scaling the lengths: exact packings dominate}\label{sec:domination}
+
+Throughout this section $x>0$ is fixed and
+\[
+V:=\frac{(1+\sqrt x)(2+\sqrt x)}{\sqrt x},\qquad\zeta:=\frac1{2(1+\sqrt x)^2},\qquad z_1:=\frac1{1+\sqrt x}.
+\]
+
+\subsection{A probabilistic form of \texorpdfstring{$\Psi_x$}{Psi}}
+For $z\in(0,1)$ let $\xi$ be a random variable with values in $\N$ and
+$\Pr_z(\xi=0)=1/\rho(z)$, $\Pr_z(\xi=l)=xz^{l}/\rho(z)$ for $l\ge1$, and let $S_a$ be the sum of $a$
+independent copies of $\xi$ ($S_0=0$). Then $[z^{n}]\rho(z)^a=\rho(z)^az^{-n}\Pr_z(S_a=n)$, and since
+$[z^{l}](1-z)^{-(2r+1)}=\binom{l+2r}{2r}$,
+\begin{equation}\label{eq:prob}
+\Psi_x(a,r;N)=\rho(z)^a\,z^{-N}\ \E_z\Bigl[z^{N-S_a}\tbinom{N-S_a+2r}{2r};\ S_a\le N\Bigr]\qquad(N\ge0).
+\end{equation}
+
+\begin{lemma}[moments]\label{lem:moments}
+\textup{(a)} $\E_z\xi=\mu(z):=\dfrac{xz}{(1-z)(1-z+xz)}$; $\mu$ is continuous on $(0,1)$, $\mu(z)\to0$
+as $z\to0$, and $\mu(z_1)=1$.
+\textup{(b)} $\E_z\xi^2\le V$ for $0<z\le z_1$.
+\textup{(c)} If $0<z\le z_1$ and $\mu(z)\ge\frac12$, then $z\ge\zeta$.
+\end{lemma}
+
+\begin{proof}
+$\rho(z)=(1-z+xz)/(1-z)$. (a) $\E_z\xi=(x/\rho)\sum_{l\ge1}lz^{l}=xz/(\rho(1-z)^2)$. At $z_1$:
+$1-z_1=\sqrt x/(1+\sqrt x)$ and $1-z_1+xz_1=\sqrt x$, so $\mu(z_1)=1$.
+(b) $\E_z\xi^2=(x/\rho)\sum_ll^2z^{l}=xz(1+z)/(\rho(1-z)^3)\le xz(1+z)/(1-z)^3$ because $\rho\ge1$; the
+bound increases with $z$ and at $z_1$ it equals
+$x\cdot\frac{1}{1+\sqrt x}\cdot\frac{2+\sqrt x}{1+\sqrt x}\cdot\frac{(1+\sqrt x)^3}{x^{3/2}}=V$.
+(c) $1-z+xz\ge1-z$, so $\frac12\le\mu(z)\le xz/(1-z)^2$, i.e.
+$z\ge(1-z)^2/(2x)\ge(1-z_1)^2/(2x)=\zeta$.
+\end{proof}
+
+\begin{lemma}[lower tail]\label{lem:lowertail}
+Let $v>0$, let $\xi_1,\dots,\xi_a\ge0$, $a\ge1$, be independent with $\E\xi_i^2\le v$ for all $i$, and
+let $S=\xi_1+\dots+\xi_a$. Then for $t>0$,
+$\Pr(S\le\E S-t)\le\exp\bigl(-t^2/(2av)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+For $u\ge0$, $e^{-u}\le1-u+u^2/2$. So for $\lambda\ge0$,
+$\E e^{-\lambda\xi_i}\le1-\lambda\E\xi_i+\lambda^2v/2\le\exp(-\lambda\E\xi_i+\lambda^2v/2)$, and by
+Markov's inequality
+$\Pr(S\le\E S-t)\le e^{\lambda(\E S-t)}\prod_i\E e^{-\lambda\xi_i}\le\exp(-\lambda t+a\lambda^2v/2)$.
+Take $\lambda=t/(av)$.
+\end{proof}
+
+\subsection{The domination lemma}\label{sec:setting}
+Let $m\ge1$, $k=3m$, and let $\sigma_1,\dots,\sigma_k$ and $B_0$ be positive integers with
+$\sum_i\sigma_i=mB_0$ and $B_0/4<\sigma_i<B_0/2$ for all $i$. For an integer $j\ge1$ put
+$w_i:=j\sigma_i$ and $B:=jB_0$; all $m$ bins have size $B$. For $\beta\colon[k]\to[m]$ let
+\[
+\omega(\beta):=\prod_{\ell=1}^{m}r_\ell!\;x^{2r_\ell}\;\Psi_x(W_\ell-2r_\ell,\ r_\ell;\ B-2r_\ell),
+\]
+so that $Q^{*}=\sum_\beta\omega(\beta)$ by Proposition~\ref{prop:soft}. Call $\beta$ \emph{exact} if
+$W_\ell(\beta)=B$ for every bin. An exact $\beta$ has $r_\ell=3$ for all $\ell$: a bin with $r\ge1$ items
+has $rB/4<W_\ell<rB/2$, so $W_\ell=B$ forces $2<r<4$. Hence every exact $\beta$ has the same weight
+\[
+\omega^{*}:=\bigl(6\,x^{6}\,\Psi_x(B-6,3;B-6)\bigr)^{m}.
+\]
+
+\begin{lemma}[domination]\label{lem:dominance}
+In this setting let $V'\ge V$ and $L'\ge\ln(1/\zeta)$ be real numbers, and assume
+\[
+j\ \ge\ 4\Lambda^2c_0^2m^2B_0+40\Lambda m^2,\qquad\Lambda:=8(B_0+1)V',\qquad c_0\ge12+4L'\sqrt{V'} .
+\]
+Then $\sum_{\beta\text{ not exact}}\omega(\beta)<\omega^{*}/2$.
+\end{lemma}
+
+\begin{proof}
+We write $V$ for $V'$ and $\zeta$ for $e^{-L'}$; all that is used of them is $\E_z\xi^2\le V$ for
+$0<z\le z_1$, the conclusion $z\ge\zeta$ of Lemma~\ref{lem:moments}(c), $0<\zeta\le1$,
+$\ln(1/\zeta)=L'$, and $V>5$ (indeed
+$(1+\sqrt x)(2+\sqrt x)/\sqrt x=2/\sqrt x+3+\sqrt x\ge3+2\sqrt2$).
+
+Put $N:=B-6$ and $\eta:=2\sqrt{V/N}$. From $j\ge4\Lambda^2c_0^2m^2B_0$, $\Lambda^2=64(B_0+1)^2V^2$,
+$c_0\ge12$ and $m,B_0\ge1$ we get $jB_0\ge16V(B_0+1)^2+6$, so $N\ge16V(B_0+1)^2$ and $N>4V$; hence
+\begin{equation}\label{eq:eta}
+\eta<1\qquad\text{and}\qquad\eta\le\frac1{2(B_0+1)} .
+\end{equation}
+By Lemma~\ref{lem:moments}(a) and the intermediate value theorem there is $z\in(0,z_1]$ with
+$\mu(z)=1-\eta$; fix it. As $\eta\le\frac12$, Lemma~\ref{lem:moments}(c) gives $z\ge\zeta$, and by
+Lemma~\ref{lem:moments}(b) the variance of $\xi$ under $\Pr_z$ is at most $V$.
+
+For $\beta\colon[k]\to[m]$ and a bin $\ell$ put $a_\ell:=W_\ell-2r_\ell\ge0$, $N_\ell:=B-2r_\ell$ and,
+when $N_\ell\ge0$,
+$E_\ell:=\E_z\bigl[z^{N_\ell-S_{a_\ell}}\binom{N_\ell-S_{a_\ell}+2r_\ell}{2r_\ell};\,S_{a_\ell}\le N_\ell\bigr]$.
+If some $N_\ell<0$ then $\omega(\beta)=0$ (under the hypothesis on $j$ this does not occur, since
+$B\ge j\ge40\Lambda m^2>6m$). Otherwise, by \eqref{eq:prob} and
+$\sum_\ell r_\ell=k$, $\sum_\ell W_\ell=mB$,
+\begin{equation}\label{eq:prefactor}
+\omega(\beta)=\Bigl(\prod_\ell r_\ell!\Bigr)\,x^{2k}\,\rho(z)^{mB-2k}\,z^{-(mB-2k)}\,\prod_\ell E_\ell ,
+\end{equation}
+in which the factor $x^{2k}\rho^{mB-2k}z^{-(mB-2k)}$ is the same for all $\beta$.
+
+\emph{Exact $\beta$.} Here $r_\ell=3$ and $a_\ell=N_\ell=N$. We have $\E_zS_N=(1-\eta)N$ and
+$\operatorname{Var}_zS_N\le NV$, so by Chebyshev's inequality
+$\Pr_z\bigl(|S_N-(1-\eta)N|\le\eta N\bigr)\ge1-NV/(\eta N)^2=\tfrac34$. On this event $S_N\le N$ and
+$N-S_N\le2\eta N=4\sqrt{VN}$; the binomial coefficient is at least $1$ and $\zeta\le z<1$. Therefore
+\begin{equation}\label{eq:exactbin}
+E_\ell\ \ge\ \tfrac34\,\zeta^{4\sqrt{VN}}\qquad\text{for every bin of an exact }\beta .
+\end{equation}
+
+\emph{Non-exact $\beta$ with all $N_\ell\ge0$.} Since $\sum_\ell(W_\ell-B)=0$ and not all terms vanish,
+some bin $c$ has $d:=W_c-B>0$; $d$ is a multiple of $j$, so $d\ge j$. For this bin $a_c=N_c+d\ge1$,
+$\E_zS_{a_c}=(1-\eta)a_c$, and the event $S_{a_c}\le N_c$ is the event $S_{a_c}\le\E_zS_{a_c}-t$ with
+$t=(1-\eta)a_c-N_c=d-\eta a_c$. Now $a_c\le W_c=B+d$ and, by \eqref{eq:eta},
+$\eta(B+d)\le(B+d)/(2(B_0+1))\le d/2$, the last step because $B=jB_0\le dB_0$. So $t\ge d/2>0$, and
+Lemma~\ref{lem:lowertail} gives
+\[
+\Pr_z(S_{a_c}\le N_c)\le\exp\Bigl(-\frac{d^2}{8(B+d)V}\Bigr)\le\exp\Bigl(-\frac{j}{8(B_0+1)V}\Bigr)=e^{-j/\Lambda},
+\]
+because $d^2/(B+d)$ increases with $d$ and equals $j/(B_0+1)$ at $d=j$. In every bin with $r_\ell\ge1$
+we have $0<z<1$ and $N_\ell-S_{a_\ell}\ge0$ on the event, so
+$E_\ell\le\binom{B}{2r_\ell}\Pr_z(S_{a_\ell}\le N_\ell)\le B^{2r_\ell}\Pr_z(S_{a_\ell}\le N_\ell)$; in a
+bin with $r_\ell=0$, $E_\ell=z^{B}\le1$. Hence
+\begin{equation}\label{eq:nonexact}
+\prod_\ell E_\ell\ \le\ B^{2k}\,e^{-j/\Lambda}\qquad\text{for every non-exact }\beta .
+\end{equation}
+
+\emph{Comparison.} By \eqref{eq:prefactor}--\eqref{eq:nonexact} and $\prod_\ell r_\ell!\le k!$, for
+every non-exact $\beta$
+\[
+\frac{\omega(\beta)}{\omega^{*}}\ \le\ \frac{k!}{6^{m}}\;B^{2k}\,e^{-j/\Lambda}\,
+\bigl(\tfrac43\bigr)^{m}\,\zeta^{-4m\sqrt{VN}} .
+\]
+There are at most $m^{k}$ maps $\beta$. With $k=3m$, $k!\le(3m)^{3m}$, $N\le B=jB_0$, $\ln y\le2\sqrt y$
+for $y>0$, $\ln m\le m$ and $\ln(3m)\le3m$:
+\begin{align*}
+\ln\sum_{\beta\text{ not exact}}\frac{\omega(\beta)}{\omega^{*}}
+&\le3m\ln m+3m\ln(3m)+6m\ln(jB_0)+m\ln\tfrac43+4m\ln(1/\zeta)\sqrt{VjB_0}-\frac j\Lambda\\
+&\le18m^2+m+\bigl(12+4\ln(1/\zeta)\sqrt V\bigr)\,m\sqrt{jB_0}-\frac j\Lambda\\
+&\le18m^2+m+c_0\,m\sqrt{jB_0}-\frac j\Lambda .
+\end{align*}
+From $j\ge4\Lambda^2c_0^2m^2B_0$ we get $c_0m\sqrt{jB_0}\le j/(2\Lambda)$, and from $j\ge40\Lambda m^2$ we
+get $18m^2+m+1\le20m^2\le j/(2\Lambda)$. So the logarithm is at most $-1<\ln\frac12$.
+\end{proof}
+
+\begin{remark}
+The mechanism is this. At a fixed $x$, an item of length $w$ bound to a stretch of the template of
+length $L\ne w$ keeps only a fraction $e^{-\Theta((w-L)^2/w)}$ of its internal pairings. Scaling all
+lengths by $j$ makes every assignment that is not exact pay $e^{-\Theta(j)}$ in an overfull bin, while
+the loss of an exact assignment against the common prefactor is only $e^{-O(m\sqrt{j})}$. This is the
+role played in~\cite{DSW25} by multiplying the energy by a large factor. The lemma is stated with upper
+bounds $V'$, $L'$ so that an algorithm working with rational numbers can compute a valid $j$.
+\end{remark}
+
+\begin{remark}[numerical evidence and its limits]\label{rem:numerics}
+The threshold of Lemma~\ref{lem:dominance} is at least $10^{10}$ for the smallest instances and about
+$10^{21}$ or more for the instances produced by Lemma~\ref{lem:matching}, so the conclusion of the lemma
+cannot be observed in its own range. Exact computations of the ratio
+$R(j)=\sum_{\beta\text{ not exact}}\omega(\beta)/\omega^{*}$ over all maps $\beta$, for nine small
+instances of the setting and $j\le6000$ (carried out by one of the AI referees, see
+Section~\ref{sec:verification}), show that $R(j)$ first increases, to about $e^{20}$ for $m=5$, then
+decays like $\exp(-j\sqrt x/(2B_0))$, and falls below $\frac12$ at a value of $j$ between $1$ and about
+$4500$, depending on $x$, $m$ and $B_0$. So our threshold is wasteful by many orders of magnitude, but
+a scaling factor that grows with the instance is necessary. The waste comes mainly from avoiding a
+local limit theorem in \eqref{eq:exactbin}.
+\end{remark}

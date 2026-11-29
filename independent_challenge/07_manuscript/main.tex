@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\nA}{\mathtt{A}}
+\newcommand{\nC}{\mathtt{C}}
+\newcommand{\nG}{\mathtt{G}}
+\newcommand{\nT}{\mathtt{T}}
+\newcommand{\sys}{\mathfrak{s}}
+\newcommand{\Wsys}{\mathcal{W}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\Core}{\mathrm{Core}}
+\newcommand{\PF}{\mathrm{PF}}
+\newcommand{\MFE}{\mathrm{MFE}}
+\newcommand{\dMFE}{\mathrm{dMFE}}
+\newcommand{\dPF}{\mathrm{dPF}}
+\newcommand{\SSEL}{\#\mathrm{SSEL}}
+\newcommand{\pmatch}{\mathrm{pm}}
+\newcommand{\sharpP}{\#\mathrm{P}}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\Ptime}{\mathrm{P}}
+\newcommand{\ff}[2]{[#1]_{#2}}
+\newcommand{\eG}{e_{\nG}}
+\newcommand{\eT}{e_{\nT}}
+
+\title{The partition function of many interacting nucleic-acid strands\\ is \#P-hard at every fixed temperature\\[4pt]
+\large and how far energy magnification can be removed from the\\ reductions of Ducloz, Shalaby and Woods}
+\author{Prepared by an AI research agent for the MetricChain programme\thanks{Draft of 29 November 2026.
+All mathematics in this manuscript was produced and checked by AI systems; \textbf{no human has verified it}.
+Section~\ref{sec:verification} states exactly what was machine-checked, what was tested by exhaustive
+computation, and what rests on written proofs refereed only by AI systems.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ducloz, Shalaby and Woods (DNA~31, 2025) proved that computing the partition function of a multiset of
+nucleic-acid strands is \#P-hard in the base-pair matching model, by a reduction that queries the
+partition function at polynomially many temperatures (``energy magnification''), and asked whether the
+reductions that use magnification can be replaced by reductions that do not.
+
+We prove that for every fixed Boltzmann factor $x>0$ the partition function $\sum_S x^{|S|}$ over the
+unpseudoknotted secondary structures $S$ of a multiset of strands is \#P-hard; for $x=1$ this says that
+counting these structures is \#P-complete. Consequently, in this setting, every magnification-based
+reduction between the five thermodynamic problems of Ducloz--Shalaby--Woods can be replaced by a
+reduction that works at a single temperature. The proof reduces the counting of perfect matchings of
+bipartite graphs to partition functions of \emph{walled packing systems}: a template
+$\nA^{B}\nG\nA^{B}\nG\cdots\nG\nA^{B}$, homopolymers $\nT^{w}$, and single nucleotides. It has three
+ingredients: single-nucleotide \emph{probe} strands, whose number is varied in order to isolate the
+structures without exposed unpaired sites (an adaptation of Valiant's pendant-vertex interpolation); a
+closed formula for the resulting sum over all ``soft'' packings; and a large-deviation estimate showing
+that, after all lengths are multiplied by a polynomially large factor, the exact packings dominate at any
+fixed temperature (a blow-up argument in which entropy plays the role of the scaled energy).
+
+For the second hard setting of Ducloz--Shalaby--Woods (one strand, pseudoknots allowed, base-pair stacking
+model) we only obtain partial results. Applying a recent decoding technique of Reinhart and De les Coves,
+magnification-free reductions exist whenever the Boltzmann factor has a polynomial transcendence measure;
+this includes $e^{q}$ for rational $q\neq0$ and Lebesgue-almost every real number. On the other hand we
+show that for every algebraic Boltzmann factor there are energy models for which no magnification-free
+reduction exists unless $\sharpP\subseteq\FP$, so no model-independent strategy can work. The stacking
+model at algebraic Boltzmann factors remains open, and with it the original question in full generality.
+\end{abstract}
+
+\input{sec1_intro}
+\input{sec2_model}
+\input{sec3_walled}
+\input{sec4_soft}
+\input{sec5_domination}
+\input{sec6_matching}
+\input{sec7_proofs}
+\input{sec8_variants}
+\input{sec9_arithmetic}
+\input{sec10_status}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BBWP24} K.~Boehmer, S.~J.~Berkemer, S.~Will, Y.~Ponty.
+RNA triplet repeats: improved algorithms for structure prediction and interactions.
+\emph{WABI 2024}, LIPIcs~312, 18:1--18:23, 2024.
+
+\bibitem{Bosboom20} J.~Bosboom, E.~D.~Demaine, M.~L.~Demaine, A.~Hesterberg, R.~Kimball, J.~Kopinsky.
+Path puzzles: discrete tomography with a path constraint is hard.
+\emph{Graphs and Combinatorics} 36 (2020). arXiv:1803.01176.
+
+\bibitem{Cijsouw74} P.~L.~Cijsouw.
+Transcendence measures of exponentials and logarithms of algebraic numbers.
+\emph{Compositio Mathematica} 28 (1974), 163--178.
+
+\bibitem{CHT21} A.~Condon, M.~Hajiaghayi, C.~Thachuk.
+Predicting minimum free energy structures of multi-stranded nucleic acid complexes is APX-hard.
+\emph{DNA~27}, LIPIcs~205, 9:1--9:21, 2021.
+
+\bibitem{Curticapean16} R.~Curticapean.
+Counting matchings with $k$ unmatched vertices in planar graphs.
+\emph{ESA 2016}, LIPIcs~57. arXiv:1607.08192.
+
+\bibitem{Demaine24} E.~D.~Demaine, T.~Gomez, E.~Grizzell, M.~Hecher, J.~Lynch, R.~Schweller, A.~Shalaby, D.~Woods.
+Domain-based nucleic-acid minimum free energy: algorithmic hardness and parameterized bounds.
+\emph{DNA~30}, LIPIcs~314, 2:1--2:24, 2024.
+
+\bibitem{Dirks07} R.~M.~Dirks, J.~S.~Bois, J.~M.~Schaeffer, E.~Winfree, N.~A.~Pierce.
+Thermodynamic analysis of interacting nucleic acid strands.
+\emph{SIAM Review} 49 (2007), 65--88.
+
+\bibitem{DSW25} G.~Ducloz, A.~Shalaby, D.~Woods.
+Algorithmic hardness of the partition function for nucleic acid strands.
+\emph{DNA~31}, LIPIcs~347, 1:1--1:23, 2025. arXiv:2506.19756.
+
+\bibitem{GJ79} M.~R.~Garey, D.~S.~Johnson.
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}. Freeman, 1979.
+
+\bibitem{GoldbergJerrum08} L.~A.~Goldberg, M.~Jerrum.
+Inapproximability of the Tutte polynomial.
+\emph{Information and Computation} 206 (2008), 908--929. arXiv:cs/0605140.
+
+\bibitem{JVW90} F.~Jaeger, D.~L.~Vertigan, D.~J.~A.~Welsh.
+On the computational complexity of the Jones and Tutte polynomials.
+\emph{Math.\ Proc.\ Cambridge Philos.\ Soc.} 108 (1990), 35--53.
+
+\bibitem{Jerrum87} M.~Jerrum.
+Two-dimensional monomer-dimer systems are computationally intractable.
+\emph{J.\ Statist.\ Phys.} 48 (1987), 121--134.
+
+\bibitem{JerrumBook} M.~Jerrum.
+\emph{Counting, Sampling and Integrating: Algorithms and Complexity}.
+Lectures in Mathematics, ETH Z\"urich. Birkh\"auser, 2003.
+
+\bibitem{LLL82} A.~K.~Lenstra, H.~W.~Lenstra, L.~Lov\'asz.
+Factoring polynomials with rational coefficients.
+\emph{Math.\ Ann.} 261 (1982), 515--534.
+
+\bibitem{Lyngso04} R.~B.~Lyngs{\o}.
+Complexity of pseudoknot prediction in simple models.
+\emph{ICALP 2004}, LNCS~3142, 919--931.
+
+\bibitem{Manuch11} J.~Ma\v{n}uch, C.~Thachuk, L.~Stacho, A.~Condon.
+NP-completeness of the energy barrier problem without pseudoknots and temporary arcs.
+\emph{Natural Computing} 10 (2011).
+
+\bibitem{RD26} T.~Reinhart, G.~De les Coves.
+Going deep, reaching further: what can Boltzmann machines efficiently represent?
+arXiv:2610.39731, 2026.
+
+\bibitem{SW25} A.~Shalaby, D.~Woods.
+An efficient algorithm to compute the minimum free energy of interacting nucleic acid strands.
+\emph{ICALP 2025}, LIPIcs~334. arXiv:2407.09676.
+
+\bibitem{SW26} A.~Shalaby, D.~Woods.
+One partition function call to rule them all: efficiently computing the equilibrium energy landscape of
+multiple nucleic acid strands. arXiv:2611.27945, 2026.
+
+\bibitem{SinclairNotes} A.~Sinclair.
+Partition functions: algorithms and complexity. Lecture notes, UC Berkeley (CS294), note~2.
+
+\bibitem{Valiant79perm} L.~G.~Valiant.
+The complexity of computing the permanent.
+\emph{Theoret.\ Comput.\ Sci.} 8 (1979), 189--201.
+
+\bibitem{Valiant79enum} L.~G.~Valiant.
+The complexity of enumeration and reliability problems.
+\emph{SIAM J.\ Comput.} 8 (1979), 410--421.
+
+\end{thebibliography}
+
+\input{appendix_recognition}
+\end{document}

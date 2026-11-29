@@ -1,0 +1,38 @@
+  [10 systems, 5 s]
+  [20 systems, 8 s]
+  [30 systems, 10 s]
+  [40 systems, 11 s]
+  [50 systems, 12 s]
+  [60 systems, 12 s]
+  [70 systems, 13 s]
+  [80 systems, 14 s]
+  [90 systems, 15 s]
+  [100 systems, 16 s]
+  [110 systems, 18 s]
+  [120 systems, 20 s]
+  [130 systems, 21 s]
+  [140 systems, 21 s]
+  [150 systems, 22 s]
+  [160 systems, 24 s]
+  [170 systems, 25 s]
+  [180 systems, 26 s]
+  [190 systems, 27 s]
+  [200 systems, 28 s]
+  [210 systems, 30 s]
+  [220 systems, 31 s]
+
+=== test_II5 summary (seed 5, 25 fixed + 200 random systems) ===
+II.5 identities checked                       5400
+II.5a FAIL                                    0
+II.5a checks                                  19018
+II.5a hidden unpaired bases seen              3640
+II.5a structures                              4651
+II.5b checks                                  66216
+II.7 checks                                   1030
+II.8 checks                                   632
+II.8 derivative checks                        179
+Remark (1) identities checked                 1350
+Remark (3) checks                             18200
+systems                                       225
+time 31 s
+RESULT: ALL AGREE

@@ -1,0 +1,34 @@
+  [100 random systems, 1 s, 18142 structures]
+  [200 random systems, 2 s, 29737 structures]
+  [300 random systems, 3 s, 42731 structures]
+  [400 random systems, 3 s, 54145 structures]
+  [500 random systems, 4 s, 61985 structures]
+  [600 random systems, 5 s, 77257 structures]
+  [700 random systems, 6 s, 91012 structures]
+  [800 random systems, 7 s, 106895 structures]
+  [900 random systems, 8 s, 119537 structures]
+  [1000 random systems, 8 s, 134645 structures]
+  [1100 random systems, 9 s, 154738 structures]
+  [1200 random systems, 10 s, 172971 structures]
+  [1300 random systems, 11 s, 185353 structures]
+  [1400 random systems, 11 s, 202344 structures]
+  [1500 random systems, 12 s, 217992 structures]
+
+=== test_II6 summary (mode random, seed 20261129, nrandom 1500) ===
+II.2 checks                                   7043563
+II.3 connected checks                         24830
+II.3 two-nick faces                           912044
+II.4 checks                                   848368
+structures                                    217992
+structures with >= 2 complexes                156643
+structures with an intra-strand pair          123800
+systems                                       1500
+systems with 2 strands                        301
+systems with 3 strands                        308
+systems with 4 strands                        297
+systems with 5 strands                        295
+systems with 6 strands                        299
+unpseudoknotted (bf)                          148564
+rejection branches of the algorithm: {'not_cyclic': 50766, 'crossing_in_tested_order': 18662}
+time 12 s
+RESULT: ALL AGREE

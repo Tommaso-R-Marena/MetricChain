@@ -1,0 +1,189 @@
+\section{The arithmetic of the Boltzmann factor}\label{sec:arithmetic}
+
+This section concerns arbitrary energy models and, in particular, the second hard setting
+of~\cite{DSW25}. \textbf{The positive result, Theorem~\ref{thm:decode}, is an application of a published
+technique}: that one sufficiently precise value of a partition function at inverse temperature~$1$
+determines all level degeneracies in polynomial time, by Cijsouw's transcendence measure for $e$ and the
+LLL algorithm, is Lemma~42 of Reinhart and De les Coves~\cite{RD26}, proved there for an Ising model.
+We state it for general integer level sets and general Boltzmann factors and draw the consequences for
+the question of~\cite{DSW25}.
+
+\subsection{Setting}
+An \emph{integer-level model}, in a fixed setting, is given by an energy quantum $\delta>0$ and a map
+$S\mapsto\varepsilon(S)\in\Z$ on the structures of each input $\sys$, with
+$\Delta G(S)=-\delta\,\varepsilon(S)$ independent of the temperature, such that for inputs with $n$ bases
+$|\varepsilon(S)|\le K(n)$ and the number of structures is at most $2^{h(n)}$, for polynomials $K,h$.
+With $\theta:=e^{\delta/k_BT}$,
+\[
+\PF(\sys,T)=\sum_{k=-K}^{K}N_k\theta^{k},\qquad N_k:=\#\{S:\varepsilon(S)=k\}\in[0,2^{h}],
+\]
+$\SSEL(\sys,-\delta k)=N_k$ and $\MFE(\sys)=-\delta\max\{k:N_k>0\}$. BPM ($\varepsilon=|S|$) and BPS
+($\varepsilon$ = number of stackings) are of this kind with $\delta=1$, $K=n/2$, $h=n\log_2n$, in every
+setting.
+
+\begin{definition}
+A real $\theta>0$ satisfies \textup{(TM)} if there is a constant $C\ge1$ such that
+$|P(\theta)|\ge\exp\bigl(-C\,d^2(d+\ln H)\bigr)$ for every non-constant $P\in\Z[X]$ of degree at most
+$d\ge1$ with coefficients of absolute value at most $H\ge1$. It satisfies \textup{(TM$^+$)} if moreover
+rational approximations of $\theta$ to within $2^{-p}$ are computable in time polynomial in $p$.
+\end{definition}
+
+No algebraic $\theta$ satisfies (TM). By a theorem of Cijsouw~\cite[Theorem~1]{Cijsouw74}, for every
+algebraic $\alpha\ne0$ there is an effectively computable $C_4(\alpha)>0$ such that
+$\exp\{-C_4N^2(N+\log H)\}$ is a transcendence measure of $e^{\alpha}$. Hence (TM$^+$) holds for
+$\theta=e^{\delta/k_BT}$ whenever $\delta/k_BT$ is a non-zero real algebraic number, in particular
+whenever it is rational.
+
+\begin{lemma}\label{lem:metric}
+The set of real $\theta>0$ that do not satisfy \textup{(TM)} has Lebesgue measure zero.
+\end{lemma}
+
+\begin{proof}
+This is the first step of the metric theory of Mahler's classification. For non-constant $P\in\Z[X]$ let
+$d(P)$ be its degree, $H(P)$ the largest absolute value of its coefficients, and
+$\epsilon_C(P):=\exp(-C\,d(P)^2(d(P)+\ln H(P)))$. If $|P(\theta)|\ge\epsilon_C(P)$ for all non-constant
+$P$, then (TM) holds for $\theta$ with the constant $C$. If $P$ has degree $d$, leading coefficient
+$a_d$ and roots $\alpha_1,\dots,\alpha_d$, and $|P(\theta)|<\epsilon\le1$ for a real $\theta$, then
+$\prod_i|\theta-\alpha_i|<\epsilon/|a_d|\le\epsilon$, so $|\theta-\operatorname{Re}\alpha_i|<\epsilon^{1/d}$
+for some $i$; thus $\{\theta\in\R:|P(\theta)|<\epsilon\}$ has measure at most $2d\,\epsilon^{1/d}$, and
+$\epsilon_C(P)^{1/d}=e^{-Cd^2}H(P)^{-Cd}$. There are at most $(3H)^{d+1}$ polynomials with $d(P)=d$,
+$H(P)=H$. So for $C\ge4$ the set $E_C$ of real $\theta$ with $|P(\theta)|<\epsilon_C(P)$ for some $P$
+satisfies
+\[
+|E_C|\le\sum_{d\ge1}\sum_{H\ge1}(3H)^{d+1}\,2d\,e^{-Cd^2}H^{-Cd}
+\le\sum_{d\ge1}4d\,3^{d+1}e^{-Cd}\le144\,e^{-C},
+\]
+using $d+1-Cd\le-2$ and $\sum_HH^{-2}<2$. The sets $E_C$ decrease with $C$, and every $\theta$ that fails
+(TM) lies in all of them.
+\end{proof}
+
+\subsection{Decoding one value}
+
+\begin{theorem}[after {\cite[Lemma~42]{RD26}}]\label{thm:decode}
+Let $\theta$ satisfy \textup{(TM)}. There are polynomials $p^{*}(K,h)$, $p^{**}(K,h)$ and a
+polynomial-time algorithm that, given integers $K,h\ge1$, a rational $\tilde\theta$ with
+$|\tilde\theta-\theta|\le2^{-p^{**}}$ and a rational $z$ with
+$\bigl|z-\sum_{k=-K}^{K}N_k\theta^{k}\bigr|\le2^{-p^{*}}$ for some integers $0\le N_k\le2^{h}$, outputs
+$(N_{-K},\dots,N_K)$.
+\end{theorem}
+
+\begin{proof}
+Put $D:=2K$, $a^{*}_l:=N_{l-K}$ for $0\le l\le D$, and $F(a):=\sum_{l=0}^{D}a_l\theta^{l-K}$; the number
+approximated by $z$ is $F(a^{*})$. Let
+\begin{gather*}
+M:=D+2,\qquad G:=2(D+1)2^{h}+3,\qquad \mathit{Bd}:=2^{(M-1)/2}G,\\
+H^{*}:=\mathit{Bd}\,(2^{h}+1),\qquad \Phi:=e^{-CD^2(D+\ln H^{*})},
+\end{gather*}
+let $A$ be an integer with $A\ge(D+5)\,\mathit{Bd}\,\theta^{K}/\Phi$ and $p^{*}:=\lceil\log_2A\rceil$;
+$\log_2A$ can be taken polynomial in $K,h$. From $\tilde\theta$ (with $p^{**}$ a suitable polynomial)
+compute integers $q_l$ with $|q_l-A\theta^{l-K}|\le1$, and $q_z$ with $|q_z-Az|\le1$. Let
+$\Lambda\subset\Z^{D+3}$ be the lattice spanned by the rows $(e_l,0,q_l)$, $0\le l\le D$, and
+$(0,\dots,0,1,q_z)$; its vectors are $v(a,y)=(a,y,Q(a,y))$ with $a\in\Z^{D+1}$, $y\in\Z$ and
+\[
+Q(a,y)=\sum_la_lq_l+yq_z=A\bigl(F(a)+yz\bigr)+\rho(a,y),\qquad|\rho(a,y)|\le\|a\|_1+|y| .
+\]
+For $v(a^{*},-1)$ we have $|Q|\le A\,|F(a^{*})-z|+\|a^{*}\|_1+1\le(D+1)2^{h}+2$, so
+$\lambda_1(\Lambda)\le\|v(a^{*},-1)\|_2\le G$. The LLL algorithm~\cite{LLL82} returns a non-zero
+$v=v(a,y)\in\Lambda$ with $\|v\|_2\le2^{(M-1)/2}\lambda_1(\Lambda)\le\mathit{Bd}$; hence
+$|a_l|,|y|,|Q(a,y)|\le\mathit{Bd}$.
+
+Suppose $b:=a+ya^{*}\ne0$. Then $P(X):=\sum_lb_lX^{l}$ is a non-zero integer polynomial of degree at most
+$D$ with coefficients bounded by $H^{*}$, so $|P(\theta)|\ge\Phi$ (by (TM), or trivially if $P$ is
+constant). Since $F(a)+yF(a^{*})=\theta^{-K}P(\theta)$,
+\[
+|Q(a,y)|\ \ge\ A\,\theta^{-K}\Phi-A\,|y|\,|F(a^{*})-z|-\|a\|_1-|y|
+\ \ge\ (D+5)\mathit{Bd}-\mathit{Bd}-(D+2)\mathit{Bd}=2\,\mathit{Bd},
+\]
+a contradiction. So $a=-ya^{*}$; and $y\ne0$, since otherwise $v=0$. The algorithm outputs $-a/y$.
+\end{proof}
+
+\begin{corollary}\label{cor:tm}
+Let $M$ be an integer-level model with quantum $\delta$ and let $\theta=e^{\delta/k_BT}$ satisfy
+\textup{(TM$^{+}$)}. Then, with all oracle calls at the temperature $T$, for the unmagnified model, and
+on the input itself:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em,itemsep=1pt]
+\item $\SSEL\le\PF$ with one call to an oracle that returns $\PF$ with $p^{*}(K(n),h(n))$ bits after the
+binary point;
+\item $\dMFE\le\dPF$ and $\PF\le\dPF$ (in the sense of returning all $N_k$): a binary search with the
+oracle ``$\PF\ge k$?'' on rational thresholds yields such an approximation; then decode.
+\end{enumerate}
+If $\theta$ satisfies only \textup{(TM)}, the same holds for BPM and BPS with one additional oracle call
+on a fixed instance from which $\theta$ is read off: $\PF(\nA,\nT)=1+\theta$ for BPM with several
+strands, and $\PF(\mathtt{CCGG})=6+\theta$ for BPS with one strand and pseudoknots.
+Consequently, for every $\theta$ with \textup{(TM)}, approximating the BPS partition function of one
+strand with pseudoknots to polynomially many bits is \#P-hard.
+\end{corollary}
+
+\begin{proof}
+(i), (ii) are Theorem~\ref{thm:decode}. For $\mathtt{CCGG}$: the structures are the empty one, four with
+one pair, and two with two pairs, of which $\{(1,4),(2,3)\}$ has one stacking. The hardness statement
+follows from the \#P-completeness of counting the structures with a given number of
+stackings~\cite[Theorem~32]{DSW25}.
+\end{proof}
+
+By Lemma~\ref{lem:metric} and Cijsouw's theorem, Corollary~\ref{cor:tm} applies at every temperature
+with $1/k_BT$ algebraic and at Lebesgue-almost every temperature. For a generic $\theta$ it is an
+existence statement: the constant $C$ is built into the reduction and we cannot name it. The decoding
+is a statement about information, not a practical procedure: it is a lattice reduction in dimension
+$\Theta(n)$ on numbers with $\Theta(n^3\log n)$ bits.
+
+\subsection{Algebraic Boltzmann factors: no model-independent strategy}
+
+If $\theta$ is algebraic, a single value does not determine the level counts. For instance at
+$\theta=2$, in the convention of~\cite{DSW25} where adjacent bases may pair, the single strands
+$\mathtt{TCAAAA}$ and $\mathtt{ATCG}$ have the BPM partition polynomials $1+4x$ and $1+2x+x^2$, with the
+same value~$9$. A reduction may of course query other inputs. The next theorem shows that for general
+energy models this does not help.
+
+\begin{theorem}[obstruction]\label{thm:obstruction}
+Let $\theta>0$ be a real algebraic number. There is an energy model $M_\theta$ in the sense
+of~\cite[Definition~6]{DSW25} --- single strands, all unpseudoknotted structures,
+$\Delta G(S)=-\delta\,\varepsilon(S)$ with $\varepsilon(S)\in\Z$ bounded and computable in polynomial
+time, temperature independent --- such that at the temperature with $e^{\delta/k_BT}=\theta$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.5em,itemsep=1pt]
+\item $\sys\mapsto\PF(\sys,T,M_\theta)$ is computable in polynomial time, exactly as an element of
+$\Q(\theta)$;
+\item $\SSEL(\cdot,T,M_\theta)$ is \#P-hard;
+\item $\dMFE(\cdot,T,M_\theta)$ is NP-hard.
+\end{enumerate}
+Consequently there is no polynomial-time Turing reduction from $\SSEL$ to $\PF$ for $M_\theta$ at this
+temperature unless $\sharpP\subseteq\FP$. For $\theta\ne1$ the magnified reductions of~\cite{DSW25} do
+exist for $M_\theta$.
+\end{theorem}
+
+\begin{proof}
+Let $p\in\Z[X]$ be the minimal polynomial of $\theta$ and $q:=(X-1)p$; so $q\neq0$ and
+$q(\theta)=q(1)=0$. Write $q=q^{+}-q^{-}$ with $q^{\pm}\in\N[X]$ of disjoint supports. Then
+$q^{+}(\theta)=q^{-}(\theta)$ and $q^{+}(1)=q^{-}(1)=:\kappa\ge1$; the degree $e^{*}$ of $q$ lies in
+exactly one of the supports, say that of $q^{+}$. List the exponents of $q^{+}$, each as often as its
+coefficient, as $e^{+}_0,\dots,e^{+}_{\kappa-1}$, and those of $q^{-}$ as $e^{-}_0,\dots,e^{-}_{\kappa-1}$.
+Let $\varrho:=\lceil\log_2\kappa\rceil$.
+
+Call a strand \emph{well-formed} if it is $u\,(\mathtt{GAC})^{t}$, where $u\in\{\nA,\nT\}^{*}$ encodes a
+Boolean formula $\varphi$ in conjunctive normal form with $n$ variables and $t=n+\varrho$. Let $d_i$ be
+the pair formed by the $\nG$ and the $\nC$ of the $i$-th block. Every subset $S$ of $\{d_1,\dots,d_t\}$
+is an unpseudoknotted structure; for such $S$ let $a_i:=[d_i\in S]$ for $i\le n$ and
+$\iota:=\sum_{i=1}^{\varrho}[d_{n+i}\in S]2^{i-1}$, and put $\varepsilon(S):=e^{+}_\iota$ if $\iota<\kappa$
+and $\varphi(a)$ is true, $\varepsilon(S):=e^{-}_\iota$ if $\iota<\kappa$ and $\varphi(a)$ is false, and
+$\varepsilon(S):=-1$ if $\iota\ge\kappa$. For every other structure of a well-formed strand
+$\varepsilon(S):=-1$, and for every structure of any other strand $\varepsilon(S):=0$.
+
+The number $|\Om|$ of unpseudoknotted structures of a single strand is computable in polynomial time by
+dynamic programming. For a strand that is not well-formed, $\PF=|\Om|$. For a well-formed strand,
+\[
+\PF=\sum_{a\in\{0,1\}^{n}}\bigl([\varphi(a)]\,q^{+}(\theta)+[\neg\varphi(a)]\,q^{-}(\theta)\bigr)
++\bigl(|\Om|-2^{n}\kappa\bigr)\theta^{-1}=2^{n}q^{+}(\theta)+\bigl(|\Om|-2^{n}\kappa\bigr)\theta^{-1},
+\]
+because $q^{+}(\theta)=q^{-}(\theta)$; this proves (1). The number of structures with
+$\varepsilon(S)=e^{*}$ is $c\cdot\#\mathrm{SAT}(\varphi)$, with $c\ge1$ the leading coefficient of
+$q^{+}$, and $\max_S\varepsilon(S)=e^{*}$ if and only if $\varphi$ is satisfiable; this proves (2) and
+(3). Finally, if $\theta\ne1$ there is $j\ge2$ with $q(\theta^{j})\ne0$, and the same computation at the
+magnification $j$ gives a value that is an affine function of $\#\mathrm{SAT}(\varphi)$ with the non-zero
+slope $q^{+}(\theta^{j})-q^{-}(\theta^{j})$.
+\end{proof}
+
+The model $M_\theta$ is contrived. Its only purpose is to show that an answer to the question of
+\cite{DSW25} that is to hold ``for any energy model'', as their magnified reductions do, must depend on
+the arithmetic of the Boltzmann factor; it says nothing about BPM, BPS or the nearest-neighbour model
+at algebraic $\theta$. For BPM, Theorem~\ref{thm:main} shows that the structure of the model can be used
+instead.

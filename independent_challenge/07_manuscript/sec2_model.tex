@@ -1,0 +1,65 @@
+\section{Model, crossings and walls}\label{sec:model}
+
+\subsection{Systems and structures}
+We follow~\cite[Definitions~4, 5, 8]{DSW25}. A \emph{system} is a finite sequence
+$\sys=(s_1,\dots,s_c)$ of non-empty words over $\{\nA,\nC,\nG,\nT\}$, the \emph{strands}; strands are
+distinguishable (a strand is identified by its index). The \emph{bases} are the pairs $(t,i)$ with
+$1\le t\le c$ and $1\le i\le|s_t|$, and the \emph{letter} of $(t,i)$ is the $i$-th letter of $s_t$. Two
+bases are \emph{complementary} if their letters are $\{\nA,\nT\}$ or $\{\nC,\nG\}$. A \emph{structure}
+is a set $S$ of unordered pairs of complementary bases such that every base lies in at most one pair.
+
+For a linear order $\pi=(t_1,\dots,t_c)$ of the strand indices let
+$\pos_\pi(t_a,i)=|s_{t_1}|+\dots+|s_{t_{a-1}}|+i$ be the position of the base when the strands are
+written in a row in the order $\pi$. Two distinct pairs of $S$ \emph{cross in $\pi$} if their four
+positions $p_1<p_2<p_3<p_4$ are paired as $\{p_1,p_3\},\{p_2,p_4\}$. $S$ is
+\emph{$\pi$-non-crossing} if no two of its pairs cross in $\pi$, and \emph{unpseudoknotted} if it is
+$\pi$-non-crossing for at least one $\pi$. We write $\Om(\sys)$ for the set of unpseudoknotted
+structures of $\sys$ and, for real $x>0$,
+\[
+Z_x(\sys)=\sum_{S\in\Om(\sys)}x^{|S|}.
+\]
+In the BPM model $\Delta G(S)=-|S|$, so $Z_x(\sys)=\PF(\sys,T,\mathrm{BPM})$ for $x=e^{1/k_BT}$.
+Conventions differ on whether adjacent bases of one strand may pair; no strand of the systems used below
+contains two complementary letters, so this plays no role.
+
+Notation: $\N=\{0,1,2,\dots\}$; $[k]=\{1,\dots,k\}$; $\binom ni=0$ unless $0\le i\le n$;
+$\ff ai=a(a-1)\cdots(a-i+1)$ is the falling factorial, $\ff a0=1$; $[z^N]f$ is the coefficient of
+$z^N$ in the power series~$f$.
+
+\subsection{Rotation and walls}
+
+\begin{lemma}[rotation]\label{lem:rotation}
+Let $\pi=(t_1,\dots,t_c)$ and $\pi'=(t_2,\dots,t_c,t_1)$. A structure is $\pi$-non-crossing if and only if
+it is $\pi'$-non-crossing. Hence, for any strand $t$, a structure is unpseudoknotted if and only if it is
+$\pi$-non-crossing for some $\pi$ that begins with $t$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the total number of bases and $\ell=|s_{t_1}|$. Then $\pos_{\pi'}=\kappa\circ\pos_\pi$ for the
+cyclic shift $\kappa$ of $\{1,\dots,L\}$ with $\kappa(p)=p-\ell$ for $p>\ell$ and $\kappa(p)=p+L-\ell$ for
+$p\le\ell$. Take two disjoint pairs with positions $p_1<p_2<p_3<p_4$ in $\pi$, and let $e$ be the number of
+the $p_i$ that are at most $\ell$. Then
+$\kappa(p_{e+1})<\dots<\kappa(p_4)<\kappa(p_1)<\dots<\kappa(p_e)$: the increasing list of the four
+positions in $\pi'$ is the list $(p_1,p_2,p_3,p_4)$ rotated cyclically by $e$ places. A cyclic rotation
+of the indices $1,2,3,4$ maps the pattern $\{1,3\},\{2,4\}$ to itself and exchanges the patterns
+$\{1,2\},\{3,4\}$ and $\{1,4\},\{2,3\}$. So the two pairs cross in $\pi'$ if and only if they cross in
+$\pi$. The last statement follows by applying the first one repeatedly.
+\end{proof}
+
+\begin{lemma}[walls]\label{lem:walls}
+Let $S$ be a structure, $X,Y,Z$ three pairwise different strands and $i_1<i_2<i_3$ three positions of
+$X$. If $S$ pairs $(X,i_1)$ and $(X,i_3)$ with bases of $Y$ and $(X,i_2)$ with a base of $Z$, then $S$ is
+not unpseudoknotted.
+\end{lemma}
+
+\begin{proof}
+Suppose $S$ is $\pi$-non-crossing. By Lemma~\ref{lem:rotation} we may assume that $\pi$ begins with $X$,
+so that $\pos(X,i)=i$ and all bases of $Y$ and $Z$ have positions larger than $|X|$. Let $y_1,y_3$ be the
+positions of the partners of $(X,i_1),(X,i_3)$ and $z$ that of the partner of $(X,i_2)$. The positions
+of $Y$ form an interval that does not contain $z$. If $z$ is larger than all positions of $Y$, then
+$i_1<i_2<y_1<z$ and the pairs $\{i_1,y_1\}$, $\{i_2,z\}$ cross. Otherwise $z$ is smaller than all
+positions of $Y$, so $i_2<i_3<z<y_3$ and the pairs $\{i_2,z\}$, $\{i_3,y_3\}$ cross.
+\end{proof}
+
+Lemma~\ref{lem:walls} is the formal content of an argument used in~\cite{CHT21} and~\cite{DSW25}: a
+strand bound in the middle of another strand separates what binds on its two sides.

@@ -35,19 +35,23 @@ Stored logs of the research session: `lean/logs/build.log` (last lines of the bu
 
 ## What is not machine-checked (register of unformalised statements)
 
+"Referee A/B/C" are the AI referees of `06_reviews/`; their code is in `06_reviews/review_*_code/`.
+
 | statement | status | independent evidence |
 |---|---|---|
-| Lemma 3.2 (characterisation of the structures of a walled packing system) | paper proof | exhaustive: `check_lemma_C.py`, `check_tagged.py` |
-| Proposition 3.4 (probes count free sites) | paper proof (from Lemma 3.2) | exhaustive: `check_probes.py`, `check_end_to_end.py` |
-| Lemma 4.1 (generating function of `Ω_x`) and Proposition 4.2 (soft packing) | paper proof | exhaustive, as polynomial identities: `check_soft_packing.py` |
-| §5.1 (probabilistic form of `Ψ_x`); Lemma 5.2: the two series and the definition of `ξ` | paper proof | reviewer's numerical checks (see `06_reviews`) |
-| Lemma 5.5: the assembly (identity (5.3), the Chebyshev step, the existence of an overfull bin, the comparison) — its inputs Lemma 5.3 and the last step are formalised | paper proof | `dominance_numerics.py` (illustration); reviewer's checks |
-| Lemma 6.1: the sum of the sizes; the count of exact maps | paper proof | exhaustive on small graphs: `check_lemma_M.py` |
-| Proposition 7.1 | paper proof | exhaustive: `check_soft_packing.py` (W) |
-| Theorem 1, Theorem 1′ (assembly, running time, error analysis) | paper proof | — |
-| Part II (faces, exposure, probe theorem, recognition) | paper proof | `check_probes.py` for II.5a and II.5 |
-| Part III (decoding by LLL; obstruction) | paper proof; Theorem III.2 follows a published proof | — |
-| Part IV (tagged systems) | paper proof | exhaustive: `check_tagged.py` |
+| Lemma 2.1, Lemma 2.2: the reduction from strand orders to positions | paper proof | exhaustive over all `c!` orders: referee A, `test_a_rotation_walls.py` |
+| Lemma 3.2 (characterisation of the structures of a walled packing system) | paper proof | exhaustive: referee A, `test_b_lemma32.py`, `test_b2_random.py` (265 systems, 1.35 million structures); `check_lemma_C.py`, `check_tagged.py` |
+| Proposition 3.4 (probes count free sites) | paper proof (from Lemma 3.2) | exhaustive, literally as stated: referee A, `test_c_prop34_lemma35.py`; in the "exposure" form: `check_probes.py`, `check_end_to_end.py` |
+| Lemma 3.5: collection of the coefficients `κ_{r,s}` | paper proof | exact on brute-force values: referee A (`test_c_prop34_lemma35.py`), referee B (`t5`), `check_end_to_end.py` |
+| Lemma 4.1, Lemma 4.1′ and Proposition 4.2 (soft packing) | paper proof | exhaustive, as polynomial identities, literally as stated: referee A, `test_d_prop42.py`, `test_d_big.py`, `test_d2_transfer.py`; `check_soft_packing.py`, `check_small_facts.py` |
+| §5.1 (probabilistic form of `Ψ_x`); Lemma 5.2: the two series and the definition of `ξ` | paper proof | referee B, `t1` (16 548 exact rational checks), `t2` |
+| Lemma 5.5: the assembly (identity (5.3), the Chebyshev step, the existence of an overfull bin, the comparison) — its inputs Lemma 5.3 and the last step are formalised | paper proof | referee B: every step at the smallest `j` allowed by (5.2) (`t3`), the true ratio for nine instances and `j ≤ 6000` (`t4`, `t4b`), the final display in 80-digit arithmetic (`t6`).  **The conclusion cannot be tested in the range `j ≥ J` of the lemma.**  `dominance_numerics.py` is an illustration on a system that is not an instance of the lemma |
+| Lemma 6.1: the sum of the sizes; the count of exact maps | paper proof | exhaustive on small graphs: referee A, `test_e_lemma61.py` (430 graphs); `check_lemma_M.py` |
+| Proposition 7.1 | paper proof | exhaustive: referee A, `test_f_prop71.py`; `check_soft_packing.py` (W) |
+| Theorem 1, Theorem 1′ (assembly, running time, error analysis) | paper proof | referee B: the two halves separately (`t5`: `Σκ Z = Σ_β ω(β)` on brute-force values; `t4`: `⌊Σ_β ω(β)/Φ^m⌋ = n*`), the bounds of §9 (`t6`); no end-to-end run with more than one bin is possible |
+| Part II (faces, exposure, probe theorem, recognition) | paper proof | `check_probes.py` for II.5a and II.5; referee C |
+| Part III (decoding by LLL; metric lemma; obstruction) | paper proof; Theorem III.2 follows a published proof | `check_small_facts.py` for the two examples; referee C |
+| Part IV (tagged systems) | paper proof | exhaustive: `check_tagged.py`; referee C |
 
 Imported theorems (not formalised, not re-proved): Valiant (permanent), Cijsouw (transcendence
 measure), Lenstra–Lenstra–Lovász, [DSW] Theorem 32, the polynomial-time count of single-strand

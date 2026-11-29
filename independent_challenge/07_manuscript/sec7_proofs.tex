@@ -1,0 +1,126 @@
+\section{Proofs of the main results}\label{sec:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+Let $x>0$ be rational and let $G$ be the input graph, a simple bipartite graph with parts of size $n$
+and $m\le n^2$ edges. If $n=0$, output $1$. If some vertex has degree $0$, output $0$. Otherwise:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Compute the sizes $\sigma_1,\dots,\sigma_{3m}$ and $B_0$ of Lemma~\ref{lem:matching}.
+\item With $\hat x:=\max(x,1/x)\ge1$ put $\hat V:=(1+\hat x)(2+\hat x)\hat x$ and
+$\hat L:=2(1+\hat x)^2$. Since $\sqrt x\le\hat x$ and $1/\sqrt x\le\hat x$, we have $\hat V\ge V$ and
+$\hat L\ge\ln(2(1+\sqrt x)^2)=\ln(1/\zeta)$. Put $\Lambda:=8(B_0+1)\hat V$,
+$c_0:=12+4\hat L\hat V\ge12+4\hat L\sqrt{\hat V}$, and let $j$ be an integer with
+$j\ge4\Lambda^2c_0^2m^2B_0+40\Lambda m^2$. Put $w_i:=j\sigma_i$, $B:=jB_0$ and $W:=\sum_iw_i=mB$.
+\item For $0\le r\le m-1$ and $0\le s\le W$ ask the oracle for
+$Z(r,s):=Z_x\bigl(\Wsys((B,\dots,B);w;r,s)\bigr)$.
+\item Compute $Y:=\sum_{r,s}\kappa_{r,s}Z(r,s)$ with the coefficients of Lemma~\ref{lem:inversion}, and
+$\Phi:=6x^{6}\Psi_x(B-6,3;B-6)$.
+\item Output $\lfloor Y/\Phi^{m}\rfloor\big/\bigl(m!\prod_v(\deg(v)-1)!\bigr)$.
+\end{enumerate}
+
+\emph{Correctness.} By Lemma~\ref{lem:inversion}, $Y=Q^{*}$, and by Proposition~\ref{prop:soft} (all
+$w_i\ge2$), $Y=\sum_\beta\omega(\beta)$. By Lemma~\ref{lem:matching}(a) the hypotheses of
+Section~\ref{sec:setting} hold with $k=3m$, and the exact maps for the scaled sizes are the exact maps
+for $(\sigma,B_0)$; let $n^{*}$ be their number. Every exact map has weight $\omega^{*}=\Phi^{m}$, so by
+Lemma~\ref{lem:dominance} (with $V'=\hat V$, $L'=\hat L$),
+$Y=n^{*}\Phi^{m}+\varepsilon$ with $0\le\varepsilon<\Phi^{m}/2$; note $\Phi>0$ because
+$\Psi_x(B-6,3;B-6)\ge\binom B6>0$ by Lemma~\ref{lem:gf}(b). Hence $\lfloor Y/\Phi^{m}\rfloor=n^{*}$, and
+by Lemma~\ref{lem:matching}(b) the output is $\pmatch(G)$.
+
+\emph{Running time.} $B_0=O(n^3)$ and $j$ is bounded by a polynomial in $m\le n^2$ and $B_0$ whose
+coefficients depend only on $x$. So $B$, $W$ and the number $m(W+1)$ of oracle calls are polynomial in
+$n$, and each queried system has $O(mB)$ bases. The numbers $\kappa_{r,s}$,
+$\Psi_x(B-6,3;B-6)=\sum_{i}\binom{B-6}{i}\binom{B}{6+i}x^{i}$ and the oracle's answers are rationals of
+polynomial bit length ($Z_x(\sys)$ is a polynomial in $x$ of degree at most half the number of bases,
+with non-negative integer coefficients bounded by the number of structures), and all computations are
+done in exact rational arithmetic. The \#P-hardness follows from Valiant's
+theorem~\cite{Valiant79perm}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:main-real}}
+
+Fix rationals $0<x_-<x<x_+$ and an integer $p_0$ with $2^{-p_0}\le\min(x-x_-,x_+-x)$; these depend only
+on $x$ and are built into the reduction (nothing else about $x$ is; $x$ need not be computable). Put
+$X:=\max(1,x_+)$, $X':=\max(1,1/x_-)$ and $c_X:=\lceil\log_2(1+X)\rceil$. Run the algorithm above with
+$\hat x:=\max(X,X')$ in step~2, so that Lemma~\ref{lem:dominance} applies to the true $x$. The queried
+systems have between $mB$ and $N_0:=3mB+2m$ bases.
+
+\emph{Reading $x$ from the oracle.} The system $(\nA^{N-1},\nT)$, $N\ge2$, has the empty structure and
+$N-1$ structures with one pair, so $Z_x=1+(N-1)x$. If $z_\nA$ approximates it with relative accuracy
+$2^{-p'}$, then $\tilde x:=(z_\nA-1)/(N-1)$ satisfies
+$|\tilde x-x|\le2^{-p'}(1+(N-1)x)/(N-1)\le2^{-p'+c_X}$. We use $N=mB$.
+
+Let $F:=Y/\Phi^{m}\in[n^{*},n^{*}+\frac12)$. It suffices to compute a rational $\tilde F$ with
+$|\tilde F-F|<\frac14$, for then $n^{*}=\lfloor\tilde F+\frac14\rfloor$. Let $p\ge p_0$, let $\tilde x$
+be as above with $|\tilde x-x|\le2^{-p}$, so that $\tilde x\in[x_-,x_+]$, let $z_{r,s}$ be the oracle's
+answers with $|z_{r,s}-Z(r,s)|\le2^{-p}Z(r,s)$, and put
+\[
+\tilde Y:=\sum_{r,s}\kappa_{r,s}(\tilde x)\,z_{r,s},\qquad\tilde\Phi:=\Phi(\tilde x),\qquad
+\tilde F:=\tilde Y/\tilde\Phi^{m},
+\]
+where $\kappa_{r,s}(y)$ and $\Phi(y)$ denote the expressions of Lemma~\ref{lem:inversion} and of step~4
+with $y$ in place of $x$. For $y\in[x_-,x_+]$ we have the following bounds.
+
+(i) $0<Z(r,s)\le Z_{\max}:=N_0!\,X^{N_0}$, since a system with at most $N_0$ bases has at most $N_0!$
+structures, each with at most $N_0/2$ pairs; and $z_{r,s}\le2Z_{\max}$.
+
+(ii) $\kappa_{r,s}(y)=c\sum_{l=s}^{W}\binom ls\frac1{l!}\,y^{-(m-1+l)}$ with
+$|c|=\binom{m-1}{r}/(m-1)!\le2^{m-1}$. As $\sum_{l\ge s}\binom ls/l!=\frac1{s!}\sum_{l\ge s}\frac1{(l-s)!}<3$
+and $y^{-1}\le X'$, we get $|\kappa_{r,s}(y)|\le K:=3\cdot2^{m-1}X'^{\,m+W}$ and
+$|\kappa'_{r,s}(y)|\le K':=3\cdot2^{m-1}(m+W)X'^{\,m+W+1}$.
+
+(iii) By Lemma~\ref{lem:gf}(b), $\Phi(y)=6y^{6}\sum_i\binom{B-6}{i}\binom{B}{6+i}y^{i}$ is a polynomial in
+$y$ of degree at most $B$ with non-negative coefficients; so
+$\Phi(y)\le\Phi_{\max}:=6X^{6}\,2^{B}(1+X)^{B}$, $\Phi(y)\ge\Phi_{\min}:=6X'^{-6}$, and
+$0\le\Phi'(y)\le(B/y)\Phi(y)\le BX'\Phi_{\max}$.
+
+By the mean value theorem and (i)--(iii),
+\begin{align*}
+|\tilde Y-Y|&\le\sum_{r,s}\bigl(|\kappa_{r,s}(\tilde x)-\kappa_{r,s}(x)|\,z_{r,s}
++|\kappa_{r,s}(x)|\,|z_{r,s}-Z(r,s)|\bigr)\\
+&\le m(W+1)(2K'+K)Z_{\max}\,2^{-p}=:E_1\,2^{-p},\\
+|\tilde\Phi-\Phi|&\le BX'\Phi_{\max}\,2^{-p}=:E_2\,2^{-p},\qquad
+|\tilde\Phi^{-m}-\Phi^{-m}|\le m\,\Phi_{\max}^{m-1}E_2\,2^{-p}\big/\Phi_{\min}^{2m},\\
+Y&=F\,\Phi^{m}\le(m^{3m}+1)\,\Phi_{\max}^{m},\\
+|\tilde F-F|&\le|\tilde Y-Y|\,\tilde\Phi^{-m}+Y\,|\tilde\Phi^{-m}-\Phi^{-m}|\\
+&\le\bigl(E_1\Phi_{\min}^{-m}+(m^{3m}+1)\,m\,\Phi_{\max}^{2m-1}E_2\,\Phi_{\min}^{-2m}\bigr)2^{-p}=:E_3\,2^{-p}.
+\end{align*}
+$\log_2E_3$ is bounded by a polynomial $P_1(n)$, because $m\le n^2$, the numbers $B,W,N_0$ are polynomial
+in $n$, and $X,X'$ are constants. With $p:=\max(p_0,P_1(n)+3)$ we get $|\tilde F-F|\le\frac18$. All
+numbers handled have polynomial bit length: the oracle's answers are dyadic rationals $a/2^{q(N)+2}$
+with $a\le2^{q(N)+3}Z_{\max}$, and $\kappa_{r,s}(\tilde x)$, $\Phi(\tilde x)^m$ are evaluated in exact
+rational arithmetic. Every queried system, including $(\nA^{mB-1},\nT)$, has at
+least $mB\ge n$ bases; so if $q$ is a non-decreasing polynomial with
+$q(n)\ge\max(p_0,P_1(n)+3)+c_X$ for all $n$, an oracle of relative accuracy $2^{-q(N)}$ on systems with
+$N$ bases suffices. \qed
+
+\subsection{Proofs of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:count}]
+Hardness is Theorem~\ref{thm:main} with $x=1$. Membership in \#P: a structure is an object of
+polynomial size, and whether it is unpseudoknotted can be decided in polynomial time
+(Proposition~\ref{prop:recognition} in the appendix).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:grey}]
+Let first $x=u/v$ be rational, with positive integers $u,v$.
+\emph{$\PF\le\dPF$.} For a system with $N$ bases, $v^{\lfloor N/2\rfloor}Z_x(\sys)$ is a positive
+integer, at most $N!\max(u,v)^{N}$; a binary search with the oracle ``$Z_x(\sys)\ge k$?'' on rational
+thresholds $k$ finds it with polynomially many calls, all on $\sys$.
+\emph{$\SSEL\le\PF$.} The number of unpseudoknotted structures of $\sys$ with exactly $K$ pairs is a
+function in \#P (Proposition~\ref{prop:recognition}), and by Theorem~\ref{thm:main} every function in
+\#P is computable in polynomial time with the oracle $Z_x$.
+\emph{$\dMFE\le\dPF$.} $\dMFE$ is in $\NP\subseteq\Ptime^{\sharpP}$, and
+$\Ptime^{\sharpP}\subseteq\Ptime^{Z_x}\subseteq\Ptime^{\dPF_x}$ by Theorem~\ref{thm:main} and the first
+reduction.
+
+For real $x$ the same holds by Theorem~\ref{thm:main-real}, with an approximate $\PF$ oracle whose
+precision is requested in unary and rational thresholds for $\dPF$; ``computing $\PF$'' in $\PF\le\dPF$
+then means approximating it to any polynomial number of bits by binary search on $[1,N!X^{N}]$, with a
+built-in rational $X\ge\max(1,x)$, and, through Theorem~\ref{thm:main-real}, obtaining all level counts.
+\end{proof}
+
+These reductions are not instance-preserving: they query walled packing systems rather than the input
+strands. The reductions $\SSEL\le\PF$ and $\dMFE\le\dPF$ obtained in this way are generic consequences
+of hardness: they would hold for any function in $\FP^{\sharpP}$, respectively any problem in
+$\Ptime^{\sharpP}$, in place of $\SSEL$ and $\dMFE$. For an $x$ that is not computable the reductions
+depend on $x$ only through finitely many built-in rational constants.

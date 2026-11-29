@@ -1,0 +1,63 @@
+\section{From perfect matchings to exact packings}\label{sec:matching}
+
+\begin{lemma}\label{lem:matching}
+Let $G$ be a bipartite graph with parts $\{u_1,\dots,u_n\}$ and $\{v_1,\dots,v_n\}$, $n\ge1$, with $m$
+edges and every vertex of degree at least one. Put
+\[
+\Delta:=n+13,\qquad D:=2n\Delta(\Delta+1),\qquad B_0:=30D+7,
+\]
+and define $3m$ items with the following sizes:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+for every edge $e=u_iv_j$ & one item of size $10D-i\Delta-j\Delta^2+4$\\
+for every vertex $u_i$ & one ``actual'' item of size $10D+i\Delta+1$\\
+ & $\deg(u_i)-1$ ``dummy'' items of size $11D+i\Delta+1$\\
+for every vertex $v_j$ & one ``actual'' item of size $10D+j\Delta^2+2$\\
+ & $\deg(v_j)-1$ ``dummy'' items of size $9D+j\Delta^2+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.5em,itemsep=1pt]
+\item the sizes are positive integers, lie strictly between $B_0/4$ and $B_0/2$, are at most
+$12D=O(n^3)$, and sum to $mB_0$;
+\item the number of maps $\beta$ from the $3m$ items to $m$ labelled bins such that every bin receives
+total size exactly $B_0$ equals $\pmatch(G)\cdot m!\cdot\prod_{v}(\deg(v)-1)!$, where $\pmatch(G)$ is
+the number of perfect matchings of $G$ and the product is over all $2n$ vertices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $i\Delta+j\Delta^2\le n(\Delta+\Delta^2)=D/2$. So the edge items lie in $[9.5D+4,\,10D+4]$, the
+$u$-items in $[10D,\,11.5D+1]$ and the $v$-items in $[9D,\,10.5D+2]$; all sizes are in $[9D,11.5D+1]$,
+while $B_0/4=7.5D+1.75<9D$ and $B_0/2=15D+3.5>11.5D+1$. The sum: the edge items give
+$10Dm+4m-\sum_e(i\Delta+j\Delta^2)$; the $u$-items give
+$\sum_i\deg(u_i)(i\Delta+1)+10Dn+11D(m-n)$; the $v$-items give
+$\sum_j\deg(v_j)(j\Delta^2+2)+10Dn+9D(m-n)$. Since $\sum_i\deg(u_i)\,i\Delta=\sum_e i\Delta$, likewise for
+the $v_j$, and $\sum_i\deg(u_i)=\sum_j\deg(v_j)=m$, the total is $10Dm+4m+m+2m+20Dm=m(30D+7)$.
+
+(b) \emph{Which sets of items have total size $B_0$.} By (a) such a set has exactly three elements.
+$\Delta$ divides $D$, so modulo $\Delta$ the sizes are $4$ (edge items), $1$ ($u$-items) and $2$
+($v$-items), and $B_0\equiv7$. The residues of three items add up to a number between $3$ and $12$; as
+$\Delta\ge14$, this number is $\equiv7\pmod\Delta$ only if it equals $7$, and among the multisets of three
+elements of $\{1,2,4\}$ only $\{1,2,4\}$ has sum $7$. So the set consists of one edge item, for
+$e=u_iv_j$, one item of some $u_{i'}$ with coefficient $c\in\{10,11\}$ of $D$, and one item of some
+$v_{j'}$ with coefficient $c'\in\{10,9\}$. Its total is
+$(10+c+c')D+(i'-i)\Delta+(j'-j)\Delta^2+7$, which equals $B_0$ if and only if
+\[
+(c+c'-20)D+(i'-i)\Delta+(j'-j)\Delta^2=0 .
+\]
+Since $|(i'-i)\Delta+(j'-j)\Delta^2|\le(n-1)(\Delta+\Delta^2)<D$ and $c+c'-20\in\{-1,0,1\}$, this forces
+$c+c'=20$ and $(i'-i)+(j'-j)\Delta=0$; as $|i'-i|<\Delta$, we get $j'=j$ and $i'=i$. Hence the sets of
+total size $B_0$ are exactly the \emph{triples} consisting of the item of an edge $e=u_iv_j$, an item of
+$u_i$ and an item of $v_j$ that are both actual ($c=c'=10$) or both dummy ($c=11$, $c'=9$).
+
+\emph{Counting.} A map $\beta$ with all bins exact partitions the items into $m$ triples, one per bin. Let
+$M$ be the set of edges whose triple is actual. Every vertex has exactly one actual item, which lies in
+exactly one triple, together with the item of an edge at that vertex; so $M$ is a perfect matching.
+Conversely, given a perfect matching $M$, the triples are obtained by choosing, for every vertex $v$, a
+bijection between its $\deg(v)-1$ dummy items and its $\deg(v)-1$ edges outside $M$, in $(\deg(v)-1)!$
+ways, and the $m$ triples are then distributed over the $m$ labelled bins in $m!$ ways. Different choices
+give different maps $\beta$.
+\end{proof}

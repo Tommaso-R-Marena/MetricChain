@@ -1,0 +1,70 @@
+\appendix
+\section{Recognising unpseudoknotted structures}\label{app:recognition}
+
+That a connected unpseudoknotted structure is non-crossing for exactly one cyclic order of its strands
+is the representation theorem of Dirks et al.~\cite[Theorem~2.1]{Dirks07}. For membership in \#P and
+NP we need this order to be computable from the structure; we include the short argument.
+
+Fix a system with $L$ bases, an order $\pi$, and a $\pi$-non-crossing structure $S$. Identify the bases
+with their positions, read cyclically in $\Z_L$. For $p\in\Z_L$ the \emph{link} $\ell_p$ joins $p$ and
+$p+1$; it is a \emph{nick} if $p$ is the last base of its strand, and a \emph{bond} otherwise. For
+$a\ne b$ let $[a,b)$ be the cyclic interval $\{a,a+1,\dots,b-1\}$. In cyclic terms, two disjoint pairs
+$\{a,b\}$, $\{c,d\}$ do not cross if and only if $c,d$ lie both in $[a,b)$ or both in $[b,a)$; by
+Lemma~\ref{lem:rotation} this does not depend on the rotation of $\pi$. Let $\tau(p)$ be the partner of
+$p$ if $p$ is paired, $\tau(p)=p$ otherwise, and $\sigma(p):=\tau(p+1)$; $\sigma$ is a permutation of
+$\Z_L$, and its cycles, regarded as sets of links, are the \emph{faces} of $S$.
+
+\begin{lemma}\label{lem:faces}
+\textup{(a)} If $\{a,b\}\in S$ then $\sigma([a,b))=[a,b)$. \textup{(b)} If a face contains two different
+nicks $\ell_\nu,\ell_{\nu'}$, then no bond and no pair of $S$ joins a position of $[\nu+1,\nu'+1)$ to a
+position of $[\nu'+1,\nu+1)$. Consequently, if the graph on the bases whose edges are the bonds and the
+pairs of $S$ is connected, every face contains at most one nick.
+\end{lemma}
+
+\begin{proof}
+(a) Let $p\in[a,b)$ and $q=p+1$. If $q=b$ then $\sigma(p)=a$. If $q\ne b$ is unpaired, $\sigma(p)=q$. If
+$q\ne b$ is paired with $q'$, then $q'\in[a,b)$ like $q$, since the pairs do not cross. So $\sigma$ maps
+the finite set $[a,b)$ into itself, hence onto.
+(b) Both intervals are unions of whole strands, so no bond joins them. If a pair $\{a,b\}$ had
+$a\in[\nu+1,\nu'+1)$ and $b\in[\nu'+1,\nu+1)$, then $\nu'\in[a,b)$ and $\nu\notin[a,b)$, so by (a) the
+cycle of $\sigma$ through $\nu$ could not contain $\nu'$.
+\end{proof}
+
+The \emph{complexes} of a structure are the connected components of the graph on the bases with the bonds
+and the pairs as edges; a structure is unpseudoknotted if and only if its restriction to each complex is.
+
+\begin{lemma}[successor walk]\label{lem:walk}
+Let $S$ have a single complex and be $\pi$-non-crossing. For a strand $Y$ with last base $\nu$ define,
+using $S$ only, $q_0:=\tau(\nu)$ and, as long as $q_i$ is not the first base of its strand,
+$q_{i+1}:=\tau(\mathrm{pred}(q_i))$, where $\mathrm{pred}(q)$ is the base before $q$ on its strand. Then
+some $q_i$ with $i<L$ is the first base of a strand $Y'$, and $Y'$ is the strand that follows $Y$ in
+$\pi$, cyclically.
+\end{lemma}
+
+\begin{proof}
+$\sigma^{-1}(p)=\tau(p)-1$. Let $p_0=\nu$ and $p_{i+1}=\sigma^{-1}(p_i)$; this sequence runs through the
+face of the nick $\ell_\nu$ and returns to $\nu$ after $T\le L$ steps, so $\tau(p_{T-1})$ is the first
+base of the strand after $Y$. Let $i\le T-1$ be least such that $\tau(p_i)$ is the first base of a
+strand $Y'$. For $l<i$, $\tau(p_l)$ is not a first base, so $\tau(p_l)-1=\mathrm{pred}(\tau(p_l))$, and
+by induction $q_l=\tau(p_l)$ for $l\le i$. Now $\ell_{p_{i+1}}$, the link before the first base of $Y'$,
+is a nick on the face of $\ell_\nu$. By Lemma~\ref{lem:faces}(b) that face has only one nick, so
+$p_{i+1}=\nu$ and $Y'$ follows $Y$.
+\end{proof}
+
+\begin{proposition}\label{prop:recognition}
+There is a polynomial-time algorithm that decides, for a system $\sys$ and a structure $S$, whether
+$S\in\Om(\sys)$. Consequently the number of $S\in\Om(\sys)$ with $|S|=K$ is a function in \#P of
+$(\sys,K)$, and ``is there $S\in\Om(\sys)$ with $|S|\ge K$?'' is in NP.
+\end{proposition}
+
+\begin{proof}
+Compute the complexes. For each complex compute, for every strand, the walk of Lemma~\ref{lem:walk}; if
+a walk makes $L$ steps without reaching a first base, reject. Otherwise the walks define a map
+$\mathrm{succ}$ on the strands of the complex; if it is not a cyclic permutation of them, reject.
+Otherwise test whether the pairs inside the complex are non-crossing in the order
+$Y_1,\mathrm{succ}(Y_1),\mathrm{succ}^2(Y_1),\dots$, and reject if not. Accept if no complex is rejected.
+If the algorithm accepts, each complex is non-crossing in an explicit order, so $S\in\Om(\sys)$.
+Conversely, if $S\in\Om(\sys)$, each complex is non-crossing in some order; by Lemma~\ref{lem:walk}
+every walk ends within $L$ steps and $\mathrm{succ}$ is the cyclic successor map of that order, so the
+tested order is a rotation of it and the test succeeds by Lemma~\ref{lem:rotation}.
+\end{proof}

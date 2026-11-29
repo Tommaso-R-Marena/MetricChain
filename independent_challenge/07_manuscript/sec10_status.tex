@@ -1,0 +1,105 @@
+\section{Status of the question, open problems, and verification}\label{sec:status}
+
+\subsection{Can all red arrows be made grey?}
+
+Let (H1) be the BPM model for unpseudoknotted structures of an unbounded number of strands and (H2) the
+BPS model for one strand with pseudoknots: the two settings in which~\cite{DSW25} proves hardness; in the
+other settings they consider for these models all five problems are in $\Ptime$ and the question is void.
+Table~\ref{tab:status} summarises what is proved here.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.31\textwidth}p{0.30\textwidth}p{0.31\textwidth}@{}}
+\toprule
+setting and Boltzmann factor & magnification-free reductions $\SSEL\le\PF$, $\dMFE\le\dPF$,
+$\PF\le\dPF$ & source\\
+\midrule
+(H1), every real $x>0$ & exist (not instance-preserving) & Theorems~\ref{thm:main},
+\ref{thm:main-real}, Corollary~\ref{cor:grey}; new\\[2pt]
+(H2), $\theta$ with (TM): $1/k_BT$ algebraic, or almost every $T$ & exist, instance-preserving up to one
+call & Corollary~\ref{cor:tm}; applies~\cite{RD26}\\[2pt]
+(H2), other $\theta>1$, e.g.\ every algebraic $\theta$ & \textbf{open} & ---\\[2pt]
+(H2), $\theta=1$ & $\SSEL\le\PF$ does not exist unless $\sharpP\subseteq\FP$ & Remark~\ref{rem:theta1}\\[2pt]
+every integer-level model, $\theta$ with (TM$^+$) & exist, instance-preserving &
+Corollary~\ref{cor:tm}; applies~\cite{RD26}\\[2pt]
+every integer-level model, $\theta$ algebraic & do not exist for some model unless
+$\sharpP\subseteq\FP$ (resp.\ $\Ptime=\NP$) & Theorem~\ref{thm:obstruction}\\
+\bottomrule
+\end{tabular}
+\caption{Status of the question of~\cite[\S1.3, item~3]{DSW25}.}\label{tab:status}
+\end{table}
+
+\begin{remark}\label{rem:theta1}
+With pseudoknots allowed every set of disjoint complementary pairs of the strand is a structure, so at
+$\theta=1$ the BPS partition function is the number of such sets,
+$\bigl(\sum_k\binom{n_\nA}{k}\binom{n_\nT}{k}k!\bigr)\bigl(\sum_k\binom{n_\nC}{k}\binom{n_\nG}{k}k!\bigr)$,
+where $n_\nA,\dots$ are the numbers of letters. So in (H2), unlike (H1), fixed-$\theta$ hardness cannot
+hold for every $\theta>0$, and a proof for algebraic $\theta>1$ must use $\theta\neq1$.
+\end{remark}
+
+How much of the question is answered depends on how ``temperature'' is formalised. If the temperature is
+a rational number (and $k_B$ and the energy unit are rational, as with the exact SI values), every
+Boltzmann factor is $e^{\text{rational}}$, (TM$^{+}$) holds, and all three reductions can be made
+magnification-free and instance-preserving for every integer-level model with a fixed quantum; but this
+answer rests on the transcendence of $e$ through a published technique and needs partition-function
+values with $\Theta(n^3\log n)$ correct bits. If the Boltzmann factor is regarded as an arbitrary real
+parameter --- the reading in which a ``completely different strategy'' is a combinatorial statement ---
+the answer is: yes in (H1) for every $x$; yes in (H2) for almost every $\theta$, open for algebraic
+$\theta$; and no for general energy models at algebraic $\theta$.
+
+\subsection{Open problems}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{The stacking model at algebraic Boltzmann factors.} Is the BPS partition function of one
+strand with pseudoknots \#P-hard at $\theta=2$? We conjecture that it is \#P-hard for every real
+$\theta>0$, $\theta\ne1$. The domination argument of Section~\ref{sec:domination} has no analogue for
+the packing instances of~\cite{Lyngso04,DSW25}: a strand with $N$ bases $\nC$ and $N$ bases $\nG$ has
+$N!$ structures with weights between $1$ and $\theta^{N}$, so the structures with the maximum number of
+stackings are a super-exponentially small fraction of every sum we know how to access at a fixed
+$\theta$. With probes (isolated bases) one can restrict the sum to perfect matchings, and then to
+matchings all of whose pairs lie in helices of length at least two, but an item can still be cut into
+pieces placed in different bins at a constant cost per cut.
+\item \emph{Richer models.} Is the nearest-neighbour partition function of an unbounded number of strands
+\#P-hard at a fixed temperature? (Hardness with the temperature as input is itself only conjectured
+there.)
+\item \emph{Constants.} The scaling factor $j$ of Section~\ref{sec:proofs} is polynomial but
+astronomically large (for $x=2$ and a graph with $3+3$ vertices and $5$ edges, $j\approx1.3\cdot10^{27}$).
+Is a large blow-up necessary?
+\item \emph{Approximation.} Our hardness is for the exact value or for polynomially many correct bits. Can
+$Z_x(\sys)$ be approximated within a constant factor in polynomial time at a fixed $x$?
+\item \emph{Shrinking quanta.} For models whose energy quantum shrinks with the input size (logarithmic
+precision of loop energies), is there a transcendence measure uniform enough for
+Theorem~\ref{thm:decode}?
+\end{enumerate}
+
+\subsection{State of verification}\label{sec:verification}
+
+This manuscript was written by an AI research agent in the course of one day. No human has checked it.
+The accompanying archive contains the following evidence, none of which replaces peer review.
+
+\emph{Machine-checked (Lean~4 with Mathlib, no \texttt{sorry}, standard axioms only).} The invariance of
+the crossing pattern under cyclic shifts and the wall lemma (the cores of
+Lemmas~\ref{lem:rotation}, \ref{lem:walls}); the inversion identity of Lemma~\ref{lem:inversion} in its
+two-step form, for an arbitrary array $Q(b,a)$; the lower-tail inequality, Lemma~\ref{lem:lowertail},
+in full; the algebraic identities and inequalities of Lemma~\ref{lem:moments}; the last numerical
+inequality of Lemma~\ref{lem:dominance}; the arithmetic core of Lemma~\ref{lem:matching}(a),(b). The
+combinatorial statements about structures (Lemma~\ref{lem:char}, Propositions~\ref{prop:probes},
+\ref{prop:soft}), the assembly of Lemma~\ref{lem:dominance}, and Sections~\ref{sec:variants},
+\ref{sec:arithmetic} are \emph{not} formalised.
+
+\emph{Exhaustive computation.} Lemmas~\ref{lem:rotation}, \ref{lem:walls}, \ref{lem:char},
+\ref{lem:inversion}, \ref{lem:matching} and Propositions~\ref{prop:probes}, \ref{prop:soft},
+\ref{prop:max}, as well as \eqref{eq:tagged} and Lemma~\ref{lem:taginv}, were tested against brute-force
+enumeration on small systems, by the authoring agent and, independently and from the definitions alone,
+by a second AI agent acting as referee (up to $17.6$ million matchings per system, all strand orders).
+Lemma~\ref{lem:dominance} cannot be tested at the size at which it is used: at every size that can be
+enumerated the non-exact assignments still dominate. The theorem therefore rests on the written proof
+of that lemma.
+
+\emph{Refereeing.} Three adversarial reports by AI agents (combinatorial part; analytic part and
+reductions; Sections~\ref{sec:variants}--\ref{sec:arithmetic}) and an independent prior-art assessment
+are in the archive with our responses. Agreement among AI systems is not external peer review.
+
+\emph{Literature.} The search for prior work was bounded; in particular a doctoral thesis on the
+equilibrium energy landscape of nucleic-acid strands, defended in November 2026 and not yet public,
+could not be consulted.

@@ -1,0 +1,38 @@
+--- (a) enumerations ---
+  stacking model, pseudoknots allowed, CCGG     (pairs need j - i > 0): level counts {0: 6, 1: 1}
+  stacking model, pseudoknots allowed, CCAGG    (pairs need j - i > 0): level counts {0: 6, 1: 1}
+  stacking model, pseudoknots allowed, CCAGG    (pairs need j - i > 1): level counts {0: 6, 1: 1}
+  stacking model, pseudoknots allowed, CCAAAGG  (pairs need j - i > 0): level counts {0: 6, 1: 1}
+  stacking model, pseudoknots allowed, CCAAAGG  (pairs need j - i > 3): level counts {0: 6, 1: 1}
+  (for comparison: if pairs were unordered, CCGG would have level counts {0: 5, 1: 1, 2: 1} -- not used by [DSW])
+  base-pair model, unpseudoknotted, ('A', 'T')  : Z_x coefficients [1, 1], value at x = 2: 3
+  base-pair model, unpseudoknotted, ('TCAAAA',) : Z_x coefficients [1, 4], value at x = 2: 9
+  base-pair model, unpseudoknotted, ('ATCG',)   : Z_x coefficients [1, 2, 1], value at x = 2: 9
+  base-pair model, unpseudoknotted, ('AAAA', 'T'): Z_x coefficients [1, 4], value at x = 2: 9
+  number of all structures of a strand = (sum_k C(nA,k)C(nT,k)k!)(sum_k C(nC,k)C(nG,k)k!): 40 random strands OK
+--- (b) Theorem III.5: the model M_theta ---
+  theta = 2              q = [2, -3, 1], q+ = [2, 0, 1], q- = [0, 3, 0], kappa = 3, rho = 2, e* = 2, c = 1
+  theta = 1              q = [1, -2, 1], q+ = [1, 0, 1], q- = [0, 2, 0], kappa = 2, rho = 1, e* = 2, c = 1
+  theta = 3/2            q = [3, -5, 2], q+ = [3, 0, 2], q- = [0, 5, 0], kappa = 5, rho = 3, e* = 2, c = 2
+  theta = sqrt 2         q = [2, -2, -1, 1], q+ = [2, 0, 0, 1], q- = [0, 2, 1, 0], kappa = 3, rho = 2, e* = 3, c = 1
+  theta = golden ratio   q = [1, 0, -2, 1], q+ = [1, 0, 0, 1], q- = [0, 0, 2, 0], kappa = 2, rho = 1, e* = 3, c = 1
+  theta = 1/2            q = [1, -3, 2], q+ = [1, 0, 2], q- = [0, 3, 0], kappa = 3, rho = 2, e* = 2, c = 2
+  level counts of ALL unpseudoknotted structures agree with the proof in 40 (theta, formula) cases
+--- (d) Lemma III.6: the series ---
+  C = 4: sum_d sum_H (3H)^{d+1} 2d e^{-Cd^2} H^{-Cd} ~ 5.423e-01  <=  12q/(1-q)^2 = 7.383e-01  <=  144 e^{-C} = 2.637e+00
+  C = 5: sum_d sum_H (3H)^{d+1} 2d e^{-Cd^2} H^{-Cd} ~ 1.458e-01  <=  12q/(1-q)^2 = 2.527e-01  <=  144 e^{-C} = 9.703e-01
+  C = 8: sum_d sum_H (3H)^{d+1} 2d e^{-Cd^2} H^{-Cd} ~ 6.143e-03  <=  12q/(1-q)^2 = 1.210e-02  <=  144 e^{-C} = 4.831e-02
+--- (c) Theorem III.2: decoding one value (ASSUMED constant C; see docstring) ---
+  theta = e^(1), assumed C = 1, K = 1, h = 4: lattice rank 4, p* = 79 bits, p** = 84 bits; decoded 6/6 count vectors (errors 0.9*2^-p*, 0.9*2^-p**)   [0.0 s]
+  theta = e^(1), assumed C = 1, K = 2, h = 6: lattice rank 6, p* = 417 bits, p** = 426 bits; decoded 6/6 count vectors (errors 0.9*2^-p*, 0.9*2^-p**)   [0.0 s]
+  theta = e^(1), assumed C = 1, K = 3, h = 8: lattice rank 8, p* = 1201 bits, p** = 1214 bits; decoded 3/3 count vectors (errors 0.9*2^-p*, 0.9*2^-p**)   [0.3 s]
+  theta = e^(1/3), assumed C = 1, K = 2, h = 6: lattice rank 6, p* = 415 bits, p** = 422 bits; decoded 4/4 count vectors (errors 0.9*2^-p*, 0.9*2^-p**)   [0.0 s]
+  theta = e^(-1/2), assumed C = 1, K = 2, h = 5: lattice rank 6, p* = 381 bits, p** = 390 bits; decoded 4/4 count vectors (errors 0.9*2^-p*, 0.9*2^-p**)   [0.0 s]
+  theta = e^(1), assumed C = 2, K = 2, h = 6: lattice rank 6, p* = 813 bits, p** = 822 bits; decoded 2/2 count vectors (errors 0.9*2^-p*, 0.9*2^-p**)   [0.0 s]
+  stacking model, strand CCGG (n = 4, K = 2, h = 9), theta = e, assumed C = 1: p* = 516 bits; level counts {0: 6, 1: 1} recovered from one value: True   [0.0 s]
+  stacking model, strand CCGGCG (n = 6, K = 3, h = 16), theta = e, assumed C = 1: p* = 1785 bits; level counts {0: 30, 1: 4} recovered from one value: True   [0.3 s]
+  stacking model, strand GGCACC (n = 6, K = 3, h = 16), theta = e, assumed C = 1: p* = 1785 bits; level counts {0: 12, 1: 1} recovered from one value: True   [0.3 s]
+  control with the algebraic theta = 2 (exact value, exact theta): 6/6 count vectors NOT recovered (expected: (TM) fails)
+
+time 2 s
+RESULT: ALL CHECKS PASSED

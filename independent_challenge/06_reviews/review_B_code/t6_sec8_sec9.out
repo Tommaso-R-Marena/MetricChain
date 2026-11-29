@@ -1,3 +1,96 @@
 A. step 2 of §8 (x^ = max(x,1/x), V^ = (1+x^)(2+x^)x^, L^ = 2(1+x^)^2, c_0 = 12 + 4 L^ V^)
    2394 rational x in [1/399, 399]: all inequalities hold
 B. last display of Lemma 5.5 at j >= J  (80-digit decimals)
+   6000 parameter sets (m in 1..1000, B_0 in 3..1e6, x in 1e-4..1e4, V',L' tight / as in §8 / loose): (5.2) and line0 <= line1 <= line2 <= line3 <= -1 hold;  largest line3 = -1139528.351 at (1, 3, '0.33333333333333333333333333333333333333333333333333333333333333333333333333333333', 'tight', 1)
+   (m=2, B_0=7, x=1) j = 1 J = 1.731e+10: line0 = -3.089e+07, line3 = -2.254e+07
+   (m=2, B_0=7, x=1) j = 0.5 J = 8.655e+09: line0 = -1.251e+07, line3 = -6.601e+06
+   (m=2, B_0=7, x=1) j = 0.3 J = 5.193e+09: line0 = -5.754e+06, line3 = -1.178e+06
+   (m=2, B_0=7, x=1) j = 0.26 J = 4.500e+09: line0 = -4.487e+06, line3 = -2.275e+05
+   (m=2, B_0=7, x=1) j = 0.25 J = 4.327e+09: line0 = -4.177e+06, line3 = 5.400e+01
+   (m=2, B_0=7, x=1) j = 0.2 J = 3.462e+09: line0 = -2.672e+06, line3 = 1.064e+06
+C. sizes in the algorithm of §8  (R = n+13, D = 2nR(R+1), B_0 = 30D+7; j = ceil(4 Lam^2 c_0^2 m^2 B_0 + 40 Lam m^2))
+   x=            1 n=  1 m=    1: B_0=1.26e+04 j=7.69e+20 B=9.69e+24 W=9.69e+24 oracle calls=9.69e+24 bases/call<=2.91e+25
+   x=            1 n=  2 m=    2: B_0=2.88e+04 j=3.67e+22 B=1.06e+27 W=2.11e+27 oracle calls=4.23e+27 bases/call<=6.34e+27
+   x=            1 n=  2 m=    4: B_0=2.88e+04 j=1.47e+23 B=4.23e+27 W=1.69e+28 oracle calls=6.76e+28 bases/call<=5.07e+28
+   x=            1 n=  3 m=    3: B_0=4.90e+04 j=4.05e+23 B=1.98e+28 W=5.95e+28 oracle calls=1.79e+29 bases/call<=1.79e+29
+   x=            1 n=  3 m=    9: B_0=4.90e+04 j=3.65e+24 B=1.79e+29 W=1.61e+30 oracle calls=1.45e+31 bases/call<=4.82e+30
+   x=            1 n=  5 m=    5: B_0=1.03e+05 j=1.04e+25 B=1.06e+30 W=5.31e+30 oracle calls=2.66e+31 bases/call<=1.59e+31
+   x=            1 n=  5 m=   25: B_0=1.03e+05 j=2.59e+26 B=2.66e+31 W=6.64e+32 oracle calls=1.66e+34 bases/call<=1.99e+33
+   x=            1 n= 10 m=   10: B_0=3.31e+05 j=1.39e+27 B=4.62e+32 W=4.62e+33 oracle calls=4.62e+34 bases/call<=1.38e+34
+   x=            1 n= 10 m=  100: B_0=3.31e+05 j=1.39e+29 B=4.62e+34 W=4.62e+36 oracle calls=4.62e+38 bases/call<=1.38e+37
+   x=            1 n=100 m=  100: B_0=7.73e+07 j=1.77e+36 B=1.37e+44 W=1.37e+46 oracle calls=1.37e+48 bases/call<=4.11e+46
+   x=            1 n=100 m=10000: B_0=7.73e+07 j=1.77e+40 B=1.37e+48 W=1.37e+52 oracle calls=1.37e+56 bases/call<=4.11e+52
+   x=            2 n=  1 m=    1: B_0=1.26e+04 j=8.95e+23 B=1.13e+28 W=1.13e+28 oracle calls=1.13e+28 bases/call<=3.38e+28
+   x=            2 n=  2 m=    2: B_0=2.88e+04 j=4.27e+25 B=1.23e+30 W=2.46e+30 oracle calls=4.92e+30 bases/call<=7.38e+30
+   x=            2 n=  2 m=    4: B_0=2.88e+04 j=1.71e+26 B=4.92e+30 W=1.97e+31 oracle calls=7.87e+31 bases/call<=5.90e+31
+   x=            2 n=  3 m=    3: B_0=4.90e+04 j=4.72e+26 B=2.31e+31 W=6.93e+31 oracle calls=2.08e+32 bases/call<=2.08e+32
+   x=            2 n=  3 m=    9: B_0=4.90e+04 j=4.25e+27 B=2.08e+32 W=1.87e+33 oracle calls=1.68e+34 bases/call<=5.61e+33
+   x=            2 n=  5 m=    5: B_0=1.03e+05 j=1.21e+28 B=1.24e+33 W=6.19e+33 oracle calls=3.09e+34 bases/call<=1.86e+34
+   x=            2 n=  5 m=   25: B_0=1.03e+05 j=3.01e+29 B=3.09e+34 W=7.73e+35 oracle calls=1.93e+37 bases/call<=2.32e+36
+   x=            2 n= 10 m=   10: B_0=3.31e+05 j=1.62e+30 B=5.37e+35 W=5.37e+36 oracle calls=5.37e+37 bases/call<=1.61e+37
+   x=            2 n= 10 m=  100: B_0=3.31e+05 j=1.62e+32 B=5.37e+37 W=5.37e+39 oracle calls=5.37e+41 bases/call<=1.61e+40
+   x=            2 n=100 m=  100: B_0=7.73e+07 j=2.06e+39 B=1.59e+47 W=1.59e+49 oracle calls=1.59e+51 bases/call<=4.78e+49
+   x=            2 n=100 m=10000: B_0=7.73e+07 j=2.06e+43 B=1.59e+51 W=1.59e+55 oracle calls=1.59e+59 bases/call<=4.78e+55
+   x=          1/2 n=  1 m=    1: B_0=1.26e+04 j=8.95e+23 B=1.13e+28 W=1.13e+28 oracle calls=1.13e+28 bases/call<=3.38e+28
+   x=          1/2 n=  2 m=    2: B_0=2.88e+04 j=4.27e+25 B=1.23e+30 W=2.46e+30 oracle calls=4.92e+30 bases/call<=7.38e+30
+   x=          1/2 n=  2 m=    4: B_0=2.88e+04 j=1.71e+26 B=4.92e+30 W=1.97e+31 oracle calls=7.87e+31 bases/call<=5.90e+31
+   x=          1/2 n=  3 m=    3: B_0=4.90e+04 j=4.72e+26 B=2.31e+31 W=6.93e+31 oracle calls=2.08e+32 bases/call<=2.08e+32
+   x=          1/2 n=  3 m=    9: B_0=4.90e+04 j=4.25e+27 B=2.08e+32 W=1.87e+33 oracle calls=1.68e+34 bases/call<=5.61e+33
+   x=          1/2 n=  5 m=    5: B_0=1.03e+05 j=1.21e+28 B=1.24e+33 W=6.19e+33 oracle calls=3.09e+34 bases/call<=1.86e+34
+   x=          1/2 n=  5 m=   25: B_0=1.03e+05 j=3.01e+29 B=3.09e+34 W=7.73e+35 oracle calls=1.93e+37 bases/call<=2.32e+36
+   x=          1/2 n= 10 m=   10: B_0=3.31e+05 j=1.62e+30 B=5.37e+35 W=5.37e+36 oracle calls=5.37e+37 bases/call<=1.61e+37
+   x=          1/2 n= 10 m=  100: B_0=3.31e+05 j=1.62e+32 B=5.37e+37 W=5.37e+39 oracle calls=5.37e+41 bases/call<=1.61e+40
+   x=          1/2 n=100 m=  100: B_0=7.73e+07 j=2.06e+39 B=1.59e+47 W=1.59e+49 oracle calls=1.59e+51 bases/call<=4.78e+49
+   x=          1/2 n=100 m=10000: B_0=7.73e+07 j=2.06e+43 B=1.59e+51 W=1.59e+55 oracle calls=1.59e+59 bases/call<=4.78e+55
+   x=            5 n=  1 m=    1: B_0=1.26e+04 j=8.28e+28 B=1.04e+33 W=1.04e+33 oracle calls=1.04e+33 bases/call<=3.13e+33
+   x=            5 n=  2 m=    2: B_0=2.88e+04 j=3.95e+30 B=1.14e+35 W=2.28e+35 oracle calls=4.55e+35 bases/call<=6.83e+35
+   x=            5 n=  2 m=    4: B_0=2.88e+04 j=1.58e+31 B=4.55e+35 W=1.82e+36 oracle calls=7.28e+36 bases/call<=5.46e+36
+   x=            5 n=  3 m=    3: B_0=4.90e+04 j=4.37e+31 B=2.14e+36 W=6.41e+36 oracle calls=1.92e+37 bases/call<=1.92e+37
+   x=            5 n=  3 m=    9: B_0=4.90e+04 j=3.93e+32 B=1.92e+37 W=1.73e+38 oracle calls=1.56e+39 bases/call<=5.19e+38
+   x=            5 n=  5 m=    5: B_0=1.03e+05 j=1.12e+33 B=1.14e+38 W=5.72e+38 oracle calls=2.86e+39 bases/call<=1.72e+39
+   x=            5 n=  5 m=   25: B_0=1.03e+05 j=2.79e+34 B=2.86e+39 W=7.16e+40 oracle calls=1.79e+42 bases/call<=2.15e+41
+   x=            5 n= 10 m=   10: B_0=3.31e+05 j=1.50e+35 B=4.97e+40 W=4.97e+41 oracle calls=4.97e+42 bases/call<=1.49e+42
+   x=            5 n= 10 m=  100: B_0=3.31e+05 j=1.50e+37 B=4.97e+42 W=4.97e+44 oracle calls=4.97e+46 bases/call<=1.49e+45
+   x=            5 n=100 m=  100: B_0=7.73e+07 j=1.91e+44 B=1.47e+52 W=1.47e+54 oracle calls=1.47e+56 bases/call<=4.42e+54
+   x=            5 n=100 m=10000: B_0=7.73e+07 j=1.91e+48 B=1.47e+56 W=1.47e+60 oracle calls=1.47e+64 bases/call<=4.42e+60
+   x=  67957/25000 n=  1 m=    1: B_0=1.26e+04 j=3.26e+25 B=4.11e+29 W=4.11e+29 oracle calls=4.11e+29 bases/call<=1.23e+30
+   x=  67957/25000 n=  2 m=    2: B_0=2.88e+04 j=1.56e+27 B=4.48e+31 W=8.97e+31 oracle calls=1.79e+32 bases/call<=2.69e+32
+   x=  67957/25000 n=  2 m=    4: B_0=2.88e+04 j=6.22e+27 B=1.79e+32 W=7.17e+32 oracle calls=2.87e+33 bases/call<=2.15e+33
+   x=  67957/25000 n=  3 m=    3: B_0=4.90e+04 j=1.72e+28 B=8.42e+32 W=2.53e+33 oracle calls=7.58e+33 bases/call<=7.58e+33
+   x=  67957/25000 n=  3 m=    9: B_0=4.90e+04 j=1.55e+29 B=7.58e+33 W=6.82e+34 oracle calls=6.14e+35 bases/call<=2.05e+35
+   x=  67957/25000 n=  5 m=    5: B_0=1.03e+05 j=4.39e+29 B=4.51e+34 W=2.25e+35 oracle calls=1.13e+36 bases/call<=6.76e+35
+   x=  67957/25000 n=  5 m=   25: B_0=1.03e+05 j=1.10e+31 B=1.13e+36 W=2.82e+37 oracle calls=7.05e+38 bases/call<=8.45e+37
+   x=  67957/25000 n= 10 m=   10: B_0=3.31e+05 j=5.91e+31 B=1.96e+37 W=1.96e+38 oracle calls=1.96e+39 bases/call<=5.87e+38
+   x=  67957/25000 n= 10 m=  100: B_0=3.31e+05 j=5.91e+33 B=1.96e+39 W=1.96e+41 oracle calls=1.96e+43 bases/call<=5.87e+41
+   x=  67957/25000 n=100 m=  100: B_0=7.73e+07 j=7.51e+40 B=5.81e+48 W=5.81e+50 oracle calls=5.81e+52 bases/call<=1.74e+51
+   x=  67957/25000 n=100 m=10000: B_0=7.73e+07 j=7.51e+44 B=5.81e+52 W=5.81e+56 oracle calls=5.81e+60 bases/call<=1.74e+57
+   growth exponents (from n=10 to n=100, m=n^2, x=1): j ~ n^11.1, B ~ n^13.5, W ~ n^15.5, #calls ~ n^17.5
+D. §9 bounds (ii) and (iii)
+   5460 exact checks of |kappa|<=K, |kappa'|<=K', Phi_min<=Phi<=Phi_max, 0<=Phi'<=(B/y)Phi<=B X' Phi_max
+E. §9 simulated on brute-forced systems (adversarial perturbations)
+   B=(6,) w=(2, 2, 2) x=1 in [1/2,2]: Y = 6, sum|kappa|Z / Y = 2.836e+04, log2 E_1 = 86.8
+      log2 E_3 = 95.8; paper's precision p = 99 bits
+      x~ from (A^5, T) [Z = 1 + 5x verified by brute force], c_X = 2: max |x~ - x| 2^p = 0.300 (<= 1)
+      max |Y~ - Y| 2^p over p = 1..47 and adversarial choices: 2^18.2  (<= E_1 = 2^86.8)
+      floor(F~ + 1/4) = n* for every p >= 17 under these perturbations (paper uses p = 99)
+   B=(6,) w=(2, 2, 2) x=27/10 in [2,3]: Y = 1162261467/500000, sum|kappa|Z / Y = 5.320e+02, log2 E_1 = 89.3
+      log2 E_3 = 94.8; paper's precision p = 98 bits
+      x~ from (A^5, T) [Z = 1 + 5x verified by brute force], c_X = 2: max |x~ - x| 2^p = 0.725 (<= 1)
+      max |Y~ - Y| 2^p over p = 2..47 and adversarial choices: 2^20.4  (<= E_1 = 2^89.3)
+      floor(F~ + 1/4) = n* for every p >= 12 under these perturbations (paper uses p = 98)
+   B=(7,) w=(2, 2, 3) x=3/2 in [1,2]: Y = 37179/64, sum|kappa|Z / Y = 3.656e+03, log2 E_1 = 95.1
+      log2 E_3 = 93.1; paper's precision p = 97 bits
+      x~ from (A^6, T) [Z = 1 + 6x verified by brute force], c_X = 2: max |x~ - x| 2^p = 0.417 (<= 1)
+      max |Y~ - Y| 2^p over p = 1..47 and adversarial choices: 2^21.7  (<= E_1 = 2^95.1)
+      floor(F~ + 1/4) = n* for every p >= 14 under these perturbations (paper uses p = 97)
+   B=(3, 3) w=(3, 2) x=3/2 in [1,2]: Y = 2187/16, sum|kappa|Z / Y = 5.929e+02, log2 E_1 = 80.6
+      x~ from (A^5, T) [Z = 1 + 5x verified by brute force], c_X = 2: max |x~ - x| 2^p = 0.425 (<= 1)
+      max |Y~ - Y| 2^p over p = 1..47 and adversarial choices: 2^17.1  (<= E_1 = 2^80.6)
+   B=(2, 2, 2) w=(2, 2) x=1/2 in [1/4,1]: Y = 3/8, sum|kappa|Z / Y = 2.855e+05, log2 E_1 = 79.8
+      x~ from (A^5, T) [Z = 1 + 5x verified by brute force], c_X = 1: max |x~ - x| 2^p = 0.350 (<= 1)
+      max |Y~ - Y| 2^p over p = 2..47 and adversarial choices: 2^18.1  (<= E_1 = 2^79.8)
+   B=(4, 3) w=(2, 2, 2) x=2 in [1,3]: Y = 1152, sum|kappa|Z / Y = 1.760e+03, log2 E_1 = 109.2
+      x~ from (A^6, T) [Z = 1 + 6x verified by brute force], c_X = 2: max |x~ - x| 2^p = 0.542 (<= 1)
+      max |Y~ - Y| 2^p over p = 1..47 and adversarial choices: 2^21.7  (<= E_1 = 2^109.2)
+
+0 failures, 187.2s
