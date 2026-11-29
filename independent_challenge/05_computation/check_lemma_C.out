@@ -1,0 +1,9 @@
+OK   bins [2, 2] items [2, 2] C-probes 1 A-probes 1 | all structures: 1002 | unpseudoknotted: 574 | satisfying (C1)-(C4): 574
+OK   bins [3] items [2, 2] C-probes 0 A-probes 2 | all structures: 501 | unpseudoknotted: 411 | satisfying (C1)-(C4): 411
+OK   bins [2, 1] items [3] C-probes 1 A-probes 2 | all structures: 272 | unpseudoknotted: 181 | satisfying (C1)-(C4): 181
+OK   bins [2, 2] items [3, 1] C-probes 1 A-probes 1 | all structures: 1002 | unpseudoknotted: 488 | satisfying (C1)-(C4): 488
+OK   bins [1, 1, 1] items [2, 1] C-probes 2 A-probes 1 | all structures: 511 | unpseudoknotted: 405 | satisfying (C1)-(C4): 405
+OK   bins [3, 2] items [2, 2] C-probes 1 A-probes 2 | all structures: 3922 | unpseudoknotted: 2266 | satisfying (C1)-(C4): 2266
+OK   bins [2, 2] items [2, 2] C-probes 2 A-probes 0 | all structures: 627 | unpseudoknotted: 285 | satisfying (C1)-(C4): 285
+OK   bins [4] items [3] C-probes 0 A-probes 3 | all structures: 358 | unpseudoknotted: 248 | satisfying (C1)-(C4): 248
+ALL OK

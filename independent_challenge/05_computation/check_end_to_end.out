@@ -1,0 +1,13 @@
+OK   bins [2, 2] items [2, 2] x = 2 | sum kappa*Z = 32 | Q(m-1,0) = 32
+OK   bins [2, 2] items [2, 2] x = 1 | sum kappa*Z = 2 | Q(m-1,0) = 2
+OK   bins [2, 2] items [2, 2] x = 1/3 | sum kappa*Z = 2/81 | Q(m-1,0) = 2/81
+OK   bins [2, 2] items [2, 2] x = 7/5 | sum kappa*Z = 4802/625 | Q(m-1,0) = 4802/625
+OK   bins [2, 1] items [3] x = 2 | sum kappa*Z = 4 | Q(m-1,0) = 4
+OK   bins [2, 1] items [3] x = 1 | sum kappa*Z = 1 | Q(m-1,0) = 1
+OK   bins [2, 1] items [3] x = 1/3 | sum kappa*Z = 1/9 | Q(m-1,0) = 1/9
+OK   bins [2, 1] items [3] x = 7/5 | sum kappa*Z = 49/25 | Q(m-1,0) = 49/25
+OK   bins [3, 2] items [3, 2] x = 2 | sum kappa*Z = 128 | Q(m-1,0) = 128
+OK   bins [3, 2] items [3, 2] x = 1 | sum kappa*Z = 7 | Q(m-1,0) = 7
+OK   bins [3, 2] items [3, 2] x = 1/3 | sum kappa*Z = 19/243 | Q(m-1,0) = 19/243
+OK   bins [3, 2] items [3, 2] x = 7/5 | sum kappa*Z = 88837/3125 | Q(m-1,0) = 88837/3125
+ALL OK
