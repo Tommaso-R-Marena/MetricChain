@@ -284,3 +284,16 @@ any run of the arm added here.
   the script; geometry and pilot only), with the region of that subset.  **Expectation, not a blind
   prediction**: the certified bound falls by a factor 3 to 30 where the full ladder gave a value, and is
   still more than 5 times the estimate for every eclipsed region at every stride.
+
+**2026-11-29 (directive D-14, stage 0a)** — this note was written at about 05:45 UTC, after the run; the
+registration itself is the commit named here, not this note.
+
+* *Stage 0a of `docs/engineering/phase3/PROPOSAL.md`* has its own frozen protocol,
+  `experiments/eng/phase3/stage0a/PROTOCOL.md`: events, pilot-selection procedure, comparison methods,
+  decision criteria and eleven predictions (Q1 to Q11), with the script that evaluates them.  It was
+  committed as `bac2ccb` and pushed by 03:47:36 UTC; the run started at 03:47:51 UTC and recorded that
+  commit.  What was known at the freeze (an enumeration of the population; a rehearsal on a synthetic
+  stand-in population) is listed in its section 8.
+* *Outcome* (`docs/engineering/phase3/STAGE0A.md`): six of the eleven predictions held (Q1, Q3, Q5, Q8, Q9,
+  Q10); five did not hold as written (Q2, Q4, Q6, Q7, Q11).  The first clause of the proposal's gate is not
+  met.

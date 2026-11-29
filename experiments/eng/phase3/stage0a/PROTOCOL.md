@@ -246,4 +246,20 @@ the same data set).
 
 ## 9. Changes after the freeze
 
-None.
+*Until the run this section read "None."; the frozen version of this file is the one at commit `bac2ccb`.*
+
+**2026-11-29, after the run** (started 03:47:51 UTC, ended 05:33:45 UTC; it recorded commit `bac2ccb` and
+a clean tree).
+
+* **Nothing in sections 1 to 8 was changed**, nor anything in the code of the experiment (`s0a.py`,
+  `exp_s0a.py`) or in the evaluation script (`tables_s0a.py`).  The tables, the criteria and the judgement
+  of the predictions in `results/TABLES_real.md` are the output of the frozen script on the registered run.
+* **Added after the tables had been read**: `posthoc_s0a.py` and its output `results/POSTHOC_real.md`.
+  Its first section recounts the decision criteria from the per-repetition file without importing the
+  evaluation script (same medians, ratios and counts).  Its other sections are descriptive figures quoted
+  in `docs/engineering/phase3/STAGE0A.md`, each labelled there as post hoc; **none enters a decision
+  criterion**.  They were added to explain two predictions that failed (Q2 and Q4), not to revisit the
+  decision.
+* **Outcome**: G1 fails in all three events (R = 4.04, 12.0, 4.36); G2 holds (no wrong certified value);
+  the first clause of the gate is not met; V1 is not violated.  Outcome 1 of section 6 applies.  Six of the
+  eleven predictions held (Q1, Q3, Q5, Q8, Q9, Q10); five did not hold as written (Q2, Q4, Q6, Q7, Q11).

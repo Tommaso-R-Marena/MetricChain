@@ -341,3 +341,18 @@ commit that adds or last changes the files named).  Costs are in
 | Result | `docs/engineering/phase3/REPORT.md`; raw tables and logs in `experiments/eng/phase3/results/` |
 | Validation | two independent referees (`docs/engineering/phase3/reviews/`); the headline numbers reproduced by referee B's own code and by Division 9's; 11 of 23 registered predictions held |
 | Limitation | synthetic one-dimensional models; one replay without ground truth; experiments G and E were not blind when they ran; E was restarted twice before producing a result |
+
+## X-021  Stage 0a: the certificate with windows chosen from a pilot, on stored frames of a public data set used as an exact finite population (directive D-14)
+
+| | |
+|---|---|
+| Purpose | decide the first clause of the gate of `docs/engineering/phase3/PROPOSAL.md`: is the one-sided certificate, with windows chosen from a pilot, within a factor 2.5 in logarithmic excess of the standard interval at `N = 10⁵`, with no wrong bound |
+| Protocol | `experiments/eng/phase3/stage0a/PROTOCOL.md`: events, pilot-selection procedure, comparison methods, decision criteria, eleven predictions; committed with the code and the evaluation script as `bac2ccb` and pushed before any draw from the population |
+| Code | `experiments/eng/phase3/stage0a/s0a.py`, `exp_s0a.py`, `tables_s0a.py` (frozen); `enumerate_population.py`; `posthoc_s0a.py` (added after the run); library `src/metricchain_eng/certinf/` unchanged |
+| Seeds | `numpy.random.SeedSequence([20261129, 10, event, N, repetition])`, ten streams per repetition |
+| Data | mdshare "alanine dipeptide, 3 × 250 ns", backbone torsions (CC BY 4.0; SHA-256 `f5ad3076…d5717`, 6 MB; not stored in the repository): 750 000 points used as the configuration space, not as a simulation |
+| Environment | local, seven processes, the project's Python environment started in isolated mode; no remote computation |
+| Result | `docs/engineering/phase3/STAGE0A.md`; tables `experiments/eng/phase3/stage0a/results/TABLES_real.md`; every repetition in `results/s0a_real.json.gz` |
+| Outcome | **first clause not met**: ratio 4.04, 12.0, 4.36 in the three events (allowed 2.5); no wrong certified value in 10 800 certificates per class; 6 of 11 registered predictions held.  Recommendation by the frozen rule: close this line, keep its mathematics |
+| Validation | six unit tests (`tests/eng/test_stage0a.py`); a rehearsal on a synthetic stand-in population; the criteria recounted by a second script that shares no code with the evaluation script.  **No independent referee** |
+| Limitation | exact independent draws from a finite population: a test of the method on a realistic geometry, **not of molecular-dynamics sampling**; one data set, three events fixed by us, isotropic windows on a fixed grid; a few descriptive figures are post hoc |

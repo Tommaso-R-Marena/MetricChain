@@ -597,3 +597,22 @@ ahead of the clock (now always read from `date -u`); experiment E was started th
 that spins at the rounding floor; a stride taken from the whole series, which violates a hypothesis of the
 theorem); a `pkill -f` pattern matched its own shell (use the task's own stop instead); one post hoc control
 arm was ill-conceived (a region centred at the truth always contains it).
+
+**Added 2026-11-29, about 05:45 UTC (directive D-14, stage 0a).**  The research owner authorized stage 0a of
+the Phase III proposal alone.  It is **complete; the division has stopped again**.  Read
+`docs/engineering/phase3/STAGE0A.md`.  In one sentence: on the stored frames of a public alanine-dipeptide
+data set, used as an exact finite population, the certificate with windows chosen from a pilot was never
+wrong and is 4.0, 12.0 and 4.4 times wider than the standard interval in logarithmic excess, where the gate
+fixed in advance allowed 2.5 — so the gate fails and the recommendation is to close this line and keep its
+mathematics.  Stages 0b, 0c and 1 were not started; no Modal command, no simulation, no subagent, no
+message to another division.  Nothing is scheduled.  The hard stop for computation remains 2026-11-30
+15:00 US Eastern (20:00 UTC).  What went wrong or was misjudged in this stage, and what it changed: the
+proposal understated the cost about tenfold and misstated the size of the download (measured in a
+rehearsal and corrected in the protocol before the run: time a job before promising its cost); five of
+eleven predictions failed, two of them — the ordering of the events, and the certificate against the
+binomial bound for the rarest event — because a rehearsal on a landscape written down by us did not have
+the real geometry (a stand-in population is good for debugging and poor for forming expectations); the
+large-sample variance formula for a design that does not sample the target is dominated by points that
+are essentially never drawn, which a first version of a unit test mistook for a bug; the design rule
+minimises the variance of the estimate, which is the wrong objective for the certificate when the event
+borders a populated basin (more windows made it worse there).

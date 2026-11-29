@@ -1,8 +1,25 @@
 # Status of the Computational Research Division
 
-*Updated 2026-11-28 at the end of the Phase III checkpoint under directive D-13 (the commit time is
-authoritative).  Phase II branch: `research/phase2-certified-inference`.  Phase I branch, unchanged since
-its halt: `research/ubuntu-engineering`.*
+*Updated 2026-11-29 at the end of stage 0a under directive D-14 (the commit time is authoritative).  Phase II
+branch: `research/phase2-certified-inference`.  Phase I branch, unchanged since its halt:
+`research/ubuntu-engineering`.*
+
+## Directive D-14 (2026-11-29, about 03:00 UTC): stage 0a of the Phase III proposal — COMPLETE; the gate fails; the division has stopped
+
+*Updated 2026-11-29 at about 05:45 UTC.*  One experiment, authorized alone: the stored frames of a public
+alanine-dipeptide data set as an exact finite population.  Start with `docs/engineering/phase3/STAGE0A.md`.
+
+| item | state |
+|---|---|
+| freeze | events, pilot-selection procedure, comparison methods, decision criteria, eleven predictions and the evaluation script committed as `bac2ccb` and pushed before any draw from the population; the run recorded that commit and a clean tree |
+| result against the frozen criteria | **first clause of the gate not met**: the certificate, with windows chosen from a pilot, is 4.04, 12.0 and 4.36 times wider than the standard interval in logarithmic excess at 10⁵ draws (allowed 2.5); **no wrong certified value** in 10 800 certificates per class |
+| recommendation | by the rule fixed before the run: **close this line of work, keep its mathematics** (corrected theorems, interval routine with proven ends) as a documented result; no stage 0b, 0c or 1; no molecular-dynamics campaign |
+| also found | for the rarest event (probability 7.7·10⁻⁵) the certificate is a third below the exact binomial bound at both budgets, which was not predicted; the standard interval is calibrated except for that event at the smaller budget (15 % wrong at a nominal 5 %); no cell in which the standard interval is wrong in more than 15 % of runs while the certificate is below the binomial bound; 6 of 11 registered predictions held |
+| what it is not | **not a validation of molecular-dynamics sampling**: every draw was an exact independent draw from a finite set |
+| software | `experiments/eng/phase3/stage0a/` (protocol, code, results); six new tests; the library `src/metricchain_eng/certinf/` is unchanged |
+| messages | none sent, none read; no synchronisation with the other divisions |
+| remote computation | **none.  No Modal command was issued; billed cost $0.00.**  Local: about twelve CPU-hours |
+| monitoring | none scheduled; no polling; no subagent |
 
 ## Directive D-13 (2026-11-28, about 20:10 UTC): Phase III checkpoint — COMPLETE; the division has stopped and awaits authorization
 

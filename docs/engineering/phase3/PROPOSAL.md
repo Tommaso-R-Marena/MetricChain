@@ -4,6 +4,16 @@
 for a subsequent molecular simulation campaign if the evidence warrants one".  This is a proposal, not a
 decision; nothing in it is authorized, and nothing in it has been started.*
 
+> **Added 2026-11-29 (directive D-14).**  The research owner authorized stage 0a (section 2 below) and
+> nothing else.  It has been run against criteria frozen before the run: **the first clause of the gate at
+> the end of section 2 is not met** — the one-sided certificate, with windows chosen from the pilot, is 4.0, 12.0 and
+> 4.4 times wider than the standard interval in logarithmic excess at N = 10⁵ (allowed: 2.5), with no wrong
+> bound.  By this proposal's own rule the gate fails whatever stage 0c might show, and the recommendation
+> is to close this line and keep its mathematics.  Result: [`STAGE0A.md`](STAGE0A.md).  Stages 0b, 0c and 1
+> have not been started and are not proposed.  Two figures in the description of stage 0a below were
+> wrong and were corrected in the protocol before the run: the download is 6 MB, not "about 50 MB", and
+> the cost was about twelve CPU-hours, not "of the order of one".  The text below is unchanged.
+
 ## 1. Recommendation
 
 **The evidence does not warrant a molecular-dynamics campaign, on Modal or elsewhere, at this stage.**  The

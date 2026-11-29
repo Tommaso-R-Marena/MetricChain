@@ -903,3 +903,10 @@ substantial work has already been invested in it."
 * *Waiting*: the run is one background job that reports once, at its exit; nothing polls.
 * *End*: results committed and pushed, recommendation given against the frozen criteria, then stop.
   Hard stop 2026-11-30 15:00 Eastern (20:00 UTC) unchanged.
+
+**Closed 2026-11-29, about 05:45 UTC.**  Protocol frozen and pushed as `bac2ccb` before the run; run from
+03:47:51 to 05:33:45 UTC at that commit.  **Outcome: the first clause of the gate is not met** (ratio 4.04,
+12.0, 4.36 in the three events; allowed 2.5); no wrong certified value.  Recommendation by the frozen rule:
+close this line of work and keep its mathematics (`phase3/STAGE0A.md`).  Stages 0b, 0c and 1 were not
+started.  No Modal command, no simulation, no subagent, no message to another division.  The division has
+stopped and awaits the research owner's word.
