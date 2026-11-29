@@ -2,6 +2,8 @@
 
 Labels: **[P]** proved here, **[K]** quoted, **[X]** also checked by exhaustive computation,
 **[L]** the named statement is machine-checked in Lean (`04_proofs/lean`, see `LEAN_REGISTER.md`).
+Written by an AI session; read by no human.  An AI referee report on Parts II–IV is
+`06_reviews/REVIEW_C_parts_II_IV.md`.
 
 ---
 
@@ -87,37 +89,66 @@ Lemma IV.3 on three systems at three values of `x`.)
 Notation of the frozen statement: (H1) = base-pair matching model, unpseudoknotted structures, unbounded
 number of strands; (H2) = base-pair stacking model, one strand, pseudoknots allowed; `x` (or `θ`) the
 Boltzmann factor `e^{δ/(k_B T)}`; "grey at `(T, M)`" = polynomial-time Turing reduction all of whose
-oracle calls are at the same temperature and for the unmagnified model.
+oracle calls are at the same temperature and for the unmagnified model; (R1) `#SSEL ≤ PF`, (R2)
+`dMFE ≤ dPF`, (R3) `PF ≤ dPF`.  (TM), (TM⁺) are the hypotheses of Part III: (TM) holds for `θ = e^α`,
+`α ≠ 0` algebraic — in particular whenever `1/(k_B T)` is rational — and for Lebesgue-almost every `θ`;
+it fails for every algebraic `θ`.
 
-| | (R1) `#SSEL ≤ PF` | (R2) `dMFE ≤ dPF` | (R3) `PF ≤ dPF` |
+| setting, temperature | (R1), (R2), (R3) | by | kind of result |
 |---|---|---|---|
-| **(H1), every rational `x > 0`** | **grey** — Corollary 10.1 (via Theorem 1: `PF` is #P-hard at fixed `x`) | **grey** — Corollary 10.1 | **grey** — Corollary 10.1 |
-| (H1), real `x` with polynomial-time approximations (e.g. `x = e^{1/(k_BT)}`, `1/(k_BT)` algebraic) | **grey**, with approximate oracles — Theorem 1′ | **grey** — Theorem 1′ and binary search | **grey** (PF as the list of level counts) |
-| (H2), `θ` satisfying (TM) (e.g. `1/(k_B T)` non-zero algebraic) | **grey and instance-preserving** — Corollary III.3; application of Reinhart–De les Coves' technique, uses [DSW] Thm 32 only for the *hardness* statement | **grey**, instance-preserving | **grey**, instance-preserving |
-| (H2), `θ` algebraic (e.g. rational `x`) | **open** | **open** | for rational `x`: grey in the sense "the exact rational value" (binary search, as in Corollary 10.1(a), valid for every integer-level model); open in the sense "all level counts" |
-| settings where PF (magnified) is in P | trivial (all five problems are in P) | trivial | trivial |
-| *every* integer-level energy model, `θ` satisfying (TM) | grey, instance-preserving (Cor. III.3) | grey | grey |
-| *every* integer-level energy model, `θ` algebraic | **impossible** unless #P ⊆ FP (Theorem III.5) | **impossible** unless P = NP | for rational `θ`: grey in the sense "the exact rational value" |
+| **(H1), every `x > 0`** (every `0 < T < ∞`, and also `x ≤ 1`) | **grey** (not instance-preserving) | Theorem 1 (rational `x`, exact oracle), Theorem 1′ (real `x`, approximate oracle), Corollary 10.1; both strand conventions (Theorem 1-ind) | new construction; two AI referee reports, exhaustive checks, partial Lean formalisation |
+| (H1), `θ` with (TM) | also grey and instance-preserving (up to one call) | Corollary III.3 with [DSW] Theorem 37 | application of a published technique |
+| **(H2), `θ` with (TM)**: every `T` with `1/(k_B T)` algebraic; Lebesgue-almost every `T` | **grey**, instance-preserving up to one call on the strand `CCGG` | Corollaries III.3, III.4, III.7 with [DSW] Theorem 32 | application of a published technique (Reinhart–De les Coves, Lemma 42) plus a standard metric lemma |
+| **(H2), `θ` without (TM)**: a null set that contains every algebraic `θ > 1` (e.g. `x = 2`) | **open** ((R3) holds in the weak sense "the exact rational value" when `θ` is rational) | — | — |
+| (H2), `θ = 1` (infinite temperature; not a temperature of the frozen statement) | (R1) **fails** unless #P ⊆ FP | remark below | elementary |
+| every integer-level model with a fixed quantum, `θ` with (TM⁺) | grey, instance-preserving | Corollary III.3 | application of a published technique |
+| every integer-level model, `θ` algebraic | (R1) **impossible** for some model unless #P ⊆ FP; (R2) unless P = NP | Theorem III.5 | elementary; the model is contrived |
+| settings where the magnified PF is in P | trivial (all five problems are in P) | [DSW] Corollary 26 | — |
+
+*Remark (`θ = 1` in (H2)).*  With pseudoknots allowed, every set of disjoint complementary pairs of the
+strand is a structure, so the number of structures is
+`(Σ_k C(n_A, k) C(n_T, k) k!)·(Σ_k C(n_C, k) C(n_G, k) k!)` (`n_A`, … the numbers of letters), computable in
+polynomial time, while counting the structures with a given number of stackings is #P-complete ([DSW]
+Theorem 32).  So in (H2), unlike (H1), fixed-`θ` hardness cannot hold for every `θ > 0`; a proof for
+algebraic `θ > 1` must use `θ ≠ 1`.  (In (H1) the point `x = 1` is #P-hard, Corollary 1.1.)
 
 In the terms of §8 of the frozen statement:
 
-* **(P1) is achieved for (H1)**: all of (R1)–(R3), at every fixed temperature — indeed for every
+* **(P1) is achieved for (H1)**: all of (R1)–(R3), at every fixed temperature — indeed for every real
   `x > 0`, including `x = 1` and `x < 1` — in both strand conventions.  The mechanism (probe strands and
   length scaling) does not use magnification, transcendence, or the reduction from 3-dimensional
-  matching.
-* **(P2) is achieved for (H2)**: at temperatures whose Boltzmann factor has a polynomial transcendence
-  measure.  This is an application of a published technique and relies on [DSW] Theorem 32 for the
-  hardness of counting.
+  matching.  This is the new mathematics of this investigation.
+* **(P2) is achieved for (H2)**, in a strong form: at every temperature with `1/(k_B T)` algebraic and at
+  Lebesgue-almost every temperature.  This is an application of a published technique and relies on
+  [DSW] Theorem 32 for the hardness of counting; we claim no new idea in it.
 * **(P4)**: the model-independent form of the question has a complete answer in terms of the arithmetic
-  of the Boltzmann factor (Theorems III.2, III.5), up to transcendental numbers without a known measure.
-* **Not achieved — the complete resolution.**  (R1)–(R3) in (H2) at algebraic Boltzmann factors are
-  open.  We have no magnification-free reduction there and no evidence against one.
+  of the Boltzmann factor (Corollary III.3, Theorem III.5), up to transcendental numbers without a
+  transcendence measure.
+* **Not achieved — the complete resolution.**  The frozen target is "(R1)–(R3) in (H1) and (H2) for
+  every `T > 0`".  In (H2) the temperatures whose Boltzmann factor is algebraic (and the other `θ`
+  without (TM)) are not covered.  We have no magnification-free reduction there and no evidence
+  against one; `03_research/FAILED_APPROACHES.md`, section D, records what was tried.
 
 **The original question, "Can all red arrows be made grey?", is therefore not fully resolved.**
-What is established: yes in the multi-strand setting at every temperature; yes for every model at
-temperatures with a transcendental Boltzmann factor of the form `e^{algebraic}`; no for general energy
-models at algebraic Boltzmann factors; unknown for the stacking model with pseudoknots at algebraic
-Boltzmann factors.
+
+How much is resolved depends on how "temperature" is formalised, and we state both readings.
+
+1. *Temperature given as a rational number* (with `k_B` and the energy unit rational, as in the exact
+   SI values — the natural bit-model reading of "Input: … a temperature `T`").  Then every Boltzmann
+   factor is `e^{rational}`, (TM⁺) holds, and **all three red arrows can be made grey, even
+   instance-preserving, for every integer-level energy model with a fixed quantum** (Corollary III.3) —
+   in particular in (H1) and (H2).  But this answer is an application of a recent published technique;
+   it rests on the transcendence of `e`, needs partition-function values with `Θ(n³ log n)` correct
+   bits, and gives no insight into the combinatorics.  It does not cover models whose energy quantum
+   shrinks with the input size (the nearest-neighbour model with logarithmic precision), for which a
+   transcendence measure uniform in the denominator would be needed.
+2. *Boltzmann factor as an arbitrary real parameter* (the reading of the frozen statement, and the one
+   in which a "completely different strategy" is a combinatorial statement).  Then: **yes in (H1) for
+   every `x > 0`** (Theorems 1, 1′ — robust, combinatorial, exact for rational `x`); **yes in (H2) for
+   almost every `θ`, open for algebraic `θ`**; and **no for general energy models at algebraic `θ`**
+   (Theorem III.5), so that no model-independent magnification-free reduction can exist — the answer
+   for a given model at an algebraic Boltzmann factor must use the structure of the model, as Part I
+   does for the base-pair model.
 
 ---
 
@@ -127,9 +158,9 @@ Boltzmann factors.
 |---|---|---|---|
 | Theorem 1, 1′, 1-ind | counting perfect matchings of bipartite graphs is #P-complete | Valiant 1979 | from memory; classical |
 | Corollary 10.1(c) | — (dMFE ∈ NP follows from Proposition II.6) | — | — |
-| Theorem III.2, Cor. III.3, III.4 | transcendence measure of `e^α` | Cijsouw 1974, Theorem 1 | statement read in the original |
+| Theorem III.2, Cor. III.3, III.4, III.7 | transcendence measure of `e^α` | Cijsouw 1974, Theorem 1 | statement read in the original |
 | Theorem III.2 | LLL returns a vector within `2^{(M−1)/2}` of the shortest | Lenstra–Lenstra–Lovász 1982 | from memory; classical |
-| Corollary III.4 (H2) | `#BPS` is #P-complete | [DSW] Theorem 32 | proof read; relies on [DSW] Lemma 31 and Garey–Johnson's reduction, not re-proved here |
+| Corollary III.4, III.7 (H2) | `#BPS` is #P-complete | [DSW] Theorem 32 | proof read; relies on [DSW] Lemma 31 and Garey–Johnson's reduction, not re-proved here |
 | Theorem III.5 | counting unpseudoknotted structures of one strand is in P; #SAT is #P-complete; SAT is NP-complete | classical | from memory |
 
 Theorem 1 does **not** depend on [DSW] Theorem 37 or on the reduction of Condon–Hajiaghayi–Thachuk.
@@ -139,9 +170,13 @@ Theorem 1 does **not** depend on [DSW] Theorem 37 or on the reduction of Condon�
 ## IV.4 What a specialist should check first
 
 1. Lemma 3.2 (sufficiency) and Proposition 4.2 — the structure theory of walled packing systems; all
-   later steps rest on them.  They are checked exhaustively on small systems only.
-2. Lemma 5.5 — the only analytic step; its constants are far from optimal and were not optimised.
-3. Whether Proposition 7.1 (the direct reduction from exact bin packing to the base-pair model with
-   single-base "wall" strands) is already known; we did not find it.
-4. Whether Theorem 1 (or the statement for `x = 1`: counting unpseudoknotted multi-strand structures is
-   #P-hard) is already known; see `06_reviews/PRIOR_ART_ASSESSMENT.md`.
+   later steps rest on them.  They are checked exhaustively on small systems only (by the authors and,
+   independently, by referee A).
+2. Lemma 5.5 — the only analytic step; its constants are far from optimal and were not optimised.  It
+   cannot be tested at the scale at which it is used: at computable sizes the non-exact assignments are
+   not yet dominated, so the theorem rests on the proof of this lemma (referee B; partly in Lean).
+3. Whether Theorem 1 (or the statement for `x = 1`: counting unpseudoknotted multi-strand structures is
+   #P-hard) is already known; see `06_reviews/PRIOR_ART_ASSESSMENT.md` — in particular the thesis of
+   A. Shalaby (Maynooth, defended November 2026) was not accessible.
+4. Part II, Proposition II.6 (unpseudoknottedness is decidable in polynomial time), which is used for
+   the membership statements in Corollary 10.1 and Corollary 1.1.

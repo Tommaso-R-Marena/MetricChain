@@ -1,0 +1,40 @@
+# review_B_code — the referee's own tests for REVIEW_B_analysis.md
+
+Python 3 standard library only (run with Python 3.13).  Everything was written from the formulas in
+`04_proofs/PART_I_fixed_temperature_hardness_BPM.md`; `05_computation/` was not opened until all the
+tests below had finished (afterwards one cross-check against the numbers printed in
+`05_computation/dominance_numerics.out` was made; they agree to all printed digits).
+
+These scripts test statements; they prove nothing.  Every script exits with status 0 iff no check failed.
+
+| file | what it tests | size | run time (4-core VM, one core per run) |
+|---|---|---|---|
+| `psi_lib.py` | library: `Psi_x(a,r;N)` four ways (definition by power series; the formula printed in §8; the referee's closed form `Σ_i C(a,i)(x−1)^i C(N−i+a+2r,a+2r)`; the referee's three-term recurrence for `[z^n]ρ^a`), `μ`, `E ξ²`, `V`, `ζ`, `z_1` | — | — |
+| `brute_lib.py` | library: all unpseudoknotted structures of a walled packing system, straight from the definitions of §1.1 (no lemma of the text used); `κ_{r,s}` of Lemma 3.5; right-hand side of Prop. 4.2 | — | — |
+| `t1_identity_51.py` → `.out` | (5.1) with the law of `S_a` obtained by convolution, edge cases `a=0`, `N=0`, `r=0`; the four evaluations of `Ψ`; Lemma 4.1 | 13 300 exact rational checks | 1 s |
+| `t2_lemma52_53.py` → `.out` | Lemma 5.2 (a)(b)(c), `V > 5`; Lemma 5.3 on exact laws of `S_a` with the tightest admissible `V` | 16 values of `x ∈ [10⁻⁶, 10⁶]`, 6 400 grid points; 7 071 tail events | 2 s |
+| `t3_bins.py main` → `t3_bins_main.out` | every per-bin inequality in the proof of Lemma 5.5 at the smallest `j` with `N ≥ 16V(B_0+1)²`: (5.2), Chebyshev step, (5.4), `t ≥ d/2`, the three tail bounds, (5.5) | 11 pairs `(x, B_0)`, `x ∈ {1/100,…,100}`, `B_0 ≤ 30`, `B` up to 92 280 | 3 min |
+| `t3_bins.py extreme_large_x` / `extreme_small_x` → `.out` | the same for `x = 10⁴` (`B = 80 778`) and `x = 10⁻³` (`B = 51 972`) | 3 overfull bins each | 10.5 min / 5.5 min |
+| `t3_bins_x1e-4_PARTIAL_killed_at_15min.out` | the same for `x = 10⁻⁴` (`B = 159 168`): **incomplete** — stopped by the time limit after the exact bin and one overfull bin (both passed) | — | > 15 min |
+| `t4_ratio.py part1..part4` → `t4_ratio_part*.out` | the true ratio `R(j) = Σ_{β not exact} ω(β)/ω*` for nine instances of setting 5.4 (`m ≤ 5`, `B_0 ∈ {7,9,13,16,20}`, one of them with no exact map), `x ∈ {10⁻⁴,…,10⁴}`, exact `Ψ`, all `m^k` maps (DP cross-checked against explicit enumeration) | `j` up to 7 000, `B` up to 54 260 | 3 + 3 + 4 + ≤ 10 min |
+| `t4_ratio.py bounds` → `t4_ratio_bounds.out` | (5.4), (5.5), the per-β "Comparison" bound and the bound on the sum, for all maps of 8 (instance, x) pairs at the smallest `j` allowed by (5.2) | — | 35 s |
+| `t5_bruteforce_chain.py full` → `.out` | `Σ_{r,s} κ_{r,s} Z(r,s) = Σ_β Π_b r_b! x^{2r_b} Ψ_x(…)` with `Z(r,s)` by brute force from the definitions; the reduced enumerator is validated against a fully naive one (labelled probes, all strand orders) | 17 systems, up to 3 bins / 3 items / 3 173 888 reduced structures; 4 values of `x` | 3.5 min |
+| `t6_sec8_sec9.py` → `.out` | step 2 of §8; the last display of Lemma 5.5 at `j ≥ J` (80-digit decimals, 16 000 parameter sets); sizes produced by the algorithm of §8; §9 (ii), (iii); §9 simulated with adversarial perturbations on brute-forced systems (whole pipeline for two `m = 1` instances of setting 5.4) | see output | 9 min |
+| `t7_precision_vs_size.py` → `.out` | `log₂E_3 + 3` of §9 for the parameters of §8, against `N log₂ N` | 33 rows | < 1 s |
+
+Reproduce:
+
+```bash
+cd independent_challenge/06_reviews/review_B_code
+python3 t1_identity_51.py > t1_identity_51.out
+python3 t2_lemma52_53.py  > t2_lemma52_53.out
+for g in main extreme_large_x extreme_small_x; do python3 t3_bins.py $g > t3_bins_$g.out; done
+for g in part1 part2 part3 part4 bounds; do python3 t4_ratio.py $g > t4_ratio_$g.out; done
+python3 t5_bruteforce_chain.py full > t5_bruteforce_chain.out
+python3 t6_sec8_sec9.py > t6_sec8_sec9.out
+python3 t7_precision_vs_size.py > t7_precision_vs_size.out
+```
+
+What is **not** reached: `j ≥ J` (for the smallest instances `J ≈ 10¹⁰`–`10¹⁵`, for the instances of
+Lemma 6.1 `J ≥ 7·10²⁰`); any instance produced by Lemma 6.1 (`B_0 ≥ 12 607`) other than through the
+closed-form size computations in `t6`; an end-to-end run of the algorithm of §8 with more than one bin.

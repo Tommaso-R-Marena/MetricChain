@@ -26,3 +26,22 @@ cross-check of the DP against explicit enumeration of all m^k maps:
    max of R on grid at j = 2 (ln R = 20.73); decreasing after the max: True; j_emp (R < 1/2 from here on) = 277; fitted rate -dlnR/dj = 7.186e-02; J(Lemma 5.5) = 1.082e+11   [4.1s, reached j = 1225, B = 8575]
 
 === H  m=3 B0=13 {4^5,5^3,4? ...}, x = 1/1  (n* = 540, m^k = 19683); proof rate 1/Lambda = 1.488e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 3.846e-02
+   j: ln R(j)   1: 8.03  7: 6.84  13: 6.52  19: 6.28  25: 6.04  31: 5.81  37: 5.57  55: 4.88  85: 3.72  115: 2.57  145: 1.41  175: 0.25  220: -1.48  438: -9.88  870: -26.52  1723: -59.39  1930: -67.36
+   max of R on grid at j = 1 (ln R = 8.03); decreasing after the max: True; j_emp (R < 1/2 from here on) = 200; fitted rate -dlnR/dj = 3.853e-02; J(Lemma 5.5) = 2.215e+11   [7.1s, reached j = 1930, B = 25090]
+
+=== H  m=3 B0=13 {4^5,5^3,4? ...}, x = 1/4  (n* = 540, m^k = 19683); proof rate 1/Lambda = 1.190e-03, heuristic Gaussian rate sqrt(x)/(2 B_0) = 1.923e-02
+   j: ln R(j)   1: 8.31  7: 7.36  13: 6.89  19: 6.69  25: 6.55  31: 6.42  37: 6.30  55: 5.95  85: 5.37  115: 4.79  145: 4.21  175: 3.63  220: 2.76  438: -1.44  870: -9.76  1225: -16.60
+   max of R on grid at j = 1 (ln R = 8.31); decreasing after the max: True; j_emp (R < 1/2 from here on) = 438; fitted rate -dlnR/dj = 1.927e-02; J(Lemma 5.5) = 2.678e+11   [58.1s, reached j = 1225, B = 15925]
+
+summary: instance | x | j_emp | fitted rate | proof rate 1/Lambda | sqrt(x)/(2B_0) | J
+   E  m=3 B0=16 {5^7,6,7} (no exact map)    | 1/1            | 277    | 3.129e-02 | 1.225e-03 | 3.125e-02 | 4.020e+11
+   E  m=3 B0=16 {5^7,6,7} (no exact map)    | 5/1            | 115    | 6.993e-02 | 1.199e-03 | 6.988e-02 | 7.106e+11
+   F  m=3 B0=20 {6^3,7^6}                   | 1/1            | 311    | 2.502e-02 | 9.921e-04 | 2.500e-02 | 7.668e+11
+   F  m=3 B0=20 {6^3,7^6}                   | 4/1            | 155    | 5.003e-02 | 9.921e-04 | 5.000e-02 | 1.189e+12
+   G  m=5 B0=7  {2^10,3^5}                  | 1/1            | 277    | 7.186e-02 | 2.604e-03 | 7.143e-02 | 1.082e+11
+   H  m=3 B0=13 {4^5,5^3,4? ...}            | 1/1            | 200    | 3.853e-02 | 1.488e-03 | 3.846e-02 | 2.215e+11
+   H  m=3 B0=13 {4^5,5^3,4? ...}            | 1/4            | 438    | 1.927e-02 | 1.190e-03 | 1.923e-02 | 2.678e+11
+
+proof's bounds at j_0 := min{ j : j B_0 - 6 >= 16 V (B_0+1)^2 }:
+
+0 failures, 220.7s

@@ -84,6 +84,7 @@ def run(B, w, extra_r=1):
     print(f"   Proposition 3.4: identity of polynomials verified for {len(Z)} pairs (r, s)")
     # ---- Lemma 3.5
     target = ptrim(Q.get((m - 1, 0), []))
+    verdicts = []
     for variant in (0, 1, 2):
         Y = {}
         for r in range(0, m):
@@ -96,11 +97,12 @@ def run(B, w, extra_r=1):
                 print("LEMMA 3.5 FAILS", B, w, Y, target)
                 sys.exit(1)
         else:
-            trivially_same = (variant == 2 and m % 2 == 1) or (variant == 1 and W == 0)
-            if Ypoly_ok and not trivially_same and target != []:
-                print("WARNING: wrong-sign variant", variant, "also gives Q(m-1,0) for", B, w)
+            # variant 2 coincides with the true sign when m is odd; variant 1 when W = 0
+            same_formula = (variant == 2 and m % 2 == 1) or (variant == 1 and W == 0)
+            verdicts.append(f"variant {variant}: " + ("identical to the true formula here" if same_formula
+                                                      else ("rejected" if not Ypoly_ok else "NOT rejected")))
     print(f"   Lemma 3.5: sum kappa_(r,s) Z(r,s) == Q(m-1,0) = {target} exactly (Laurent polynomial identity); "
-          f"wrong-sign variants rejected")
+          f"wrong-sign controls: {'; '.join(verdicts)}")
     # numerical form at fixed rational x
     for x in (Fraction(3, 2), Fraction(2, 7), Fraction(1)):
         y = Fraction(0)

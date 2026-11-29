@@ -1,6 +1,7 @@
 # Part III — The arithmetic of the Boltzmann factor: one unmagnified call suffices at transcendental temperatures, and cannot suffice in general at algebraic ones
 
-Labels: **[P]** proved here, **[K]** quoted from the literature.
+Labels: **[P]** proved here, **[K]** quoted from the literature.  Written by an AI session; read by no
+human.  An AI referee report on Parts II–IV is `06_reviews/REVIEW_C_parts_II_IV.md`.
 
 **Attribution, stated first.**  Theorem III.2 below is an *application of a published technique*.
 That one sufficiently precise value of a partition function at inverse temperature 1 determines all
@@ -43,18 +44,23 @@ distinguishable).
 ```
 
 for every non-constant polynomial `P ∈ ℤ[X]` of degree at most `d ≥ 1` and with coefficients of absolute
-value at most `H ≥ 1`; and rational approximations of `θ` to within `2^{−p}` are computable in time
-polynomial in `p`.
+value at most `H ≥ 1`.
 
-**Theorem III.1 (Cijsouw 1974) [K].**  If `α ≠ 0` is an algebraic number, then `θ = e^α` satisfies the
-first part of (TM): "there exists an effectively computable number `C_4 = C_4(α) > 0` such that
+**Hypothesis (TM⁺).**  (TM) holds and rational approximations of `θ` to within `2^{−p}` are computable in
+time polynomial in `p`.
+
+(TM) fails for every algebraic `θ` (take `P` a multiple of the minimal polynomial).  It holds for
+`θ = e^α`, `α ≠ 0` algebraic (Theorem III.1), and for Lebesgue-almost every `θ` (Lemma III.6).
+
+**Theorem III.1 (Cijsouw 1974) [K].**  If `α ≠ 0` is an algebraic number, then `θ = e^α` satisfies
+(TM): "there exists an effectively computable number `C_4 = C_4(α) > 0` such that
 `exp{−C_4 N² S}` is a transcendence measure of `e^α`", where `S = N + log H` and a transcendence measure
 `f` of `σ` is a positive function with `|P(σ)| > f(N, H)` "for all non-constant polynomials `P` of degree
 at most `N` and with integral coefficients of absolute values at most `H`".
 (P. L. Cijsouw, Compositio Math. 28 (1974) 163–178, Theorem 1 and §1; statement read in the original.
 For real algebraic `α`, `e^α` is real and its approximations are computable in polynomial time.)
 
-So (TM) holds for `θ = e^{δ/(k_B T)}` whenever `δ/(k_B T)` is a non-zero real algebraic number — in
+So (TM⁺) holds for `θ = e^{δ/(k_B T)}` whenever `δ/(k_B T)` is a non-zero real algebraic number — in
 particular whenever it is rational, e.g. for every rational temperature when `δ` and `k_B` are rational
 in the chosen units (with the exact SI values of the Boltzmann and Avogadro constants and the
 thermochemical calorie, `k_B` in kcal/(mol·K) is rational).
@@ -64,14 +70,17 @@ thermochemical calorie, `k_B` in kcal/(mol·K) is rational).
 ## III.2 Decoding one value
 
 **Theorem III.2 (decoding) [P]; technique of Reinhart–De les Coves, Lemma 42.**  Let `θ` satisfy (TM).
-There are a polynomial `p*(K, h)` and a polynomial-time algorithm with the following property.  Given
-integers `K, h ≥ 1` and a rational `z` such that
+There are polynomials `p*(K, h)`, `p**(K, h)` and a polynomial-time algorithm with the following
+property.  Given integers `K, h ≥ 1`, a rational `θ̃` with `|θ̃ − θ| ≤ 2^{−p**(K, h)}`, and a rational `z`
+such that
 
 ```
 | z − Σ_{k=−K}^{K} N_k θ^k | ≤ 2^{−p*(K, h)}
 ```
 
-for some integers `0 ≤ N_k ≤ 2^h`, the algorithm outputs `(N_{−K}, …, N_K)`.
+for some integers `0 ≤ N_k ≤ 2^h`, the algorithm outputs `(N_{−K}, …, N_K)`.  (Under (TM⁺) the
+algorithm computes `θ̃` itself.  The constant `C` of (TM) and rational bounds `0 < θ_− ≤ θ ≤ θ_+` are
+built into the algorithm.)
 
 *Proof.*  Put `D := 2K ≥ 2`, `a*_l := N_{l−K}` (`0 ≤ l ≤ D`), and `F(a) := Σ_{l=0}^{D} a_l θ^{l−K}` for
 `a ∈ ℝ^{D+1}`; `Z := F(a*)` is the number approximated by `z`.
@@ -86,8 +95,17 @@ p* := ⌈log_2 A⌉.
 ```
 
 `log_2 A` is bounded by a polynomial in `K`, `h`; the constants `C` and `|ln θ|` depend only on `θ`.
+(For `Φ` and `θ^K` the algorithm uses the rational bounds `θ_±`: any integer
+`A ≥ (D + 5)·Bd·T_0^{K}·e^{C D²(D + ln H*)}` with `T_0 := max(θ_+, 1)` will do.)
 
-*Lattice.*  Compute integers `q_l` with `|q_l − A θ^{l−K}| ≤ 1` (`0 ≤ l ≤ D`) and `q_z` with
+*Powers of `θ`.*  Let `p_0` be an integer with `2^{−p_0} ≤ θ_−/2`, `T_1 := max(2θ_+, 2/θ_−, 1)` and
+`p** := p_0 + ⌈log_2(2 A K T_1^{K+1})⌉`.  If `|θ̃ − θ| ≤ 2^{−p**}`, then `θ̃` and `θ` lie in
+`[θ_−/2, 2θ_+]`, and for an integer `e` with `1 ≤ |e| ≤ K` the derivative of `u ↦ u^e` on this interval
+is at most `K·T_1^{K+1}` in absolute value (for `e ≥ 1`: `e u^{e−1} ≤ K (2θ_+)^{K}`; for `e ≤ −1`:
+`|e| u^{−|e|−1} ≤ K (2/θ_−)^{K+1}`).  So `|A θ̃^e − A θ^e| ≤ A K T_1^{K+1} 2^{−p**} ≤ 1/2`, and rounding
+`A θ̃^e` to the nearest integer gives `q` with `|q − A θ^e| ≤ 1`.
+
+*Lattice.*  Compute in this way integers `q_l` with `|q_l − A θ^{l−K}| ≤ 1` (`0 ≤ l ≤ D`) and `q_z` with
 `|q_z − A z| ≤ 1`.  Let `Λ ⊂ ℤ^{D+3}` be the lattice spanned by the `M` linearly independent rows
 `(e_l, 0, q_l)`, `0 ≤ l ≤ D`, and `(0, …, 0, 1, q_z)`.  Its vectors are
 `v(a, y) = (a, y, Q(a, y))`, `a ∈ ℤ^{D+1}`, `y ∈ ℤ`, with
@@ -119,7 +137,7 @@ contradicting `|Q(a, y)| ≤ Bd`.  So `a = −y a*`.  As `v ≠ 0`, `y ≠ 0` (i
 (The proof is that of Reinhart–De les Coves with a general `θ`, levels in `[−K, K]` and explicit
 constants; it is included so that the dependence on (TM) is visible.)
 
-**Corollary III.3 (the red arrows at (TM)-temperatures) [P].**  Let `θ = e^{δ/(k_B T)}` satisfy (TM) and
+**Corollary III.3 (the red arrows at (TM)-temperatures) [P].**  Let `θ = e^{δ/(k_B T)}` satisfy (TM⁺) and
 let `M` be an integer-level model with quantum `δ`.  Then, with all oracle calls at the temperature `T`,
 for the unmagnified model `M`, **and on the input `s` itself**:
 
@@ -131,6 +149,16 @@ for the unmagnified model `M`, **and on the input `s` itself**:
 
 So at such temperatures all three magnification-based reductions of [DSW] can be replaced by
 magnification-free, instance-preserving ones, for every integer-level model.
+
+*Without computability of `θ` (thermometer instances).*  If `θ` satisfies (TM) but is not known to be
+computable, the same reductions work for every model that has an input `s_0` whose partition function
+is a known non-constant function `c_0 + c_1 θ` of `θ`, with one additional oracle call on `s_0` to
+obtain `θ̃` (oracles of F3: the precision is requested in unary).  For the base-pair model with several
+strands, `s_0 = (A, T)`: `PF = 1 + θ`.  For the stacking model with one strand and pseudoknots,
+`s_0 = CCGG`: `PF = 6 + θ` (the empty structure, four structures with one pair, the two structures with
+two pairs, of which `{(1,4), (2,3)}` has one stacking; the same value for `CCAGG` and `CCAAAGG` if a
+convention forbids short hairpins; checked by enumeration).  The reduction is then instance-preserving
+up to this one call.
 
 **Corollary III.4 (fixed-temperature hardness in the two hard settings, at (TM)-temperatures)
 [P, given the theorems quoted].**  Let `θ = e^{1/(k_B T)}` satisfy (TM).  Then approximating
@@ -235,14 +263,60 @@ grey", if it is to hold "for any energy model" as the red arrows do, must depend
 
 ---
 
-## III.4 Summary of this part
+## III.4 Almost every temperature
+
+**Lemma III.6 (metric) [P; standard].**  The set of real `θ > 0` that do not satisfy (TM) has Lebesgue
+measure zero.
+
+*Proof.*  For a non-constant `P ∈ ℤ[X]` let `d(P) ≥ 1` be its degree and `H(P) ≥ 1` the largest absolute
+value of its coefficients, and put `ε(P) := exp(−C d(P)² (d(P) + ln H(P)))` for a given `C`.  If
+`|P(θ)| ≥ ε(P)` for all non-constant `P`, then (TM) holds for `θ` with the constant `C`: for `P` of
+degree at most `d` with coefficients bounded by `H`, `ε(P) ≥ exp(−C d² (d + ln H))`.
+
+*Sublevel sets.*  Let `P` have degree `d ≥ 1`, leading coefficient `a_d ∈ ℤ ∖ {0}` and complex roots
+`α_1, …, α_d`, and let `0 < ε ≤ 1`.  If `θ` is real and `|P(θ)| < ε`, then
+`Π_i |θ − α_i| = |P(θ)|/|a_d| < ε`, so `|θ − Re α_i| ≤ |θ − α_i| < ε^{1/d}` for some `i`.  Hence
+`{θ ∈ ℝ : |P(θ)| < ε}` is covered by `d` intervals of length `2 ε^{1/d}` and has measure at most
+`2 d ε^{1/d}`.  For `ε = ε(P)`: `ε^{1/d} = e^{−C d²} H(P)^{−C d}`.
+
+*Counting.*  There are at most `(2H + 1)^{d+1} ≤ (3H)^{d+1}` polynomials with `d(P) = d`, `H(P) = H`.
+Let `C ≥ 4` and let `E_C` be the set of real `θ` with `|P(θ)| < ε(P)` for some non-constant `P`.  Then
+
+```
+|E_C| ≤ Σ_{d ≥ 1} Σ_{H ≥ 1} (3H)^{d+1} · 2d · e^{−C d²} H^{−C d}
+      = Σ_{d ≥ 1} 2d · 3^{d+1} e^{−C d²} · Σ_{H ≥ 1} H^{d + 1 − C d}
+      ≤ Σ_{d ≥ 1} 4d · 3^{d+1} e^{−C d}  =  12 q/(1 − q)²   with q := 3 e^{−C} < 1/2,
+```
+
+because `d + 1 − C d ≤ 1 − 3d ≤ −2` and `Σ_H H^{−2} < 2`.  So `|E_C| ≤ 144 e^{−C}`.  The sets `E_C`
+decrease as `C` increases, and a `θ` that fails (TM) lies in every `E_C`, `C ≥ 4`; the intersection has
+measure zero.  ∎
+
+(This is the first step of the metric theory of Mahler's classification; nothing here is new.  For a
+`θ` in the full-measure set the constant `C` is not known explicitly.)
+
+**Corollary III.7 (the stacking model with pseudoknots at almost every temperature) [P, given [DSW]
+Theorem 32].**  In the setting (H2) — one strand, all structures, base-pair stacking model — let
+`θ = e^{1/(k_B T)}` satisfy (TM); this holds for every `T` with `1/(k_B T)` algebraic and for
+Lebesgue-almost every `T > 0`.  Then, with the oracles of F3 and all oracle calls at the temperature
+`T` for the unmagnified model, on the input strand and on the strand `CCGG`:
+`#SSEL ≤_T PF`, `dMFE ≤_T dPF`, `PF ≤_T dPF`; and approximating `PF(·, T, BPS)` to polynomially many
+bits is #P-hard.
+
+*Proof.*  Corollary III.3 in its thermometer form and Lemma III.6 (the map `T ↦ e^{1/(k_B T)}` is a
+diffeomorphism of `(0, ∞)` onto `(1, ∞)` and preserves null sets); hardness from Corollary III.4.  For
+`dPF`, the value `PF(CCGG) = 6 + θ` is obtained by binary search on rational thresholds.  ∎
+
+For each such `θ` this is a statement of existence of a reduction: the algorithm has the constant `C`
+and rational bounds for `θ` built in, and for a generic `θ` we cannot name `C`.
+
+---
+
+## III.5 Summary of this part
 
 | Boltzmann factor `θ = e^{δ/(k_B T)}` | magnification-free reductions for *every* integer-level model |
 |---|---|
-| satisfies (TM) — e.g. `δ/(k_B T)` a non-zero algebraic number | **exist**, instance-preserving, one PF call (Corollary III.3) |
+| satisfies (TM⁺) — e.g. `δ/(k_B T)` a non-zero algebraic number | **exist**, instance-preserving, one PF call (Corollary III.3) |
+| satisfies (TM) — Lebesgue-almost every `θ` | **exist** for models with a thermometer instance (BPM, BPS), with one extra call (Corollaries III.3, III.7) |
 | algebraic (including rational, including `1`) | **do not exist** for `#SSEL ≤ PF` unless #P ⊆ FP, nor for `dMFE ≤ dPF` unless P = NP (Theorem III.5) |
-| transcendental without a polynomial transcendence measure | not treated |
-
-For Lebesgue-almost every `θ > 0` a bound of the form (TM) holds with a constant depending on `θ` (a
-routine Borel–Cantelli argument with the Remez–Pólya bound on sublevel sets of polynomials); we do not
-use this and do not include a proof, since such `θ` need not be computable.
+| transcendental without (TM) (a null set containing the Liouville numbers) | not treated |

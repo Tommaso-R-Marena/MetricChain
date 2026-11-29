@@ -1,12 +1,28 @@
 # Part I — The partition function of the base-pair model with many strands is #P-hard at every fixed temperature
 
 Status of every statement: **[P]** paper proof given here in full; **[K]** quoted from the literature
-(source named); **[X]** additionally checked by exhaustive computation (script named).  Nothing in this
-part is machine-checked unless a Lean file is named.  Written by an AI session; read by no human.
+(source named); **[X]** additionally checked by exhaustive computation (script named); **[L]** the
+statement, or the named part of it, is machine-checked in Lean 4 with Mathlib (`04_proofs/lean`; the
+exact correspondence is in `LEAN_REGISTER.md`).  Written by an AI session; read by no human.  Two AI
+referee reports on this part are in `06_reviews/` (`REVIEW_A_combinatorics.md` for §1–§4, §6, §7;
+`REVIEW_B_analysis.md` for §5, §8–§10); the changes made in response are listed in
+`06_reviews/RESPONSE_TO_REVIEWS.md`.  Scripts named `05_computation/…` are the authors'; scripts named
+`06_reviews/review_A_code/…` were written independently by referee A from the definitions.
+
+*A caveat on the authors' scripts.*  The enumeration library `05_computation/bpm_enum.py` only tries
+strand orders that begin with strand 0, i.e. it presupposes Lemma 2.1.  Referee A's library
+(`review_A_code/bf.py`) does not: it tests all `c!` orders.
 
 Conventions.  `ℕ = {0, 1, 2, …}`; `C(n, i)` is the binomial coefficient (zero unless `0 ≤ i ≤ n`);
 `[a]_i = a(a−1)⋯(a−i+1)` is the falling factorial (`[a]_0 = 1`); `[z^N] f` is the coefficient of `z^N`
 in a power series `f`; `[k] = {1, …, k}`.
+
+Letters used with two meanings (each is unambiguous in its section): `s` is a system in §1 and the
+number of A-probes from §3 on; `r` is the number of C-probes, and the number `r_b` of items in a bin in
+§4–§5 and in `Ψ_x(a, r; N)`; `b` is a bin index and also the number `b(S_0)` of free separators; `a` is
+the number `a(S_0)` of free T's and the first argument of `Ω_x`, `Ψ_x`; `Ω(s)` is a set of structures
+and `Ω_x(a, b)` a polynomial; `x` is the Boltzmann factor and `x_i` are vertices in §6; `R_U` is a set
+of positions and `R` an integer in §6.
 
 ---
 
@@ -49,15 +65,18 @@ consists of one strand over `{A, G}`, strands of the form `T^w`, and strands of 
 #P-complete, [K]: L. G. Valiant, *The complexity of computing the permanent*, Theoret. Comput. Sci. 8
 (1979) 189–201 — cited from memory, not re-read.)
 
-**Theorem 1′ [P].**  Let `x > 0` be a real number such that a rational `x̃` with `|x̃ − x| ≤ 2^{−p}` can
-be computed in time polynomial in `p`.  There is a polynomial `q` such that the following task is
-#P-hard under polynomial-time Turing reductions: given a system `s` with `N` bases in total, output a
-rational `z` with `|z − Z_x(s)| ≤ 2^{−q(N)}·Z_x(s)`.
+**Theorem 1′ [P].**  Let `x > 0` be a real number.  There is a polynomial `q` such that the following
+task is #P-hard under polynomial-time Turing reductions: given a system `s` with `N` bases in total,
+output a rational `z` with `|z − Z_x(s)| ≤ 2^{−q(N)}·Z_x(s)`.  (That is: every function in #P can be
+computed in polynomial time with any oracle that solves this task.)
 
-Theorem 1′ covers `x = e^{1/(k_B T)}` for every rational (indeed every algebraic) value of `1/(k_B T)`.
+Theorem 1′ covers every temperature `0 < T < ∞` (`x = e^{1/(k_B T)}`), whatever the arithmetic nature of
+`x`; no computability assumption on `x` is needed, because the reduction reads approximations of `x`
+from the oracle (the system `(A^{N−1}, T)` has `Z_x = 1 + (N − 1)x`).
 
 **Corollary 1.1 [P].**  Counting the unpseudoknotted secondary structures of a system (`x = 1`) is
-#P-hard.
+#P-hard; since it is also in #P (unpseudoknottedness of a given structure is decidable in polynomial
+time, Part II, Proposition II.6), it is #P-complete under polynomial-time Turing reductions.
 
 The proofs are in §8–§9.  §2–§7 are the lemmas.
 
@@ -65,7 +84,7 @@ The proofs are in §8–§9.  §2–§7 are the lemmas.
 
 ## 2. Two lemmas on crossings
 
-**Lemma 2.1 (rotation) [P].**  Let `π = (t_1, …, t_c)` and `π′ = (t_2, …, t_c, t_1)`.  A structure is
+**Lemma 2.1 (rotation) [P] [X] [L].**  Let `π = (t_1, …, t_c)` and `π′ = (t_2, …, t_c, t_1)`.  A structure is
 `π`-non-crossing iff it is `π′`-non-crossing.  Hence, for any strand `t`, a structure is unpseudoknotted
 iff it is `π`-non-crossing for some `π` that begins with `t`.
 
@@ -80,7 +99,11 @@ of the indices `1, 2, 3, 4` maps the pattern `{1,3},{2,4}` to itself and the pat
 `{1,4},{2,3}` to one another.  So the pairs cross in `π′` iff they cross in `π`.  The last statement
 follows by applying the first one repeatedly.  ∎
 
-**Lemma 2.2 (walls) [P] [X].**  Let `S` be a structure, `X`, `Y`, `Z` three pairwise different strands
+([X]: `06_reviews/review_A_code/test_a_rotation_walls.py` — every structure of 326 small systems
+against **every** order of the strands.  [L]: `IMC.crosses_shift`, the invariance of the crossing
+pattern of four positions under a cyclic shift.)
+
+**Lemma 2.2 (walls) [P] [X] [L].**  Let `S` be a structure, `X`, `Y`, `Z` three pairwise different strands
 and `i_1 < i_2 < i_3` three positions of `X`.  If `S` pairs `(X, i_1)` and `(X, i_3)` with bases of `Y`
 and `(X, i_2)` with a base of `Z`, then `S` is not unpseudoknotted.
 
@@ -91,7 +114,15 @@ positions of `Y` form an interval that does not contain `z`.  If `z` is larger t
 `Y`, then `i_1 < i_2 < y_1 < z`: the pairs `{i_1, y_1}` and `{i_2, z}` cross.  Otherwise `z` is smaller
 than all positions of `Y`, and `i_2 < i_3 < z < y_3`: the pairs `{i_2, z}` and `{i_3, y_3}` cross.  ∎
 
-([X]: `05_computation/check_soft_packing.py`, check (W), and `check_lemma_C.py`.)
+([X]: `06_reviews/review_A_code/test_a_rotation_walls.py` — 4 141 wall patterns in generic systems, all
+pseudoknotted; the hypothesis "pairwise different" is necessary (91 unpseudoknotted structures with
+`Z = X`).  The authors' scripts exercise the lemma only inside walled systems.  [L]: `IMC.walls`, for
+positions in the order that begins with `X`.)
+
+*Remark (origin of the wall principle).*  Lemma 2.2 is the formal statement of an argument used by
+Condon–Hajiaghayi–Thachuk in their reduction from 3-dimensional matching — a domain `G^E` of the
+template bound to a separate strand `C^E` isolates what is on its two sides, "or a pseudoknot would
+form" — and again by [DSW] (proof of their Lemma 39).  See §11.
 
 ---
 
@@ -119,14 +150,17 @@ the set of positions of `U` paired with bases of `τ` (`|P_U| = |R_U|`).
 * **(C2)** for any two different items `U`, `V` with `P_U, P_V ≠ ∅`: `max P_U < min P_V` or
   `max P_V < min P_U`;
 * **(C3)** no C-probe is paired with a separator at a position `q` with `min P_U < q < max P_U` for
-  some item `U`;
-* **(C4)** no A-probe is paired with a base `(U, u)` with `min R_U < u < max R_U` for some item `U`.
+  some item `U` with `P_U ≠ ∅`;
+* **(C4)** no A-probe is paired with a base `(U, u)` with `min R_U < u < max R_U`, where `U` is an item
+  with `R_U ≠ ∅`.
+
+(Conditions (C3), (C4) say nothing about items with `P_U = R_U = ∅`.)
 
 *Proof.*  *Necessity.*  Let `S` be `π`-non-crossing; by Lemma 2.1 let `π` begin with `τ`.
 (C1): if `p < p′` and `u < u′`, then, the positions of `U` being larger than `|τ|` and increasing with
 the index, `p < p′ < pos(U, u) < pos(U, u′)`, a crossing.
-(C2): assume neither inequality holds, so `min P_V < max P_U` and `min P_U < max P_V`.  The sets `P_U`,
-`P_V` are disjoint.  If `min P_U < min P_V`, then `min P_U < min P_V < max P_U`: Lemma 2.2 with
+(C2): the sets `P_U`, `P_V` are disjoint.  Assume neither inequality holds; then, by disjointness,
+`min P_V < max P_U` and `min P_U < max P_V`.  If `min P_U < min P_V`, then `min P_U < min P_V < max P_U`: Lemma 2.2 with
 `X = τ`, `Y = U`, `Z = V` gives a contradiction.  If `min P_V < min P_U`, then
 `min P_V < min P_U < max P_V`, and Lemma 2.2 with `Y = V`, `Z = U` does.
 (C3): Lemma 2.2 with `X = τ`, `Y = U`, `Z` the C-probe.
@@ -175,10 +209,10 @@ exhaustive search over all strand orders.)
 one pair, satisfying (C1) and (C2).  It does not involve the probes; the set `Core = Core(B; w)` of core
 structures depends only on the template and the items.  For `S_0 ∈ Core` define
 
-* the *free separators*: the separators at positions `q` with `q ∉ (min P_U, max P_U)` for every item
-  `U`; `b(S_0)` is their number (`0 ≤ b(S_0) ≤ m − 1`);
-* the *free T's*: the bases `(U, u)` not paired in `S_0` with `u < min R_U` or `u > max R_U`, and all
-  bases of the items `U` with `R_U = ∅`; `a(S_0)` is their number (`0 ≤ a(S_0) ≤ W := Σ_i w_i`).
+* the *free separators*: the separators at positions `q` such that for no item `U` with `P_U ≠ ∅` we
+  have `min P_U < q < max P_U`; `b(S_0)` is their number (`0 ≤ b(S_0) ≤ m − 1`);
+* the *free T's*: the bases `(U, u)` of the items `U` with `R_U ≠ ∅` such that `u < min R_U` or
+  `u > max R_U` (such a base is unpaired in `S_0`), and all bases of the items `U` with `R_U = ∅`; `a(S_0)` is their number (`0 ≤ a(S_0) ≤ W := Σ_i w_i`).
 
 **Proposition 3.4 (probes count free sites) [P] [X].**  For all `r, s ≥ 0`,
 
@@ -190,14 +224,19 @@ Z_x(𝒮(B; w; r, s)) = Σ_{S_0 ∈ Core} x^{|S_0|} · g_r(b(S_0)) · g_s(a(S_0)
 *Proof.*  By Lemma 3.2, `S ∈ Ω(𝒮)` iff its set `S_0` of pairs of type (I) is a core structure, its pairs
 of type (II) join C-probes to free separators of `S_0` (this is (C3)), and its pairs of type (III) join
 A-probes to free T's of `S_0` (this is (C4), together with the fact that a base lies in at most one
-pair).  Conversely every injective partial map from the C-probes to the free separators and every
+pair: an A-probe cannot sit on a `T` paired in `S_0`).  Because a base lies in at most one pair, the
+pairs of type (II) form an injective partial map from the C-probes to the free separators, and those
+of type (III) an injective partial map from the A-probes to the free T's.  Conversely every injective partial map from the C-probes to the free separators and every
 injective partial map from the A-probes to the free T's give such an `S`, and different choices give
 different `S`.  The number of injective partial maps from `r` probes to `b` sites with exactly `i`
 probes mapped is `C(r, i)[b]_i`.  ∎
 
-([X]: `05_computation/check_probes.py`, which checks the general form of this statement, Part II.)
+([X]: `06_reviews/review_A_code/test_c_prop34_lemma35.py` — the statement as written, as an identity of
+polynomials in `x`, for 86 systems with probes, `b`, `a` computed literally from 3.3.  The authors'
+`05_computation/check_probes.py` checks the general form of the statement, Part II Theorem II.5, in
+which "free" is replaced by "exposed"; four of its twelve systems are walled systems.)
 
-**Lemma 3.5 (reading off the saturated part) [P].**  Let `Q(b, a) := Σ x^{|S_0|}` over the
+**Lemma 3.5 (reading off the saturated part) [P] [X] [L].**  Let `Q(b, a) := Σ x^{|S_0|}` over the
 `S_0 ∈ Core` with `b(S_0) = b`, `a(S_0) = a`, and write `Z(r, s) := Z_x(𝒮(B; w; r, s))`.  Then for
 `m ≥ 1`
 
@@ -224,6 +263,17 @@ Since `b ≤ m − 1` always, `[b]_{m−1} = (m−1)!` if `b = m − 1` and `0` 
 Substituting the definition of `Z^=` and collecting the coefficient of `Z(r, s)` gives the formula
 (`(−1)^l (−1)^{m−1−r+l−s} = (−1)^{m−1−r+s}`).  ∎
 
+([X]: `06_reviews/review_A_code/test_c_prop34_lemma35.py` — exact identity of Laurent polynomials in
+`x` on brute-force `Z(r, s)` for 8 systems, two wrong-sign variants rejected; `05_computation/
+check_end_to_end.py`.  [L]: `IMC.saturated_part` proves the identity in its two-step form — the
+definition of `Z^=` and the displayed formula for `Σ_l (−1)^l/(l! x^l)·Z^=(m − 1, l)` — for an arbitrary
+function `Q` on `{0..m−1} × {0..W}`; the collection of coefficients into `κ_{r,s}` is not formalised.)
+
+*Remark (numerical conditioning).*  The identity is exact, but the terms `κ_{r,s} Z(r, s)` exceed
+`Q(m − 1, 0)` by many orders of magnitude (referee A: a factor `7·10^{12}` at `x = 1` and `6·10^{19}`
+at `x = 1/3` already for `B = (6, 6, 6)`, `w = (2, …, 2)`).  This is why Theorem 1 uses exact rational
+arithmetic and Theorem 1′ needs an oracle with polynomially many correct bits.
+
 ---
 
 ## 4. The saturated part is a soft packing sum
@@ -240,6 +290,17 @@ From now on all items have length `w_i ≥ 2`.  Put
 
 *Proof.*  `Σ_b Σ_j C(a,j) C(b,j) x^j z^b = Σ_j C(a,j) x^j Σ_{b ≥ j} C(b,j) z^b
 = Σ_j C(a,j) x^j z^j (1−z)^{−j−1} = (1−z)^{−1} (1 + x z/(1−z))^a`.  ∎
+
+**Lemma 4.1′ (closed form) [P] [X].**  For `a, r, N ≥ 0`:
+`Ψ_x(a, r; N) = Σ_{i=0}^{a} C(a, i) · C(N + 2r, 2r + i) · x^i`.  In particular `Ψ_x(a, r; N)` is a
+polynomial in `x` of degree at most `a` with non-negative integer coefficients and constant term
+`C(N + 2r, 2r)`.
+
+*Proof.*  `ρ(z)^a (1 − z)^{−(2r+1)} = Σ_i C(a, i) x^i z^i (1 − z)^{−(i+2r+1)}` and
+`[z^{N−i}] (1 − z)^{−(i+2r+1)} = C(N + 2r, i + 2r)` (zero if `i > N`).  ∎
+
+(Pointed out by referee A; [X]: checked against the power-series definition in every evaluation of
+`06_reviews/review_A_code/test_d_prop42.py`.)
 
 For a map `β : [k] → [m]` (an *assignment* of the items to the bins) write
 `r_b(β) = |β^{−1}(b)|` and `W_b(β) = Σ_{β(i) = b} w_i`.
@@ -291,8 +352,13 @@ x^{2r} · Σ_{g_0+⋯+g_r+n_1+⋯+n_r = B_b − 2r}  Π_{i=1}^{r} Ω_x(w_{V_i} �
 by Lemma 4.1 (for `r = 0` the bin contributes `1 = Ψ_x(0, 0; B_b)`).  The product over the bins and
 the sum over `β` and the orders give the statement.  ∎
 
-([X]: `05_computation/check_soft_packing.py`, check (S), nine systems, compared as polynomials in `x`
-with exhaustive enumeration; the script also covers items of length one, which the proof excludes.)
+([X]: `06_reviews/review_A_code/test_d_prop42.py`, `test_d_big.py` — the statement as written (`b`, `a`
+from 3.3, `Ψ_x` from its power-series definition), as an identity of polynomials in `x`, for 19 systems
+by brute force (`m = 1, …, 4`, unequal bins, items longer than a bin, instances without exact packing,
+up to 17.6 million matchings), and `test_d2_transfer.py` for 9 larger systems of the shape used in §8.
+The hypothesis `w_i ≥ 2` is necessary: for `B = (2, 2)`, `w = (1, 2)`, `Q(1, 0) = 4x³`.
+The authors' `05_computation/check_soft_packing.py`, check (S), compares the saturated part defined
+through "exposure" (Part II) with an explicit sum over spans and gaps, on nine systems.)
 
 ---
 
@@ -324,8 +390,11 @@ the formula.  At `z_1`: `1 − z_1 = √x/(1 + √x)`, `1 − z_1 + x z_1 = (√
 `x · (1/(1+√x)) · ((2+√x)/(1+√x)) · (1+√x)³/x^{3/2} = V`.  (c) `1 − z + x z ≥ 1 − z`, so
 `1/2 ≤ μ(z) ≤ x z/(1−z)²`, i.e. `z ≥ (1−z)²/(2x) ≥ (1−z_1)²/(2x) = 1/(2(1+√x)²)`.  ∎
 
-**Lemma 5.3 (lower tail) [P].**  Let `ξ_1, …, ξ_a ≥ 0` be independent with the same distribution,
-`E ξ² ≤ V`, and `S = ξ_1 + ⋯ + ξ_a`.  For `t > 0`: `P(S ≤ E S − t) ≤ exp(−t² / (2 a V))`.
+**Lemma 5.3 (lower tail) [P] [L].**  Let `ξ_1, …, ξ_a ≥ 0` (`a ≥ 1`) be independent with the same
+distribution, `E ξ² ≤ V`, and `S = ξ_1 + ⋯ + ξ_a`.  For `t > 0`: `P(S ≤ E S − t) ≤ exp(−t² / (2 a V))`.
+
+([L]: `IMC.lower_tail`, in measure-theoretic form, for independent non-negative variables with
+`E ξ_i² ≤ V`; identical distribution is not needed.)
 
 *Proof.*  For `u ≥ 0`, `e^{−u} ≤ 1 − u + u²/2`.  So for `λ ≥ 0`:
 `E e^{−λξ} ≤ 1 − λ Eξ + λ² Eξ²/2 ≤ exp(−λ Eξ + λ² V/2)`, and by Markov's inequality
@@ -504,16 +573,30 @@ vertex `v`, a bijection between its `deg(v) − 1` dummy items and its `deg(v) �
 (`(deg(v) − 1)!` ways), and then the `m` triples are distributed over the `m` labelled bins in `m!`
 ways.  Different choices give different maps `β`.  ∎
 
-([X]: `05_computation/check_lemma_M.py` enumerates, for small graphs, all subsets of items of total
-size `B_0` and all exact maps.)
+([X]: `06_reviews/review_A_code/test_e_lemma61.py` — all 273 graphs with `n ≤ 3` and 157 graphs with
+`n = 4, 5, 6`, all subsets of total `B_0` enumerated; `05_computation/check_lemma_M.py` — 10 graphs,
+subsets of at most five items (six items exceed `B_0`).  [L]: the arithmetic core — the bounds of (a),
+the residue argument and the equation forcing `c + c′ = 20`, `i′ = i`, `j′ = j` — is
+`IMC.size_bounds_*`, `IMC.residues_sum`, `IMC.residues_perm`, `IMC.triple_sum_iff`,
+`IMC.length_eq_three`; the counting paragraph is not formalised.)
+
+*Remark (status of Lemma 6.1).*  That counting the solutions of numerical partition problems with
+polynomially bounded numbers is #P-hard is known: Garey–Johnson's reductions 3DM → 4-PARTITION →
+3-PARTITION can be made to preserve the number of solutions up to a known factor ([DSW] Lemma 31 for
+#4-PARTITION; Bosboom et al., *Path puzzles: discrete tomography with a path constraint is hard*,
+Graphs Combin. 2020, for Numerical 3-/4-dimensional matching).  Lemma 6.1 is a variant of this chain —
+directly from bipartite perfect matchings, for labelled bins, with an explicit factor and with the
+bounds `B_0/4 < σ_i < B_0/2` that §5 needs.  It is proved here in full so that Theorem 1 does not depend
+on a counting version that we have not verified in the form required; no novelty is claimed.
 
 ---
 
 ## 7. A by-product: a short proof that the count of maximum structures is #P-hard
 
 **Proposition 7.1 [P] [X].**  Let `σ_1, …, σ_k ≥ 1` and `B_1, …, B_m ≥ 1` with `Σ σ_i = Σ B_b`.  In the
-system `𝒮(B; σ; m − 1, 0)` (no A-probes) the number of structures in which every base is paired — the
-structures with the maximum conceivable number `Σ B_b + m − 1` of pairs — is
+system `𝒮(B; σ; m − 1, 0)` (no A-probes) the number of **unpseudoknotted** structures in which every
+base is paired — the unpseudoknotted structures with the maximum conceivable number `Σ B_b + m − 1` of
+pairs — is
 
 ```
 (m − 1)! · Σ_{β : [k] → [m] with W_b(β) = B_b for all b}  Π_b r_b(β)! .
@@ -531,12 +614,17 @@ C-probes and the separators; conversely each such datum gives a structure satisf
 With Lemma 6.1 this gives a reduction, of a few lines, from counting perfect matchings to [DSW]'s
 problem #MULTI-PKF-SSP (their Theorem 37), and with 3-PARTITION in place of Lemma 6.1 a proof that
 deciding whether `c` strands have an unpseudoknotted structure with at least `K` pairs is NP-hard in
-the strong sense (the theorem of Condon–Hajiaghayi–Thachuk).  Those theorems are theirs; what is
-recorded here is only that homopolymer strands and single-base "wall" strands suffice.  We did not find
-this construction in the literature (search 7 of `01_literature/SHORTLIST.md`); that is not a claim of
-novelty.
+the strong sense (the theorem of Condon–Hajiaghayi–Thachuk).  Those theorems are theirs.  What is
+recorded here is only that homopolymer strands and single-base "wall" strands suffice; every
+ingredient is in the literature (§11): the wall is Condon–Hajiaghayi–Thachuk's trim domain with
+`E = 1`, and reductions from numerical partition problems to structure prediction exist in
+neighbouring settings (Lyngsø 2004 and [DSW] Theorem 32: one strand with pseudoknots, stacking model;
+Boehmer–Berkemer–Will–Ponty 2024: several strands, a richer energy model).  Neither our search nor the
+independent prior-art assessment found this particular reduction for the pure base-pair model; a
+failed search is not a proof of novelty.
 
-([X]: `check_soft_packing.py`, check (W).)
+([X]: `06_reviews/review_A_code/test_f_prop71.py`, 12 systems; `05_computation/check_soft_packing.py`,
+check (W).)
 
 ---
 
@@ -561,13 +649,13 @@ vertex has degree `0`, output `0`.  Otherwise:
 `Y = Σ_β ω(β)`.  By Lemma 6.1(a) the hypotheses of 5.4 hold with `k = 3m`, and
 the exact maps `β` for the scaled sizes are the exact maps for `(σ, B_0)`; let `n*` be their number.
 By 5.4 and Lemma 5.5, `Y = n* Φ^m + Σ_{β not exact} ω(β)` with `0 ≤ Σ_{β not exact} ω(β) < Φ^m/2`
-(`Φ > 0`, since `Ψ_x(B − 6, 3; B − 6) ≥ C(B, 6) > 0`: the term `n = 0` of its defining sum).  Hence
+(`Φ > 0`, since `Ψ_x(B − 6, 3; B − 6) ≥ C(B, 6) > 0`: the term `i = 0` of Lemma 4.1′).  Hence
 `⌊Y/Φ^m⌋ = n*`, and by Lemma 6.1(b) the output is `pm(G)`.
 
 *Running time.*  `B_0 = O(n³)`; `J` is a polynomial in `m ≤ n²` and `B_0`; so `B`, `W` and the number
 `m(W + 1)` of oracle calls are polynomial in `n`, and each system has `O(mB)` bases.  The numbers
-`κ_{r,s}`, `Ψ_x(B − 6, 3; B − 6) = Σ_{n=0}^{B−6} ([z^n]ρ^{B−6}) C(B − n, 6)` with
-`[z^n] ρ^a = Σ_{i=1}^{min(a,n)} C(a, i) C(n − 1, i − 1) x^i` (`n ≥ 1`), and the oracle's answers
+`κ_{r,s}`, `Ψ_x(B − 6, 3; B − 6) = Σ_{i=0}^{B−6} C(B − 6, i) C(B, 6 + i) x^i` (Lemma 4.1′), and the
+oracle's answers
 (rationals of polynomial bit length, because `Z_x(s)` is a polynomial in `x` of degree at most half the
 number of bases with non-negative integer coefficients, each at most the number of structures) are
 handled in exact rational arithmetic in polynomial time.  ∎
@@ -579,13 +667,20 @@ handled in exact rational arithmetic in polynomial time.  ∎
 ## 9. Proof of Theorem 1′
 
 Fix rationals `0 < x_− < x < x_+` and an integer `p_0` with `2^{−p_0} ≤ min(x − x_−, x_+ − x)`; these
-depend only on `x`.  Put `X := max(1, x_+)`, `X′ := max(1, 1/x_−)`.  Run the algorithm of §8 with
-`x̂ := max(X, X′)` in step 2, so that Lemma 5.5 holds for the true `x`.  The queried systems
+depend only on `x` and are built into the reduction (nothing else about `x` is: `x` need not be
+computable).  Put `X := max(1, x_+)`, `X′ := max(1, 1/x_−)`, `c_X := ⌈log_2(1 + X)⌉`.  Run the algorithm
+of §8 with `x̂ := max(X, X′)` in step 2, so that Lemma 5.5 holds for the true `x`.  The queried systems
 `𝒮((B, …, B); w; r, s)`, `r ≤ m − 1`, `s ≤ W = mB`, have between `mB` and `N_0 := 3mB + 2m` bases.
+
+*Approximations of `x` from the oracle.*  The system `(A^{N−1}, T)` (two strands, `N ≥ 2` bases) has
+the empty structure and `N − 1` structures with one pair, all unpseudoknotted: `Z_x = 1 + (N − 1)x`.
+If `z_A` is the oracle's answer for it with relative accuracy `2^{−q}`, then `x̃ := (z_A − 1)/(N − 1)`
+satisfies `|x̃ − x| ≤ 2^{−q}(1 + (N − 1)x)/(N − 1) ≤ 2^{−q}(1 + X) ≤ 2^{−q + c_X}`.  We use `N = mB`.
 
 Let `F := Y/Φ^m`, where `Y = Q(m−1, 0)` and `Φ = 6x^6 Ψ_x(B − 6, 3; B − 6)`.  By §8, `F ∈ [n*, n* + 1/2)`.
 It suffices to compute a rational `F̃` with `|F̃ − F| < 1/4`: then `n* = ⌊F̃ + 1/4⌋`.  Let `p ≥ p_0`, let
-`x̃` be a rational with `|x̃ − x| ≤ 2^{−p}` (so `x̃ ∈ [x_−, x_+]`), let `z_{r,s}` be the oracle's answers,
+`x̃` be a rational with `|x̃ − x| ≤ 2^{−p}` (so `x̃ ∈ [x_−, x_+]`), obtained as above from an answer of
+relative accuracy `2^{−(p + c_X)}`, let `z_{r,s}` be the oracle's answers,
 `|z_{r,s} − Z(r, s)| ≤ 2^{−p} Z(r, s)`, and put
 
 ```
@@ -625,9 +720,14 @@ Y = F Φ^m ≤ (m^{3m} + 1) Φ_max^m        (n* is at most the number m^{3m} of 
 
 `log_2 E_3` is bounded by a polynomial `P_1(n)` in `n`, because `m ≤ n²`, `B`, `W`, `N_0` are polynomial
 in `n`, and `X`, `X′` are constants.  Take `p := max(p_0, P_1(n) + 3)`; then `|F̃ − F| ≤ 1/8`.  All
-numbers handled have bit length polynomial in `n`, and `x̃` is computed in time polynomial in `p`.
-Every queried system has at least `mB ≥ n` bases, so with a non-decreasing polynomial `q ≥ max(p_0,
-P_1 + 3)` an oracle of relative accuracy `2^{−q(N)}` on systems with `N` bases suffices.  ∎
+numbers handled have bit length polynomial in `n`.  Every queried system — including `(A^{mB−1}, T)` —
+has at least `mB ≥ n` bases, so with a non-decreasing polynomial `q` such that
+`q(n) ≥ max(p_0, P_1(n) + 3) + c_X` for all `n`, an oracle of relative accuracy `2^{−q(N)}` on systems
+with `N` bases suffices: its answers on systems with `N ≥ n` bases have relative accuracy at most
+`2^{−q(n)} ≤ 2^{−(p + c_X)}`.  ∎
+
+*Remark.*  If `x` is rational, or if approximations of `x` are computable in polynomial time, the
+query to `(A^{mB−1}, T)` is unnecessary.
 
 ## 10. Consequences for the reductions of [DSW] in the setting (H1)
 
@@ -646,10 +746,97 @@ and unpseudoknottedness is decidable in polynomial time (Part II, Proposition II
 every function in #P is computable in polynomial time with the oracle `Z_x`.  (c) `dMFE ≤_T dPF`:
 dMFE is in NP ⊆ P^{#P}, and P^{#P} ⊆ P^{Z_x} ⊆ P^{dPF_x} by Theorem 1 and (a).  ∎
 
-For real `x` as in Theorem 1′ the same holds with the oracles of F3 (approximate PF; thresholds for
-dPF), where "computing PF" in `PF ≤_T dPF` means approximating it to any polynomial number of bits and
-then, through Theorem 1′ and (b), obtaining all level counts.
+For every real `x > 0` the same holds, by Theorem 1′, with the oracles of F3 (approximate PF; rational
+thresholds for dPF), where "computing PF" in `PF ≤_T dPF` means approximating it to any polynomial
+number of bits (binary search) and then, through Theorem 1′ and (b), obtaining all level counts.  So
+in (H1) the three magnification-based reductions can be replaced by magnification-free ones at
+**every** temperature `0 < T < ∞`.  These reductions are not instance-preserving: they query walled
+packing systems, not the input strands.
 
 **What this does not cover.**  The second hard setting of [DSW] (base-pair *stacking* model, one strand,
 pseudoknots) — see Part III and Part IV.  The convention in which strands of equal sequence are
 indistinguishable — see Part IV.  The nearest-neighbour model.
+
+---
+
+## 11. Relation to earlier work
+
+Added after the independent prior-art assessment (`06_reviews/PRIOR_ART_ASSESSMENT.md`, which lists every
+query and every source with the way it was inspected; we re-checked its key quotations against the
+downloaded texts).  "Not found" below always means: not found by two bounded searches on 2026-11-29.
+In particular the doctoral thesis of A. Shalaby (Maynooth, defended November 2026, not public) could
+not be inspected.
+
+**The statement.**  The closest published result is [DSW] Theorem 38: the same model and ensemble, with
+the partition-function oracle queried at `N` different temperatures (their Theorem 22 and §3.5.2).
+Their Future work 3 asks for the removal of this; the follow-up arXiv:2611.27945v2 does not address it.
+A statement of #P-hardness of the multi-strand base-pair partition function at a fixed temperature, or
+of counting all unpseudoknotted structures of an unbounded number of strands, was not found.
+A. Shalaby and D. Woods (ICALP 2025, §1.3) ask whether "problems counting numbers of structures" are
+#P-complete; [DSW] answer this for structures with a prescribed number of pairs, Corollary 1.1 for the
+total number.
+
+Two qualifications.  (i) For Boltzmann factors of the form `e^α`, `α ≠ 0` algebraic, fixed-temperature
+hardness in (H1) is a corollary of [DSW] Theorems 37–38 and a published decoding technique (Part III);
+what Theorem 1 adds is every other `x`, in particular rational `x` and `x = 1`, an exact oracle, and
+independence from the reduction of Condon–Hajiaghayi–Thachuk.  (ii) In the *domain-level* model of
+Demaine et al. (DNA 30, 2024) with one-domain strands and an arbitrary bipartite binding relation,
+structures are the matchings of a bipartite graph, and hardness of that partition function at every
+fixed temperature follows from classical results on the matching polynomial (Valiant 1979; see e.g.
+A. Sinclair's lecture notes, "computing the matching polynomial at any fixed value λ ≠ 0 is #P-hard").
+Demaine et al. state only the hardness of counting structures of a given energy (their Theorem 23).
+So Theorem 1 is a fixed-temperature hardness result for a *sequence-level* model with the
+non-crossing constraint, not the first such result for any abstraction of nucleic acids.
+
+**The programme.**  Proving hardness at each fixed value of a parameter by modifying the instance,
+instead of varying the parameter, is classical in counting complexity: Valiant 1979; Jerrum 1987
+(monomer–dimer systems; "hard for any fixed rational number z other than 1 or −1" for the Ising
+generating function); Jaeger–Vertigan–Welsh 1990 (Tutte polynomial).
+
+**Walls (§2, §3, §7).**  The mechanism — a stretch of `G` on a template, bound to a separate strand of
+`C`, isolates what lies on its two sides, because a strand pairing on both sides would create a
+pseudoknot — is the trim / trim-complement device of Condon–Hajiaghayi–Thachuk (DNA 27, 2021:
+`Trm = G^E`, strands `C^E`, separators `A^{6E}` with strands `T^{6E}`; "or a pseudoknot would form"),
+used again in [DSW] Lemma 39.  Our walls are this device with `E = 1`.  What differs is what stands
+between the walls (homopolymer bins and items instead of code-word domains) and that the occupancy of
+the walls is *measured* by varying the number of wall strands.
+
+**Numerical partition problems.**  Reductions from bin packing or `k`-PARTITION to structure prediction
+exist for one strand with pseudoknots in the stacking model (Lyngsø 2004; [DSW] Theorem 32), for energy
+barriers (Maňuch–Thachuk–Stacho–Condon: 3-PARTITION), and for multi-strand minimum free energy with
+repeat strands `(CAG)^{s_i}` in an energy model with association and multiloop terms
+(Boehmer–Berkemer–Will–Ponty, WABI 2024, Theorem 19; they write that their reduction "requires more
+than the naive base pair maximization model").  Proposition 7.1 is a reduction of this family for the
+pure base-pair model; it was not found in print.
+
+**Probe strands (§3; Part II).**  Adding `k` auxiliary one-site particles, so that every configuration
+is multiplied by a known function of its number of unsaturated sites, then varying `k` and inverting a
+linear system, is Valiant's reduction "PERFECT MATCHINGS ≤ IMPERFECT MATCHINGS" (SIAM J. Comput. 8
+(1979), reduction 6: `k` pendant nodes at every vertex, factor `(k+1)^r`); see also Jerrum 1987,
+Reduction C, and, with a common pool of auxiliary vertices, Curticapean 2016 (apex vertices, factor
+`k!`).  Proposition 3.4 and Part II, Theorem II.5 transpose this device to strands.  The differences:
+strands cannot be attached to chosen bases, so there is one pool (falling factorials and binomial
+inversion instead of powers and a Vandermonde system); and the non-crossing constraint decides which
+unpaired bases a probe can reach (those on a loop containing a nick), which has no counterpart for
+matchings.  No use of auxiliary strands for interpolation was found in the nucleic-acid literature.
+
+**Length scaling (§5).**  Replacing a change of the weight by a change of the instance that makes the
+wanted term dominate, and then truncating, is the blow-up technique of counting complexity: Valiant
+1979 (chains simulate small probabilities; multiplicities `k^p`, `(k!)^i`), the standard proofs for
+`s`–`t` paths and independent sets in the lecture notes of Sinclair and of Jerrum, and the
+stretching/thickening operations of Jaeger–Vertigan–Welsh — a `k`-thickening is exactly [DSW]'s
+magnification by `k`, performed on the instance.  In those cases the transformation gives an exact
+identity.  For strands no such identity is available (scaling the lengths changes the structure space;
+`03_research/FAILED_APPROACHES.md`, F1), and §5 replaces it by a domination estimate (Lemma 5.5).  The
+name "entropic magnification" is a label for this instance of the blow-up technique, not a claim of a
+new kind of technique.  The two-strand weight `Ω_x(a, b) = Σ_j C(a, j) C(b, j) x^j` is a homogeneous
+pairing model of two strands of unequal lengths, studied in physics as the generalised
+Poland–Scheraga model (Garel–Orland 2004; Giacomin–Khatib; Berger–Giacomin–Khatib — abstracts only
+were read); we do not know whether the Gaussian cost of a length mismatch is stated there in the form
+used here.
+
+**What we regard as the contribution of Part I**, subject to all of the above: the combination — a
+packing instance whose soft (non-extremal) structures can be summed exactly (Proposition 4.2), probes
+that isolate the saturated part at a fixed temperature (Lemma 3.5), and the domination lemma that
+makes exact packings win at every fixed `x > 0` (Lemma 5.5) — and the resulting Theorems 1, 1′ and
+Corollary 1.1.

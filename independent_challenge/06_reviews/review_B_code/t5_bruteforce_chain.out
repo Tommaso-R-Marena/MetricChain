@@ -22,3 +22,7 @@ chain  sum_{r,s} kappa_{r,s} Z(r,s)  ==  sum_beta prod_b r_b! x^{2r_b} Psi_x(...
    B=(2, 2, 2) w=(2, 2, 2): 234304 reduced structures, 83608 unpseudoknotted; Y(x) at x=['1/3', '1', '2', '7/2'] = ['2/243', '6', '384', '352947/32']  == soft packing sum: True   [45.8s]
    B=(6,) w=(2, 2, 2): 58576 reduced structures, 24334 unpseudoknotted; Y(x) at x=['1/3', '1', '2', '7/2'] = ['2/243', '6', '384', '352947/32']  == soft packing sum: True   [1.7s]
    B=(4, 3) w=(2, 2, 2): 261536 reduced structures, 78524 unpseudoknotted; Y(x) at x=['1/3', '1', '2', '7/2'] = ['2/81', '18', '1152', '1058841/32']  == soft packing sum: True   [22.8s]
+   B=(3, 2, 2) w=(2, 2, 2): 523072 reduced structures, 145180 unpseudoknotted; Y(x) at x=['1/3', '1', '2', '7/2'] = ['2/81', '18', '1152', '1058841/32']  == soft packing sum: True   [64.1s]
+   B=(4, 4) w=(4, 3): 3173888 reduced structures, 174324 unpseudoknotted; Y(x) at x=['1/3', '1', '2', '7/2'] = ['3584/2187', '304', '11712', '2225727/8']  == soft packing sum: True   [57.7s]
+
+0 failures, 210.0s

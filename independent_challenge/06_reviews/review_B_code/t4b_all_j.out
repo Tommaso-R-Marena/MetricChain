@@ -1,0 +1,8 @@
+A  m=2 B0=7  {2^4,3^2}, x=1/4: all j in 1..400: max at j=3 (ln R = 2.977); strictly decreasing afterwards: True; R < 1/2 for all j in [85, 400]; ln R(400) = -12.02
+A  m=2 B0=7  {2^4,3^2}, x=1/1: all j in 1..400: max at j=2 (ln R = 2.729); strictly decreasing afterwards: True; R < 1/2 for all j in [43, 400]; ln R(400) = -26.40
+A  m=2 B0=7  {2^4,3^2}, x=7/1: all j in 1..400: max at j=2 (ln R = 2.080); strictly decreasing afterwards: True; R < 1/2 for all j in [16, 400]; ln R(400) = -73.57
+B  m=3 B0=7  {2^6,3^3}, x=1/1: all j in 1..300: max at j=2 (ln R = 8.023); strictly decreasing afterwards: True; R < 1/2 for all j in [111, 300]; ln R(300) = -14.31
+B  m=3 B0=7  {2^6,3^3}, x=7/1: all j in 1..300: max at j=2 (ln R = 7.186); strictly decreasing afterwards: True; R < 1/2 for all j in [42, 300]; ln R(300) = -49.70
+E  m=3 B0=16 {5^7,6,7} (no exact map), x=3/1: all j in 1..300: max at j=1 (ln R = 7.811); strictly decreasing afterwards: True; R < 1/2 for all j in [145, 300]; ln R(300) = -9.11
+
+0 failures, 115.3s

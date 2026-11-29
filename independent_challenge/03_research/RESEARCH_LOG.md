@@ -85,3 +85,32 @@ clock when the entry is written.
 * Assessment at this point: (H1) is settled for every `x > 0` subject to review; (H2) is settled only
   at transcendental Boltzmann factors of the form `e^{algebraic}` and is open at algebraic ones.  The
   original question is therefore **not** fully resolved.
+
+## 2026-11-29 02:18–02:38 — cycle 4: two reports received; repairs and extensions
+
+* Lean: Lemma 5.3 (lower tail) formalised completely (`IMC.lower_tail`), and the algebra of Lemma 5.2
+  (`Moments.lean`).  27 audited statements, no `sorry`, axioms `propext`, `Classical.choice`,
+  `Quot.sound` only.  Commit ab203d3.
+* **Referee A (combinatorial part of Part I)** returned: no fatal and no major finding; three minor
+  (conventions for empty sets in (C3), (C4); Proposition 7.1 must say "unpseudoknotted structures";
+  several `[X]` tags named scripts that do not test the statement as written) and seven notes (among
+  them a closed form for `Ψ_x` and the size of the cancellation in Lemma 3.5).  All repaired in Part I;
+  see `06_reviews/RESPONSE_TO_REVIEWS.md`.
+* **Independent prior-art assessment** returned: the main statement (fixed-temperature #P-hardness in
+  (H1), and the case `x = 1`) was not found — a failed search, not a proof of novelty; the thesis of
+  A. Shalaby (defended November 2026) is not public.  The ingredients have clear ancestors that the
+  first draft did not credit: the wall is the trim/trim-complement device of Condon–Hajiaghayi–Thachuk;
+  the probes are Valiant's pendant vertices (1979, reduction 6); the length scaling is the blow-up
+  technique; counting versions of numerical partition problems are in print.  Key quotations
+  re-checked against the downloaded texts.  Part I has a new §11 "Relation to earlier work".
+* Extensions made while repairing:
+  - Theorem 1′ now holds for **every real** `x > 0` (no computability assumption): the reduction reads
+    `x` from the oracle, `Z_x(A^{N−1}, T) = 1 + (N − 1)x`.
+  - Part III: the hypothesis is split into (TM) and (TM⁺); Lemma III.6 (Lebesgue-almost every `θ`
+    satisfies (TM); standard Borel–Cantelli argument, written out); thermometer instance
+    `PF(CCGG) = 6 + θ` for the stacking model (checked by enumeration); Corollary III.7: in (H2) the
+    red arrows are grey at almost every temperature and whenever `1/(k_B T)` is algebraic.
+  - Part IV: status table rewritten; the two readings of "temperature" stated separately; remark that
+    in (H2) the point `θ = 1` is easy, so hardness cannot hold for every `θ > 0` there.
+* Still open: (H2) at algebraic Boltzmann factors.  Still running: referee B (analysis) and a third
+  referee (C) for Parts II–IV, started 02:37.
