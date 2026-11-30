@@ -9,6 +9,845 @@ of the three certificate kernels — are machine-checked in Lean 4 + Mathlib; st
 Scope: mathematics, statistical physics, general-purpose certified computation and synthetic
 evaluation only.
 
+## FINAL RESULTS
+
+*Written on 30 November 2026 as the closing task of the programme.  This one section collects every
+finding — positive results, negative results, novelty assessments, limitations, open problems — of
+this division (the Theoretical Research Division, Phases I and II) and, as they report them, of every
+other division and branch of the repository.  It adds no new result and changes no other file; where
+it and a source document disagree, the source document is right.  The section itself was compiled by
+one AI session and has had no second reader.*
+
+**Read this first.**
+
+* **Everything in this repository was written by AI sessions.**  "Refereed" or "reviewed" means read
+  by another AI session (a subagent, or another division of the programme).  **No human expert has
+  read any statement, and nothing has been compared with an experiment.**
+* **Nothing here is a statement about a molecule.**  The mathematics is about stated finite models
+  and idealised classes; the computations are synthetic or on stated discrete models, apart from
+  replays of public simulation data by two other divisions (§7.3).
+* Labels: **[V]** machine-checked in Lean 4 with Mathlib (no `sorry`, no `admit`; only the axioms
+  `propext`, `Classical.choice`, `Quot.sound`); **[P]** paper proof; **[N]** numerical evidence;
+  **[K]** known, cited from the literature; **[C]** conjecture; **[M]** measured by another division.
+* **"Not found" is not "new".**  Every novelty statement means: not found in bounded searches by AI
+  sessions, mostly at the level of abstracts and search summaries.  Several novelty claims were
+  withdrawn during the programme (§3.1, §4).
+* Findings of other divisions (§7) are quoted from their own reports at the branch heads listed in
+  §9.  Unless a line says otherwise **they were not verified by us**; their long documents were read
+  for this section in their summaries only.
+
+### 1. The bottom line
+
+**What the programme produced.**
+
+1. **A machine-checked library of certificate kernels** (this division; §2.1): executable checkers
+   with soundness theorems for lower bounds on the minimum energy of a discrete pairwise model, for
+   two-sided enclosures of its partition function and for barriers — in versions that hold for
+   *every member of a stated class of unknown residuals*.  Final audited state: 94 Lean files,
+   50 438 lines, 5155 declarations on the three standard axioms, 729 headline theorems (§8).  The
+   rules are classical; what is plausibly new is narrow: the class-robust form and the fact that the
+   kernel semantics are machine-checked.
+2. **A worst-case theory of how many energy evaluations a certified free energy costs** when the
+   energy is known only up to a Lipschitz-type residual (this division; §§2.2–2.3).  On the cube
+   class (`u`-Lipschitz log-weights on `{0,1}ⁿ`, target `ln A`, `A = 2^{−n}Σ_x e^{−ψ(x)}`): sampling fixed
+   in advance costs `exp(n·a)`, no algorithm beats `exp(n·h)`, and an adaptive algorithm without a hint
+   reaches `exp(n·h + O(n^{1/3}(ln n)^{2/3}))` through nested levels whose exponents obey a recursion
+   with a sharp `1/k²` law (`a = 0.1109`, `h = 0.0291` at `u = 1`).  Lower bounds and recursions are
+   machine-checked; the algorithms are paper proofs that survived repeated adversarial AI review.
+   This is **the only candidate of the programme for a mathematics paper**, by this division's own
+   assessment.
+3. **Phase II (this division; §§2.4–2.5): what observational information is worth to a certified
+   free energy.**  Noisy means of arbitrary observables, exact means, laws of blocks and samples
+   were each given lower bounds, some sharp; a bridge to multistate estimation (overlap, samples,
+   observables of the energy) with one curve governing all of them.
+4. **From the other divisions (§7):** certified free-energy brackets for small rotamer models with a
+   many-body solvent term and a thirty-review validation record (science); identifiability and
+   rigidity theory for ensembles with exact thresholds (ensemble, geometry); NP-hardness of
+   multi-strand folding in the nearest-neighbour model and, later, #P-hardness of the multi-strand
+   base-pair partition function at every fixed temperature (complexity; the independent challenge);
+   an optimal-design theory and an anytime-valid confidence region for multistate free-energy
+   estimation (certified MBAR); certified intervals for ensemble averages under an energy envelope
+   (certified inference); three rounds of adaptivity suffice on classes with boundedly many hidden
+   symmetry classes (adaptive hierarchy); checkable software and evaluation-integrity procedures
+   (structural biology, engineering, frontier benchmarking).
+
+**What it did not produce.**
+
+* **Any evidence about a molecule, any demonstrated advantage over established methods, any
+  externally confirmed novelty, any human review, any held-out evaluation.**
+* **An algorithm that is competitive at a size where it can be run.**  The nested adaptive algorithm
+  is worse than plain Monte Carlo up to about `2·10⁴` sites (§3.2).
+* **A useful certified capability.**  The recurring conclusion of the divisions is *auditability, not
+  accuracy*: the guarantees are two to four orders of magnitude more precise than the models they
+  are about; the certified minimum-energy route is 6 to 326 times slower than an uncertified exact
+  solver and changed no answer; the certified rare-event line was closed by the research owner on
+  29 November 2026 after its registered criterion failed (§7.3).
+* **Residual classes that contain measured physics at a useful cost**: the classes for which the
+  theory is sharp have, for the one solvent term measured, constants of 12 to 53 kT per site (§5.3).
+
+### 2. Positive findings of this division
+
+Notation for the cube class at slope `u`: `p_u = 1/(1 + e^u)`; `a = KL(p_u‖½)` (non-adaptive exponent);
+`ρ₀ = p_u + a/u`; `h = KL(ρ₀‖½) = KL(ρ₀‖p_u)` (adaptive exponent; the Chernoff information of the
+reference against the extremal ensemble); at an accuracy `ε₁·n`, `θ_na(ε₁) = min{KL(ρ‖½) : KL(ρ‖p_u) ≤ ε₁}`
+and `θ_hint(ε₁) = KL(ρ₀ + ε₁/u‖½)`; both vanish at `ln cosh(u/2)`.  At `u = 1`: `a = 0.110944`,
+`h = 0.029139 = 0.262647·a`.
+
+#### 2.1 First phase: certificate theory and machine-checked kernels
+
+All **[V]** unless noted.  The last column is the assessment after an independent referee report and
+six literature checks.
+
+| # | result | Lean | novelty assessment |
+|---|---|---|---|
+| A1 | Contact-set theorem: `x` can be optimal for some admissible residual ⇔ `E₀(x) ≤ E₀(y) + d(y,x)` for all `y` | `robust_minimizer_iff` | known in substance (difference constraints; "possibly optimal") |
+| A2 | Sharp-minimum theorem: `x` is optimal for every admissible residual ⇔ `d(x,y) ≤ E₀(y) − E₀(x)` for all `y` | `robust_certified_iff` | known in substance (Polyak 1979; Burke–Ferris 1993; "necessarily optimal") |
+| A3 | Query-model theorem with evaluated anchors (McShane envelopes) | `robust_minimizer_with_anchors_iff` | rediscovery (Malherbe–Vayatis 2017, Lemma 8) |
+| A4 | Exact robust interval for the minimum and for the partition function; every value in between is attained | `robust_min_interval_exact`, `robust_partition_interval_exact` | known (McShane 1934; Dechter–Meiri–Pearl 1991; optimal recovery) |
+| A5 | Witness-size lower bound for certificates whose incumbent is an evaluated anchor | `anchor_card_lower_bound` | rediscovery (Bachoc–Cesari–Gerchinovitz 2021); superseded by G1 |
+| A6 | The energy window is the exact limit with global bounds only | `energy_window_exact` | known in spirit; the exactness makes the bottleneck information-theoretic |
+| A7 | Local differential envelopes give a global envelope; differential dead-end elimination is sound | `differential_dee_sound` | MinDEE range terms are a special case; general form not found |
+| A8 | Goldstein's criterion is the exact dominance margin, gauge invariant, and equals gauge-optimal Desmet | `goldstein_isLeast` | known / folklore (Shekhovtsov); a negative answer to the seeded conjecture (D1) |
+| D1 | Dominance transport ("thermal DEE"): pruning changes `ln Z` by at most `ln(1 + e^{−βγ})` | `partition_transport`, `thermal_dee` | inequality folklore; as a certificate rule for partition functions: no match found |
+| D2 | Free-energy sandwich with width `β²Σc_i²/8` for a **product** reference; `1/8` optimal; false for dependent references (D14, D25) | `bounded_differences_sandwich` | known (Jensen + McDiarmid; Rio 2013); formalisation new |
+| D3 | Partition-function kernel: leaf, branch, thermal prune; enclosure of the real `Z` from interval energy tables | `zverify_sound`, `zverifyTop_sound` | verified checkers exist for model counting; one for deterministic two-sided bounds on a weighted sum with this rule set was not found |
+| D4 | Voxel enclosure of continuous Boltzmann integrals, with the volume factor, end to end for pairwise torsion energies | `voxel_boltzmann_bounds`, `certified_torsion_partition`; the Taylor step **[P]** | rigorous voxel-integral bounds inside a provable design algorithm: no match found |
+| D5 | Hölder decomposition with temperature rescaling | `partitionFn_holder` | known (weighted mini-bucket) |
+| C1 | Hoffman–Wielandt and von Neumann trace inequality | `hoffman_wielandt` | classical (1953); formalisation |
+| C2 | Trace-enhanced spectral obstruction to realisability | `rank_psd_trace_obstruction`, `sstress_lower_bound` | known with these constants (Sonthalia et al. 2021) |
+| C3 | Cycle-holonomy obstruction; SE(3) translation holonomy with lever arms | `norm_holProd_le_sum` | triangle bound known (Lerman–Shi 2022) |
+| C4 | Finite-angle torsion → RMSD: exact coaxial cost, chain rule, envelope for invariant Lipschitz residuals | `coaxial_cost_le_min`, `rigidWithin_torsion_chain`; that SE(3) is such a group **[P]** | closed form classical (planar Procrustes); chained bound without re-superposition is in print in robot motion planning (Schwarzer–Saha–Latombe 2005); as a bound on the Kabsch cost of a torsion move: not found |
+| B1 | Outward rounding, rational intervals, certified `exp`, a rational atlas of the circle | `Core/Rounding.lean` | infrastructure; verified interval libraries exist |
+| E1 | Master soundness theorems of the three kernels; the residual kernel certifies a bound for **every** residual of an envelope class consistent with interval anchor data and decides whether the class is empty | `verify_sound`, `verifyITop_sound`, `IProblem.consistent_iff_nonempty`, `certified_gap`, `zverifyTop_sound` | no counterpart found (a comparison of statements and an absence in searches, not a proof of novelty) |
+| E2 | Exponential separation of the sum rule: `2^m` leaves without it, `2m` with it | `sumFree_exponential`, `sum_rule_separation` | known phenomenon (Basu et al. 2023; Jeroslow 1974); formalised for this kernel |
+
+Added later to the kernels, all **[V]**: transfer to real-valued tables (`verify_sound_real`), second-
+and third-order classes (`verify_sound_secondOrder`, `verify_sound_thirdOrder`), linear classes
+(`verifyL_sound`), two-sided partition enclosures with elimination, cuts and pruning
+(`zverify2Top_sound`, `zprune_sound`, `exp_enclosure`, `sum_boxFinset_elim`), barrier and trap
+certificates (`box_cut_barrier`, `box_trap_certificate`).
+
+**The honest reading** (theory report §0.2): the mathematical content of the individual first-phase
+statements is elementary, classical or already in print.  What this part contributes is (i) the
+envelope *formulation* — a known additive part next to a difference-constraint class; (ii)
+temperature-aware dominance and voxel enclosures as *certificate rules*; (iii) finite-angle
+torsion-to-RMSD certificates; (iv) a machine-checked certificate algebra and library covering all of it.
+
+#### 2.2 Later phases: certification geometry, query complexity, the cube theory and its extensions
+
+Rows G1–G44 of the theory report §10, one line each.  "ref." = refereed by an internal AI referee;
+"sci." = reviewed (usually with replication) by the Scientific Discovery Division.
+
+| # | finding | status | classification |
+|---|---|---|---|
+| G1 | Certificates are coverings in the slack quasi-metric; point, value and configuration certificates have the same minimal size up to one | [V] | reformulation of a known notion; the slack form with a known part was not found |
+| G2 | Conditional envelope; anchored sharp-minimum theorem; worst-case regret | [V] | known (minimal simple temporal network) |
+| G3 | Dual lower bounds on certificate size (LP weights, forced points, fooling sets, volume, exponential weights) | [V] | tools known; the use for certificate size: no match found |
+| G4 | Product landscapes (finitely many site types fixed as `n` grows): one evaluation suffices iff every site is sharp, otherwise the minimal certificate grows like `exp(n·R*)` | [V] lower bound, [P] upper | no match found; an application of the type covering lemma |
+| G5 | Minimal exact certificates contain minimum dominating sets (hardness) | [V] | known for metric search (Hetland 2020) |
+| G6 | Best-first search with resource augmentation: at most `\|C\| + 1` evaluations for every cover `C` at shrunk radii | [V] | partially known; the dimension-free metric form not found; with a known part unboundedly worse (D30, D39) |
+| G7 | Finite temperature: free-energy certificates are quantizers of the Gibbs ensemble; exact exponent for identical independent sites | [V] + [P] | the exponent formula is a corollary of an example in Merhav (2011); its identification with certificate size and the one-shot converses: no match found |
+| G8 | Second-order envelopes: `n(k−1)+1` evaluations on a star give an exact pairwise sandwich | [V] | cut-HDMR known; as a certified class with an exact reduction to the pairwise kernel: no match found; helps only under weak second-order coupling (D32) |
+| G9 | Compositional partition kernel: cut and elimination rules, exponential separations from the elementary rules | [V] | a repair of the kernel; variable elimination is classical |
+| G10 | Sampled free-energy sandwich (polynomially many random evaluations at extensive accuracy) | [V] | standard concentration |
+| G11 | Query complexity of every algorithm: sensitive alternatives must be detected; hedged spot-check; deterministic instance complexity = value-certificate size; a machine-checked exponential gap between deterministic and randomised cost; sharp accuracy threshold on the cube | [V] one-shot bounds; [P] + [K] the rest; ref. R3, R4 | method known (radius of information; fractional block sensitivity); the constants are in print in another role (Suárez–Silbey–Oppenheim 2012); their role for certification was not found |
+| G12 | Beyond the cube at finite temperature: generalised dips; a single-letter lower bound that is a game over the vertices of a site's Lipschitz polytope; thresholds for every alphabet | [V] + [P] | tools known; the matrix game, the thresholds and the application not found |
+| G13 | Normal form: a known part is the gradient part of an asymmetric envelope | [V] + [P] | a reformulation of a classical correspondence (weightable quasi-metrics) |
+| G14 | Dense second-order classes: second-order dips, a covering sandwich, non-combination of stars, a three-legged spider beats the star | [V] + [P] | the `Θ(n²)` law is known (Chierichetti–Dasgupta–Kumar 2020); the rest not found |
+| G15 | Second-order classes on the cube have a transition at the Curie–Weiss coupling `βc₂n = 4` (needs an additive known part, D65); torus threshold `Σ_i ln(sinh b_i/b_i)`; one Boltzmann average is uncertifiable on 71–87 % of its range | [V] + [P] | the two-regime picture is known (Holzmüller–Bach 2025); the rest not found (search cut short) |
+| G16 | Chain geometry: verified torsion-to-RMSD constants grow like `m^{3/2}`; used directly the RMSD envelope costs `exp(Θ̃(√N))` | [P] | the growth law is a known special case; the consequences for certification not found (thin searches) |
+| G17 | Chains as known parts: one evaluation certifies iff every contiguous droplet is sharp; an exponent over stationary processes; a window where the transfer-matrix bound is vacuous | [P] | the criterion at zero field is known (Gray); the rest not found (no literature search in the review) |
+| G18 | Without a hint on the cube: plain Monte Carlo attains the non-adaptive exponent `θ_na` and no fixed sample does better | [V] lower bound; [P] + [K]; ref. R5 | the method is known (Mathé–Novak 2007); **the two formulas are in print at the cone instance** (Suárez–Silbey–Oppenheim 2012, found by the science division) |
+| G19 | Correlated uncertainty: classes linear in features; pair-distance profiles for chains; certificates of bounded size at extensive accuracy | [V] + [P]; ref. R6 | the linear theory is known (optimal recovery); the distance is a named object; the existence bound is numerically vacuous (`10^{93}`–`10^{2697}`) |
+| G20 | **Adaptivity replaces the hint**: the adaptive exponent without a hint equals the hinted exponent `θ_hint`; a two-level layer-cake algorithm and a level recursion with the hinted exponent as fixed point | [V] recursion; [P] algorithm; ref. R7 ("proved with gaps", written into the text); sci. | a certified version with a worst-case exponent, and "adaption recovers the value of a hint exactly", not found (abstracts only) |
+| G21 | Every bounded accuracy: the adaptive exponent is `h`, against `a` for fixed samples | [V] + [P]; ref. R8 ("proved"); sci. | prior art from search summaries only |
+| G22 | With a field (`p`-biased cube): the right fixed sample is uniform on type classes; the adaptive exponent is that of the hardest *additive* instance, not of the zero residual; a new asymptotic isoperimetric statement | [P]; shift identity [V]; ref. R9 | not a black-box corollary of the fixed-measure theorem (Ahlswede–Zhang) |
+| G23 | The shear law `x_na(θ) = e_hint(θ) + θ`; every game function yields a pair to which the convergence theorem applies | [V] | elementary convex analysis; one machine-checked core for two theorems |
+| G24 | Chains in the thermodynamic limit: a convex limit shape; certificate sizes converge to its covering number; `116 ≤ liminf`, `limsup ≤ 3 627` | [V] abstract theorems; [P] lattice lemmas; [C] for unrestricted walks; sci. | the set-valued Fekete lemma is in print (Permuter–Weissman) |
+| G25 | Mean-field known parts (functions of the type): flat-histogram sampling is optimal among fixed samples up to a polynomial factor; a single-letter theorem; with two phases the extremal perturbations are shells; ferromagnets are never harder than the uniform cube | [V] every-`n` lower bounds; [P]; ref. R10 (two major, fifteen minor findings applied) | tools known; a minimax statement for certified estimates not found (abstracts only) |
+| G26 | Rounds of adaptivity: two rounds beat every fixed sample (`≤ 0.624·a` at `u = 1`) and provably do not reach the adaptive exponent (`≥ 0.359·a = 1.37·h`) | [V] the two-round lemma; [P]; sci. | a round hierarchy for normalising constants over a Lipschitz class not found (summaries only) |
+| G27 | Slices: for fixed samples, and with a hint, no function-of-type known part has a larger exponent than the uniform cube | [V] core; [P]; [C] for adaptive algorithms on one type class; sci. | the odds-ratio lemma behind it is in print (science division) |
+| G28 | Heteropolymer product landscapes: the site function is a Rényi capacity; a fixed sample of `e^{nθ}` points certifies the sphere-packing rate and adaptivity gains exactly `θ` | [V] general inequalities; [P]; sci. (proved after two gaps were closed) | the identities of the channel-coding dictionary are in print |
+| G29 | Free knowledge of all `k`-body marginals changes neither exponent of the cube class (`k = o(n/ln n)`) | [P]; not refereed | with the science division (its theorem for the adaptive exponent) |
+| G30 | Observable free energies: the exact robust range of a ratio of two macrostate weights (a transport plan with gains); closed forms | [V] certificate half; [P] duality; sci. (stands) | for a separable envelope it is the classical density-ratio class (DeRobertis–Hartigan 1981); the extension not found |
+| G31 | A free exact one-body oracle changes no class exponent (compensation lemma); at an instance it helps | the science division's theorems; class statement [V] by that division, files adopted | our first version had two conjectures in their place, one with a wrong formula (D56) |
+| G32 | Box (sup-norm) classes around a sampleable known part: the cost of a certified `ln Z` with a hint is `Θ((Z(lo)/Z(r) − 1)/ε + (1 − Z(hi)/Z(r))/ε)` | [V] bounds; [P] | elementary; every ingredient in print; no novelty claimed beyond the placement |
+| G33 | Second and third order: a third-order class reduces to a pairwise lower model; exact share criterion by one maximum flow; state-dependent shares | [V] soundness; sci. | one statement of ours was false (completeness on non-product domains) and is corrected |
+| G34 | Residuals in a Hilbert ball: certificates through the pairwise kernel | [V] | known mathematics (the hypercircle inequality) |
+| G35 | A floor and a variance bound `ln Z` with no exponential bill; the floor as the end of a Rényi family | the science division's; [P] | in print (Hoeffding; Block–Shetty 2026; Kunsch–Novak–Rudolf 2019) |
+| G36 | Box classes completed: what a hint buys (545 against 544 evaluations in one example), sandwiches of two sampleable models, ratios | [V] parts; [P] | elementary; the sandwich sampler is classical importance sampling |
+| G37 | The anchored expansion at every order: remainder identity, shares of every level; the Hamming ball is necessary for deterministic certificates | [V] identity and allocation | the identity is the science division's; classical (cut-HDMR); no novelty claimed |
+| G38 | Barrier and trap certificates on top of the kernels | [V] | format and statements are the science division's; not refereed |
+| G39 | A known part with interactions along the chain: the exponents are not those of independent sites, in either direction | [P]; one lower bound [V]; ref. R11; sci. | one synthetic model; prior art not searched systematically |
+| G40 | The sub-exponential term: the adaptive cost is between `exp(n·h − O(1))` and `exp(n·h + O(√(n ln n)))` | [P]; ref. R12; sci. | prior art not searched |
+| G41 | The rate of the level recursion: the exponent of `k` nested levels is `h + (2π²h²θ_hint″(0) + o(1))/k²`; with a kink the rate is `1/k` | [P] with [V] line lemmas; two referees | a classical slow passage through a saddle-node plus a minimax argument; no novelty claimed for either |
+| G42 | The nested algorithm in the structure it uses; **obstructions**: no gain on Euclidean Gauss space; a **false certificate** under unbounded influence; an exponential moment is necessary | [P]; ref.; sci. (three sentences replaced, D70) | Gaussian isoperimetry quoted from memory; prior art not searched |
+| G43 | The `1/k²` law at finite `n`: `ln N ≤ n·h + O(n^{1/3}(ln n)^{2/3})`; certified upper bounds for the exponent of `k` levels at every `k` computed (`0.500411·a` at `k = 2` … `0.262652·a` at `k = 400`, `u = 1`); `n·θ_hint(g) + O((ln n)²)` at an accuracy `g·n` | [P]; interval arithmetic outside Lean; three internal referees; the outside review was published incomplete and resolved in Phase II (§2.4) | internal to this model; not searched |
+| G44 | Tail functions beyond the uniform cube by induction over the sites; no Harper theorem for the biased cube in the concentration regime | [P], **unrefereed**; [C] (Conjecture I6) | the methods are classical (Harper; Bollobás–Leader; Marton; Yu) |
+
+#### 2.3 The strongest contribution: the adaptive query complexity of a certified partition function
+
+For `A(ψ) = 2^{−n}Σ_x e^{−ψ(x)}`, `ψ` any `u`-Lipschitz function on the `n`-cube, and randomised algorithms
+that return a bracket of ratio `e^ε` with probability `1 − δ` from evaluations of `ψ`:
+
+1. sampling fixed in advance costs `exp(n·a + o(n))` (Theorems 11.44, 11.45) — the lower bound **[V]**
+   (`nonadaptive_expected_queries_ge`, `cube_nonadaptive_bound`), that plain Monte Carlo attains it **[P]**;
+2. no algorithm, adaptive or hinted, beats `exp(n·h)` (Theorem 11.25) — **[V]**
+   (`proofs/Frontiers/QueryLowerBound.lean`);
+3. an adaptive algorithm without a hint reaches `exp(n·h + o(n))` by nested levels (Theorems
+   11.52–11.58) — **[P]**, recursion **[V]**;
+4. `k²(τ_k − h) → 2π²h²θ_hint″(0)` for the exponent `τ_k` of `k` levels (Theorem 11.53b) — **[P]**;
+5. at finite `n`, `ln N ≤ n·h + O(n^{1/3}(ln n)^{2/3})` (Theorem 11.58e) — **[P]**.
+
+The gain from adaptivity is exact (`h/a ≈ ¼` at small slopes).  Evidence for originality: two prior-art
+sweeps found no statement of these exponents.  Evidence against: every ingredient is classical
+(isoperimetry, Chernoff bounds, hidden-set lower bounds, splitting), and the literature was read by
+AI, mostly at abstract level — a specialist in information-based complexity may know the exponents
+as folklore.  Further ranked contributions (consolidation report): B2 the kernels of §2.1; B3 share
+certificates, sandwiches and the envelope sampler (the lemmas under the science division's certified
+free energies — a component, not a standalone result); B4 the abstract level theorem and its boundary
+(G22, G26, G28, G39, G42); B5 tail functions by induction (G44, unrefereed).
+
+#### 2.4 Phase II: what observational information is worth
+
+All for the cube class; `L = ⌈2τ^{−2} ln(4M/η)⌉`; `h̄(λ) = KL(ρ₀ − λ/u‖½) − λ`.
+
+| statement | content | status |
+|---|---|---|
+| S1 and S2 of the directive | **both correct** (as rendered in the directive; the original texts were not available) | see Theorems A, B |
+| Theorem A | means of `M` arbitrary bounded observables, each to an adversarial tolerance `τ`, weaken both lower bounds by at most the factor `L` (of order `τ^{−2} ln M`); both exponents unchanged while `ln(1/τ) = o(n)` and `ln ln M = o(n)` | [P], refereed (one constant repaired); cores [V] |
+| Theorem A′ | exponentially precise means, tolerance `e^{−γn}`: the adaptive exponent is at least `h̄(2γ)` for every `γ < a/2` and at most `(1 − γ/ln 2)·h`; **the gap is open** | [P]; mean-zero identity [V]; a second referee (correct for `δ ≤ ½`) |
+| Theorem A″ | the flat mixture on any vertex-transitive space; with a product reference a positive but smaller exponent (49 % and 22 % of the class exponent in two cases) | [P], refereed; identity [V] |
+| Proposition 2.7 | absorption: for any known `κ`-Lipschitz energy the exponent lies between those of the slopes `u − κ` and `u + κ` — interacting or not; not sharp | [P], read by the referee |
+| Theorems B, B′ | exact means by their joint Walsh spectrum (the subgroup bound is tight up to a factor 2); marginals of order `αn`: `h̄(h₂(α)) ≤ θ(α) ≤ (1 − α)h` | [P], refereed; cores [V] |
+| Theorem C | the law of a block of `θn` sites gives **exactly** `(1 − θ)h` and `(1 − θ)a`; neither hypothesis of Theorem A can be dropped | [P], refereed |
+| Proposition C′ | with all observables a bounded number of evaluations suffices; one exact point probability makes the problem trivial (the science division's observation); deterministic algorithms need `τ·2ⁿ` | [P], refereed |
+| Lemma 5.1 | attenuated bias: thermal noise attenuates a test of order `j` by `tanh(u/2)^j`; one quantity decides hiding | [P], read by the referee |
+| Theorem E | `m = e^{νn}` samples of the ensemble: at least `exp(n[h̄(ν) − ν] − o(n))` evaluations for `ν < ν*` (`ν* = 0.4024·h` at `u = 1`) | [P], refereed; simulated only far from the asymptotic regime |
+| Lean | `proofs/Frontiers/ObservationInvariance.lean`, 41 declarations, incl. `chebyshev_iid_mean` (the probabilistic core of plain Monte Carlo) | [V] |
+| R29 | the outside review of Theorem 11.58e resolved: finding F2 applied, F1 resolved; the 400-level run behind the certified exponents **verified in full** (1 841 962 stored lines) after two limitations of our own checker were worked around (§3.4) | [N], exact rational checks |
+
+Sharp in Phase II: means with error bars in the sub-exponential regime (worth nothing); the law of a
+block (exactly `(1 − θ)h`); all observables (bounded cost); a histogram with polynomially many bins
+(nothing).  Two-sided with a gap: exponential precision; exact marginals of linear order; samples.
+
+#### 2.5 Phase II, the bridge note (relations with multistate free-energy estimation) — **unrefereed**
+
+| statement | content | status |
+|---|---|---|
+| Theorem F | every ensemble of the class overlaps the reference: `E_π min(w/A, s) ≥ min(½, s·(V(n, r_s) + 1)/2ⁿ)`; at `s = 1`, `1 − TV(π, μ_w) ≥ e^{−nh − O(log n)}`, attained by the cone; the largest two-state effective resistance over the class has exponent `h` | [P] from Lemma 11.43(b); dichotomy [V] |
+| Corollary F1 | **samples substitute for adaptivity**: with `e^{ν₁n}` samples, `e^{(θ_na(ν₁) + o(1))n}` *non-adaptive* evaluations give `ln A` to bounded accuracy on the whole class (`a` at `ν₁ = 0`, `h` at `ν₁ = h`); explicit constants at every `n`; it does not beat `h` | [P]; `bridge_identity` [V]; simulated |
+| Proposition F2 | one approximate sample of the ensemble costs at least `e^{n(h − o(1))}` evaluations: the exponential cost of the problem is the cost of sampling | [P] |
+| Proposition F3 | a change of `ln A` cannot be hidden from samples | [V] `tv_ge_of_agree_off` |
+| Theorem J | means of functions of the *energy* at tolerance `e^{−γn}`: exponent between `θ_hint(γ)` and `min(h, θ_na(γ))`; bounded cost beyond `γ* = ln cosh(u/2)` — an exact threshold | [P]; arithmetic [V] |
+| for the MBAR division | its allocation theorem confirmed numerically on small instances; **a counterexample**: with correlated samples of unequal correlation times the variance of MBAR on raw samples is not convex in the allocation (simulated), the weighted estimator restores convexity; two conductance inequalities; a ladder with `L` rungs has a variance exponent of order `1/L` from both sides | [N], [P] |
+| the two oracle models | **not equivalent, in either direction** (two counterexamples); what coincides is one curve — `θ_na` governs the accuracy rate, the number of samples and the precision of energy observables; its balanced point `h` governs adaptive evaluation, the overlap, and the price of one sample | [P] |
+
+Lean: `proofs/Frontiers/BridgeOverlap.lean`, 12 declarations.  **Not ours**: the dual form of the MBAR
+division's variance and its reading as optimal design, which we derived and sent as a proposal, had
+been found by that division an hour earlier (§4.3).
+
+### 3. Negative findings of this division
+
+#### 3.1 What turned out false, weaker or already known (`docs/DEAD_ENDS.md`, D1–D72)
+
+Every entry is recorded there with its counterexample or correction.  By theme:
+
+* **Certificate theory and kernels.**  D1: dual reparameterisation cannot improve single-site
+  (Goldstein-type) dead-end elimination on pairwise models — the seeded conjecture is false **[V]**.
+  D2: "a margin above `hi − lo` is the tight criterion for a residual with global bounds" was ill-posed
+  as first stated.  D3: differential envelopes must be transitively closed.  D6: the leaf rule with
+  per-orientation pair bounds was too weak.  D7: plain `decide` cannot run the kernel.  D13: the audit
+  script detected errors by substring and lost an exit code.  D15: kernel soundness theorems were
+  vacuous on bad inputs (repaired: the top-level kernels check their own side conditions).  D16: an
+  "SE(3)-invariant residual" had been formalised as E(3)-invariance.  D17: "two semirings, one
+  certificate algebra — the same rules" was overstated.  D18: the voxel pipeline assumed its key
+  hypothesis.  D19, D20, D23: what the first repairs still got wrong, and sentences withdrawn after
+  the first referee report.  D22, D33: the partition kernel had no sub-exponential exact certificates
+  on chains (repaired by cut and elimination rules), and its exponential separation is narrower than
+  first described.
+* **Geometry and spectral bounds.**  D4: a compression argument for the rank-constrained spectral
+  bound is false.  D5: the classical-MDS strain bound is not within a constant of the optimal
+  s-stress.  D9: coaxial alignment is not the optimal superposition.  D10: the reduced-inertia chain
+  bound is not tight for random errors.  D12: "the trace-enhanced spectral bound is new" and "it is
+  tight on vertex-transitive inputs" were both wrong.  D42: the verified per-torsion constants do not
+  make long chains certifiable in weighted-Hamming format.
+* **Free energies with dependent references.**  D8: the extremal residual for bounded differences is
+  additive for the moment generating function, not for tails.  D14: the bounded-difference sandwich
+  fails for a pairwise or tree-structured reference **[V]**.  D25, D41: for dependent references the
+  worst residual, and the worst-case Jensen gap, are not attained by additive residuals.  D27: the
+  Bobkov–Götze equivalence does not hold at a fixed inverse temperature.
+* **Novelty claims withdrawn.**  D11, D12, D24: the "certification geometry" is polytrope and tropical
+  geometry and Lipschitz extension; realisability and torsion-to-RMSD bounds are classical, and loose
+  (a bound of `19.6` against an actual `2.0`).
+* **Certification geometry and search.**  D21: "any ε-certificate must evaluate every state of the
+  energy shell" is false for configuration certificates.  D26, D30, D39: best-first search is not
+  within one evaluation of the smallest certificate without radius augmentation, and with a known
+  part not within a constant factor, even on the line.  D28: point evaluations under a first-order
+  envelope are a paradigm with an exponential price.  D31: the exponent of the product-landscape
+  theorem is not obtained with Boltzmann weights site by site.  D32, D40: second-order envelopes are
+  not "the way out" (the remainder is quadratic in the distance); three hopes for dense second-order
+  classes are false.  D65: second-order classes below the Curie–Weiss coupling cost polynomially many
+  evaluations only if the known part is additive.
+* **Scope of the exponent theorems.**  D29, D35: the finite-temperature exponent and the soft-gap
+  bound fail for exponentially small accuracies.  D34, D38: single dips are not the extremal
+  perturbations on every instance at finite temperature, nor on product landscapes with three or
+  more states.  D36: the unhedged spot-check does not determine the randomised complexity.  D37:
+  statements of scope that were too wide ("the best algorithm", "the cube class").
+* **The cube theory without a hint and its extensions.**  D43, D44: sentences and numbers of the first
+  versions that said more than was proved.  D45: five wrong accountings and a gap in the first
+  adaptive algorithm, and lower bounds that were not there.  D46: a sketch for bounded accuracy that
+  was wrong in its mechanism.  D47: with a field, four natural guesses about what carries over are
+  false.  D48: limit shapes — a wrong norm, a plan that cannot work, a mis-stated rate.  D49: mean-field
+  known parts — four guesses fail with two phases, one about antiferromagnets.  D50: rounds — the
+  expected mechanism is not the one that works.  D51: a workstream that produced nothing, and six
+  wrong turns.  D52: six two-letter intuitions fail for more letters.  D53: a statement made at one
+  slope and stated for all; an "upper end" that was a lower bound.  D54: four wrong first guesses
+  about ratios of macrostates and local data with a field.  D61: three nested levels with servers
+  chosen at the flat fibre give no certified gain — a design tuned on the benign instance.  D63, D64:
+  a heuristic that counted the wrong levels; lines of a majorant cannot be propagated one by one.
+  D68: what two referees removed from the finite-`n` theorem (a constant read off a table; an
+  induction that fails from ten levels on).  D69: a "Harper theorem for the biased cube" is false; a
+  one-variable recursion is valid and useless.
+* **Found by another division's reviews in sections our own checks had passed.**  D55: a bound "in
+  every run" that held on the good event only; a headline for three exponents with a proof for two;
+  a duality step tested only where it was true; classical objects under new names.  D56: two
+  conjectures that the science division settled within hours (one a formula that over-counts), and
+  a "certificate" that is not one.  D58: a two-sided bound that was one-sided near the floor; a hint
+  credited with what it does not do; a section written before the literature was read.  D59: a
+  headline true only at the one slope computed; completeness of shares needs a product domain.  D60:
+  a sketch stated as a theorem for randomised algorithms; a "necessary order" inherited from a
+  sufficient count.  D62: a hypothesis lost on adoption; numbers quoted from a draft.  D70: three
+  sentences of the nesting section ("a hub is not a counterexample", "on a chain the nesting is valid
+  without cutting", "the run closes below the spike").
+* **Process failures.**  D57: a mutation "caught" for the wrong reason; a condition vacuous at the
+  sizes tested.  D66: an agent that only thought; a synthesis that said "corrected" before the
+  corrections had landed.  D67: the assumption audit audited — two tags "needed only by the proof"
+  that are needed by the statements.
+* **Phase II, observation oracles (D71).**  The flat mixture with a field was misjudged twice — first
+  "about three quarters of the exponent" (a wrong count), then "void at the exponential scale" (an
+  extrapolation from `n ≤ 160`, with reciprocal weights in a script); the truth is 49 % and 22 % in
+  the two cases computed.  Exact answers by Carathéodory hide nothing.  Wells give a lower bound for
+  deterministic algorithms only.  Sums of narrow dips are not admissible, and averages of dips are
+  useless against samples.  No partition closes the gap between `h̄(2γ)` and `(1 − γ/ln 2)·h`.
+* **Phase II, the bridge note (D72).**  Lower bounds of the sample model do not transfer to the
+  evaluation model, nor conversely.  The first proof for observables of the energy (a second dip at a
+  random centre) needed a side condition; the antipodal dip removes it.  A conductance bound without
+  the total weight is false off the simplex.  The cap `½` of Theorem F is needed at small slopes.  The
+  correlated-sample counterexample was not stated at 2.9 standard errors (240 replicates), only after
+  1 000.  A result was announced that was not ours (§4.3).  Not obtained: a lower bound with samples
+  above `0.40·h`; an algorithm with energy observables that reaches `θ_hint(γ)`; a common model with the
+  base measure and the energy both partly unknown.
+
+#### 3.2 Unfavourable comparisons and guarantees that are vacuous as costs
+
+* **The nested adaptive algorithm is not competitive at any size at which it has been run.**  The
+  schedule of Theorem 11.58a costs more than the non-adaptive bound up to `n ≈ 2·10⁴` at `u = 1`; the
+  finite-`n` theorem beats the non-adaptive cost only where it certifies about `e^{890}` evaluations
+  (the science division's reading); the constants of its proof are 47–50 `ln n` per level against one
+  to two and a half measured; by the engineering division's exact recursion a fifth level keeps at
+  most a quarter of its asymptotic gain at `n ≤ 16 000`, and at `n = 1000` no level beyond the second
+  gains anything.
+* **Where nesting cannot work.**  On Euclidean Gauss space nesting over a fixed split gains nothing;
+  with an influence that is not certified the algorithm returns **false certificates** (reproduced in
+  120 of 120 runs); on band models it needs conditioning and then pays only beyond roughly a hundred
+  sites (the science division's estimate).
+* **Vacuous as cost guarantees** (assumption audit §5): polynomially many evaluations for second-order
+  classes below the Curie–Weiss coupling (about `n⁵ε⁻²`); the any-reference width of the sandwich once
+  `βΣc_i > 8`; optimality of stratified samples "up to a polynomial factor" (the factor exceeds the
+  cost for `n ≤ 50` on the cube); the asymptotic isoperimetry behind the field and two-letter results
+  (error terms below the exponent only from `n ≈ 10¹¹` to `5·10¹⁴` on); cost bounds for profile
+  certificates (`10^{93}`–`10^{2697}`); voxel enclosures in dimension `d` (cost like `d^{d/2}`); the abstract
+  nesting theorem with a tail function that is valid but not sharp; the rate theorem (asymptotic in `k`).
+* **Kernels.**  A Lean theorem about a Lean function does not verify a production checker; the
+  verified kernel as written is exponential in the length of an elimination chain and not executable
+  at realistic size (engineering division; a proved-equal memoised version is).  A certified
+  alternative exists (pseudo-Boolean proof logging with a verified checker) and was not compared.
+
+#### 3.3 Counterexamples found by the two assumption audits (`docs/ASSUMPTION_AUDIT.md`)
+
+Two independent audits classified every assumption of 156 statements; 61 corrections were applied.
+**One error of substance**: Theorem 11.33(a) had lost the hypothesis "the known part is additive" on
+adoption; without it the statement is false (code landscapes built on Gilbert–Varshamov codes are
+exponential at every coupling; ferromagnetic blocks give `exp(Θ(n^{1/3}))`).  Also found: every site
+non-sharp and yet `n + 1` evaluations suffice (against the summary "one evaluation or exponentially
+many", not against the theorem); the product width of the sandwich is violated for every positive
+correlation; with a biased measure Hamming balls are not extremal for the tail functional (ratio up
+to `2.08` on the 4-cube); the ratio duality overestimates without the triangle inequality (`10` against
+`2`); a class-correct procedure that costs `n + 3` on every cone contradicts the sentence "no procedure
+correct on a first-order class can be cheap on any of its subclasses".  47 overstatements, almost all
+in summaries and almost none in theorems; **no machine-checked statement was found false**; 264 quoted
+numbers were recomputed and agree, apart from two.
+
+#### 3.4 Defects found in our own verification chain
+
+* **The last line of a script is not evidence.**  Of ten gross mutations that break the certificate
+  of the finite-`n` theorem, nine still ended with the script's own "ALL CHECKS PASS"; the independent
+  exact checker rejected all ten.
+* **Our independent checker did not verify the 400-level run as it stood**: its test for the cap line
+  failed at many levels, and its search for the parent of a line tried too few candidates.  The cause
+  was in the checker, not in the certificate.  With a refinement loop and sixty candidate parents —
+  changes made in memory, with the checker's own acceptance criteria — the run is verified in full
+  (400 of 400 levels; 1 841 962 stored lines, 1 841 868 with a proved rational pair, 94 cap lines by
+  exact domination).  **The wrapper has had no second reader.**
+* The Phase II referees found two wrong numerical claims of ours (D71) and one false corner of a
+  statement (`δ > ½`); the harness found a false inequality on its first run and a mutation that the
+  first test instances did not catch (D72).
+
+### 4. Novelty: what is known, what was not found, what is not ours
+
+#### 4.1 Known, rediscovered or withdrawn
+
+* **First phase**: A1–A5 are the standard theory of difference constraints, Lipschitz extension and
+  optimal recovery (A3 and A5 are rediscoveries of published statements); A8, D2, D5, C1, C2, C3, E2
+  are known results; the "certification geometry" was withdrawn as a novelty (D11, D12, D24).
+* **Later phases**: G2, G5, G10, G34 are known; G13 is a reformulation of a classical correspondence;
+  the non-adaptive exponent formulas are **in print at the cone instance** (the "freezing" formulas of
+  the Jarzynski estimator in a random energy model, Suárez–Silbey–Oppenheim 2012), as are the constant
+  `n·ln cosh(βc/2)`, the odds-ratio lemma and the identities of the channel-coding dictionary; the
+  cost table of certified reweighting is Block and Shetty (2026) with Hoeffding's bracket; Theorem I3
+  of workstream I is Marton's coupling; the set-valued Fekete lemma is in print; the lever-arm growth
+  is a known special case; the box-class results are elementary with every ingredient in print.
+* **Phase II**: the overlap of two states and its Chernoff rate; the trade-off curve of two error
+  exponents (Hoeffding, Blahut); `c`-optimal design; hidden-cell lower bounds for log-concave
+  normalising constants (Ge–Lee–Lu 2020); partition functions from sampling oracles with an
+  adaptive / non-adaptive distinction (Kolmogorov 2018; Harris–Kolmogorov).
+
+#### 4.2 Not found in the searches made — the candidates, with the evidence on both sides
+
+* **The cube theory** (§2.3): "adaptive = hinted" with exact exponents and a matching algorithm
+  without log-concavity; the two-round separation; the `1/k²` law and the finite-`n` bound (internal to
+  the model; not searched).  Two sweeps (ours and the science division's) found no statement of the
+  exponents; the one cost table found in print concerns another oracle model.
+* **The kernels**: one certificate for a whole class of residuals with machine-checked semantics (the
+  science division's classification: "plausibly new, narrow"); thermal dominance and voxel enclosures
+  as certificate rules; the chained torsion bound on the Kabsch cost.  No published proof logging for
+  cost-function-network or MAP solvers was found by the Frontier Benchmarking division.
+* **Certification geometry and classes**: the exponent on product landscapes (G4); certificate size
+  as a quantizer exponent (G7); the matrix game over a site's Lipschitz polytope (G12); the covering
+  sandwich and the spider for dense second-order classes (G14); the Curie–Weiss transition and the
+  torus threshold (G15); the extension of the density-ratio closed form to envelopes with the triangle
+  inequality (G30); round hierarchies for normalising constants over a Lipschitz class (G26).
+* **Phase II**: an observation or statistical-query oracle added to evaluations for normalising
+  constants; the statements of Theorems A, C, E; the overlap bound for a whole Lipschitz class
+  (Theorem F); the trade-off curve read as samples against evaluations, or as precision of energy
+  observables against evaluations; the failure of convexity of the allocation problem for correlated
+  samples (found independently by the MBAR division).
+* **Against all of these**: every ingredient is classical (isoperimetry, Chernoff and Hoeffding
+  bounds, the method of types, hidden-set lower bounds, splitting, translation averaging, random
+  linear codes, the birthday bound).  The literature was read by AI sessions, mostly at the level of
+  abstracts, introductions and search summaries; several primary sources could not be opened.  A
+  specialist in information-based complexity, rare-event simulation or optimal recovery may know the
+  statements as folklore or regard them as exercises.
+
+#### 4.3 Not ours
+
+* The dual form of the MBAR division's variance and its reading as optimal design: derived by us from
+  its handoff and sent as a proposal, **found by that division an hour earlier**, with machine-checked
+  duality and a wider literature search (Gill, Vardi and Wellner posed the design question in 1988).
+* The statement that pairs with Theorem F (the largest relative entropy over the class is `n·a`): the
+  adaptive-hierarchy division's.
+* In the Phase II theorems: that exact marginals of order `o(n)` change no exponent, that one exact
+  point probability makes the problem trivial, and invariance under Walsh correlations of every order
+  at sub-exponential tolerance are the science division's.
+* In Phase I: the theorems of G31 and G35, the identity of G37, the format of G38, the state-dependent
+  shares of G33 and the machine-checked rate `O(1/k)` (`RateFull.lean`) are the science division's; the
+  certified free energies that run on our share lemmas are its result, not ours.
+
+### 5. Limitations
+
+#### 5.1 Of the mathematics (theory report §8; assumption audit §4)
+
+* **Certification, not solution**; finite configuration spaces; solvers are untrusted and not
+  provided.  **Envelope constants are inputs**: slopes, floors, variances and per-pair constants are
+  certified by nothing in this repository for a concrete residual.
+* **The exponent theorems are half formal**: lower bounds, recursions and kernels are [V]; every
+  algorithmic upper bound is a paper proof (machine-checked are only elementary cores: Chebyshev's
+  inequality for plain Monte Carlo and two identities of the Phase II upper bounds).
+* **It is mathematics about an idealised class**: a product of binary sites with a uniform measure,
+  one Hamming slope, exact evaluations, the worst case over the class, `(ε, δ)`-correctness.  Beyond
+  the uniform cube the statements are exponents only, or bounds: with a field, mean-field known
+  parts, several letters and site types, one chain model.  Nothing with a field or a chain has been
+  run end to end.
+* **Evaluations are counted, not computation**; a hint, free computation, exact samples and certified
+  a-priori constants are assumed where stated.  Noisy evaluations and average-case correctness are
+  not treated.
+* **What the exponents rest on** (the ten assumptions that matter most): the class of ignorance
+  itself — the exponential price is the price of this class; independent sites and a product
+  reference; additivity of the envelope over independent parts (the whole gain of nesting); a
+  certified bound on the influence between blocks (its failure gives false certificates, not a
+  higher cost); the accuracy scale; symmetry with few orbits; two letters; site types fixed as `n`
+  grows; smoothness of the non-adaptive exponent at its fixed point for the `1/k²` law.
+* **Narrow answers**: for observable free energies only the range is known, not the number of
+  evaluations; the box class presupposes a known part whose Gibbs measure can be sampled exactly;
+  local averaged data are treated as exact marginals; second-order envelopes are an interface
+  without an instance; the route from chain geometry to certificates does not scale as built; the
+  profile format answers a narrower question than was asked.
+* **Phase II**: every statement is for the cube class; the exponent at exponential precision, the
+  cost with samples, and the cost with observables of the energy are known only between bounds that
+  are far apart (§6).
+
+#### 5.2 Of the verification
+
+* **No human review of anything.**  Internal referees are AI sessions, and they found errors in
+  sections that earlier AI checks had passed (§3.1).
+* **The audit** (`bash scripts/audit_all.sh`) last passed on 28 November 2026 on the code of commit
+  `e074b14`; later commits change documents and stored outputs only.  This section changes the README
+  only: the document-reference check was repeated for it, the full audit was not.
+* **Unrefereed**: the bridge note (Theorems F, J, Corollary F1); G29, G38, G44; Proposition 11.113a;
+  the wrapper of the checker (§3.4); the positive facts found by the assumption audits.  Parts
+  (b)–(d) of Theorem 11.58e have had no reader outside this division; "strictly better from the third
+  level on" is a floating-point statement.  Theorem E was simulated only at two samples on cubes of
+  13 to 15 sites.  The original texts of S1 and S2 were not available.
+* **Certified numerics are outside Lean**: the interval arithmetic behind the certified exponents and
+  the eigenvalue enclosures.
+* **Resources**: this session could not monitor its expenditure; the work was bounded by construction.
+
+#### 5.3 Of the applicability
+
+* **The cheap classes do not contain the physics measured so far**: for an implicit-solvent term on
+  fixed synthetic peptides the science division measured class constants of 12 to 53 kT per site,
+  at which the worst-case classes are vacuous.
+* **The chain of trust is not closed**: a Lean theorem about a Lean function does not verify a
+  production checker; the step from a real energy function to the checked integers is proved only
+  given entrywise lower bounds; no evaluator's rounding is verified.
+* **The expected value is auditability, not accuracy**: published evidence (read at abstract level)
+  says an exact optimum improves side-chain accuracy by less than a tenth of a per cent over a
+  heuristic one.
+* **No claim of practical performance**: all experiments are synthetic and small.
+
+### 6. Open problems and recommended next actions
+
+**Open mathematical problems, by consequence.**
+
+1. **The exponent at exponential precision** (Phase II): between `h̄(2γ)` (zero from `γ = a/2` on) and
+   `(1 − γ/ln 2)·h`.  Equivalent: the least size of a set with attenuated bias `τ`.  This is where a law
+   relating precision, noise and computation would be, if there is one.
+2. **Samples**: the lower bound is about `0.40·h`; no algorithm below `e^{nh}` is known.  A model in which
+   both the base measure and the energy are partly unknown is where this programme and multistate
+   estimation meet; it was named and not built.
+3. **Observables of the energy**: the threshold `ln cosh(u/2)` is exact; below it the exponent is between
+   `θ_hint(γ)` and `min(h, θ_na(γ))` (conjecture: the lower one).
+4. **Is `n·h + Θ(n^{1/3})` the true second-order cost**, or an artefact of block nesting?  For all
+   algorithms nothing is known between `n·h − O(1)` and the upper bound.
+5. **Conjecture I6**: a closed-form growth bound with polynomial precision on every finite product
+   space (tail functions for heterogeneous sites).
+6. **Is "adaptive = hinted" true for a known part with no product structure?**  Smallest case: the
+   antiferromagnetic Curie–Weiss part without a field.  And a bounded-accuracy adaptive upper bound
+   beyond the uniform cube.
+7. **Do three rounds of adaptivity reach `h` on the general class?**  (Two do not; the hierarchy
+   division proved three suffice with boundedly many hidden symmetry classes, §7.2.)
+8. **Certified class constants for one real residual model**; a certified third-order remainder for
+   many weak pair terms on a correlated reference.
+9. Further questions in the theory report §12 (fourteen items: complexity of the exact criteria,
+   dependent references, proof complexity of the extended kernels, probabilistic certificates,
+   envelopes for chains, and others) and in the assumption audit §8.
+
+**Recommended next actions** (consolidation report §E; Phase II final report §7).
+
+* **E1. An external human review of the adaptive-complexity theorem, and a manuscript** — still the
+  action with the largest expected value.  A reader who knows information-based complexity or
+  rare-event simulation must read the level theorem (about fifteen pages) and place the result
+  against the literature.  A Phase II manuscript exists (`docs/phase2/MANUSCRIPT.md`).
+* **E2. One end-to-end certified enclosure of `ln Z` for one small fixed-sequence model with the chain
+  of trust closed** — every hypothesis (rounding of the energies, pruning, elimination, the final
+  enclosure) checked by an independent exact program.  Its value would be auditability.
+* **E3. Only if the theory line is continued**: prove or refute Conjecture I6.
+* **Not recommended**: more levels, more exponents, more Lean for the algorithmic upper bounds,
+  realisability and RMSD bounds, nesting on Gauss space, or anything that presents an exponent as a
+  cost prediction for a molecule.
+* **Publication readiness**: the cube theory is the only candidate for a mathematics paper and needs
+  E1; a kernel paper would need a measured comparison with pseudo-Boolean proof logging and one
+  worked instance with certified class constants; the two-round theorem is a short note conditional
+  on the cube theory; nothing else is standalone.
+
+### 7. Findings of the other divisions and branches — as they report them
+
+Quoted or condensed from each division's own consolidation or final report.  **Not verified by this
+division unless a line says so.**  "Reviewed" means by AI sessions.  None of the divisions reports
+any evidence about a molecule.
+
+#### 7.1 Phase I (the eight-division programme; state of the consolidated archive of 27 November 2026)
+
+**Computational Research Division (engineering)** — `research/ubuntu-engineering`.  *"This division
+proves nothing."*
+* Positive: independent replication of this division's machine-checked audit at four heads, with no
+  divergence, and of every published number it was asked to reproduce; a finite-size, adversarial
+  evaluation of the nested adaptive algorithm in which no claim of the theorem broke; independent
+  checkers and adversarial tests of the certificate software, ending with the verified kernel
+  *executed* on six stored certificates of the structural-biology division (through a memoised twin
+  proved equal to it, its one Lean theorem); one soundness defect found in a non-default setting of
+  the partition-function checker; 25 ledgered cloud jobs for about $24.
+* Negative: deep nesting does not pay at the sizes computed; a worst-case search by differential
+  evolution is not a method of proof (over three rounds 81 of 108 cells kept rising); four of its own
+  published statements were wrong; several pre-registered predictions failed; certificates cost more
+  than solving (15 % of the time search, 85 % assembling and checking; unreviewed); the verified
+  kernel as written is not executable at realistic size.  Rows collected after the halt
+  (unrefereed): at `n = 32 000, 64 000, 128 000` the best certified bounds found are `1.60`, `1.43`, `1.40`
+  times the lower bound for every algorithm, from searches that ran into their time limits; one cell
+  has no result.
+* Novelty: none claimed.
+
+**Scientific Discovery, Translation & Independent Validation Division** — `research/scientific-translation`.
+* Positive: (B1) certified two-sided free-energy brackets for a force field with a many-body
+  (generalized-Born) solvent term, `10⁻²`–`10⁻⁴` nats wide at up to `5·10¹⁷` states, with a file format
+  and a checker (paper proofs with floating-point allowances; parts unrefereed); (B2) theorems on
+  what averaged and thermodynamic data are worth to a certified computation — marginals of bounded
+  order change no exponent (short cores [V]); (B3) measurements of what the programme's objects cost
+  on a real force field; (B4) **the validation record: thirty reviews with replication** — no headline
+  theorem of this division was found false, and its central cost result was re-derived from scratch
+  with identical constants; (B5) a closed-form robust range for free-energy differences between
+  monotone macrostates ([V]; "two lines from Holley's inequality").
+* Negative: *"The guarantees are two to four orders of magnitude more precise than the model they
+  are about"* — the rigid-rotamer discretisation alone moves a free energy by 0.6 to 3.2 nats per
+  torsion in its own measurement; by analysis alone the constants of the solvent term can be bounded
+  only with a loss of a factor 33 to 1 400; no bound that ignores the signs of the charges can certify
+  a compact charged ensemble; in the worst case local data are worth nothing; certifying barriers on
+  chains meets a PSPACE obstruction; about a dozen linked corrections of its own statements.
+* Novelty: *"Originality is narrow."*  Rediscoveries: the cost table of certified reweighting
+  (Block–Shetty 2026; Hoeffding 1963), necessary optimality under interval costs, the rigid-rotamer
+  finding, cell free energies.  The claims it thinks may survive a hostile expert: the certified tail
+  of the solvent term and the "what data are worth" theorems — both "not found" in bounded searches.
+
+**Ensemble Identifiability and Certified Inference Division** — `research/ensemble-identifiability`.
+* Positive: (B1) finite ensembles on a torus from multilinear trigonometric means — exact thresholds
+  (two states; five, not six, on the 3-torus; `K ≤ 2^r − r − 1` generically; a certificate that is not a
+  sum of squares); (B2) ensembles of frameworks from the laws of their edge lengths, with a sharp
+  quantitative Rényi–Heppes theorem; (B3) certified partial identification under realistic
+  observation models (unknown gains and offsets, incomplete conformer libraries, refinement of the
+  pool), each with a checkable certificate; (B4) an exact criterion for a finite-temperature union
+  bound; five Lean modules with 26 headline statements.
+* Negative: *the framework is known mathematics* (the determinacy theorem of di Dio and Schmüdgen,
+  derived before it was found).  **With realistic data no ensemble is identified**: a verdict does not
+  survive a refinement of the conformer pool, results on distance distributions have no stability
+  modulus, and the identifiability radius is NP-hard.  The defensible product is certified intervals,
+  and whether they are narrow enough to be informative is untested.  Nothing touched a measurement.
+* Novelty: three groups (B1, B2, B4) "may be original, each narrowly"; the most useful output (B3) is
+  elementary convex analysis.
+
+**Geometric Inference, Rigidity and Inverse Problems Division** — `research/geometric-inference`.
+* Positive: (B1) second-moment rigidity of ensembles — an ensemble of `K` states is determined among
+  all ensembles exactly when a conic condition holds; for generic chains from `⌈(9K² + K + 8)/4⌉` points
+  on (12, 23, 39 for two, three, four states); recovery by linear algebra with a rank certificate;
+  (B2) below that threshold, identifiability from 10, 16, 30 points by a quartic certificate; (B3)
+  for single conformations from sequence-local distances, a global `n²` stability law with matching
+  lower bounds; core lemmas [V]; thresholds are exact computations.
+* Negative: **the quantitative guarantees are empty at realistic accuracy** (certified ranges of
+  `10⁻⁵` Å); the idealised observable — complete labelled averaged squared distances — is measured by
+  no instrument; without statewise constraints nothing is determined, a continuous part is never
+  determined, one differing torsion is never resolved; distances known to a few tenths of an ångström
+  do not determine a fold in the worst case (the science division's finding, replicated).
+* Novelty: "a modest but real contribution to rigidity theory, built from known tools"; rediscoveries
+  include the one-dimensional case (Laurent–Poljak 1996) and the method of the quartic certificate.
+  Its value at present is *negative-control value*.
+
+**Mathematical Biology and Computational Complexity Division** — `research/biological-complexity`.
+* Positive: (B1) folding many interacting strands in the nearest-neighbour energy model is strongly
+  NP-hard for every fixed energy function in a class given by two sign conditions, and the hard
+  parameter is the number of *different* strands — by its account an answer, for that class, to a
+  question two recent papers list as open; (B2) for the NANUQ quartet metric of outer-labeled planar
+  networks: the local mechanism, a seven-leaf counterexample, and a complete classification at level
+  at most 2; (B3) an exact algorithm, written out and tested, for the partition function of
+  interacting strands over all orderings with symmetry; (B4) recognising exact ground-state sets of
+  pair energies (mostly known).
+* Negative: both problems of its founding brief had moved before work began (one solved elsewhere,
+  one claimed elsewhere); *"three times in one day … something we had called ours was known"*;
+  certified second-order bounds for many weak pair terms are valid and loose (2 to 6 times the true
+  excess); #P-hardness at a fixed temperature was abandoned for lack of an approach (taken up later,
+  §7.4).  In six reviews no theorem with a written proof was found false; the novelty statements
+  "should be read with that record in mind".
+
+**Structural & Computational Biology, Software Development and Applications Division** —
+`research/structural-biology`.
+* Positive: a tested package that goes from a deposited structure to independently checkable
+  statements about a stated discrete fixed-sequence energy model: certificates of the exact minimum
+  of the integer tables with an independent exact checker, certified per-residue gaps, two-sided
+  enclosures of `ln Z` and of rotamer populations, and 19 Lean theorems for the rule semantics.  On
+  its development structures every minimum is certified with zero gap and equals the exact solver's
+  optimum; one `ln Z` (crambin, 26 flexible residues) is enclosed to 0.0075 nats.  No false acceptance under normal use in three
+  attacks on the minimum checker and one on the partition checker.
+* Negative: **no improvement over established methods on any dimension** — the uncertified exact
+  solver toulbar2 is 6 to 27 times faster on the development structures (17 to 326 times on public
+  instances) and no certificate changed an answer; on every development instance the linear
+  relaxation is tight, so the certificate is in substance an exact dual of a linear programme; its
+  first energy model contained a random seed worth 13 to 25 kcal/mol in the certified minimum (found
+  by the science division, confirmed and removed); 19 defects found by its adversarial review were
+  repaired and the repaired code was not attacked again; certified partition functions stop at
+  about the size of that one system under the dense model.
+* Novelty: none claimed ("at most a new combination of existing techniques").
+
+**Frontier Benchmarking, Experimental Evidence and Scientific Evaluation Division** —
+`research/frontier-benchmarks`.  *"This division proves nothing and builds no method."*
+* Positive: it determined that the programme had nothing that the CASP17 assessment could evaluate,
+  and produced no prediction; it ran the first comparison on instances the authors
+  did not build — on ten public fixed-sequence side-chain instances the certified route certified
+  four in 300 s (all equal to the exact solver's optimum) and abstained on six — and found the cause
+  (a node rate about three orders of magnitude lower, not the bound); it recomputed nine of the
+  ensemble division's planted controls (all reproduced); it built evaluation-integrity procedures
+  (time-stamped freezes, a sealed held-out list, tests that fail if a frozen directory is edited).
+* Negative: **no held-out evaluation was run by anyone; the sealed list is unopened; nothing in the
+  programme has been compared with experiment by an independent party.**  "Superiority is not
+  established on any dimension, in either direction, where experiment is involved."
+
+#### 7.2 Phase II (28 November 2026)
+
+**Certified inference (the Computational Research Division in Phase II)** —
+`research/phase2-certified-inference`.
+* Positive: the proposed theorem S3 is correct under five assumptions it does not state; a sampled
+  certificate for one expectation by a product test, valid at every sample size (its Theorem 5.1);
+  draws from the extremal ensemble of the class remove the cost in the envelope ratio (Theorem 5.4,
+  from its referee's objection); for energies whose error has bounded influence per site, exact
+  intervals for additive observables at any system size where every rectangular envelope is vacuous.
+  No invalid interval in 44 160 benchmark repetitions; within 2 to 7 % of the exact interval at `10⁵`
+  draws for envelope ratios up to 100.  Paper proofs, none machine-checked; synthetic models only.
+* Negative: S3 "is the wrong tool" — beyond an envelope ratio of about 3 it never gave a useful
+  interval; two claims of its first version were wrong and withdrawn; six of thirteen pre-registered
+  predictions were refuted; one baseline had been biased in its favour by a defect.  *"An interval is
+  exactly as good as its envelope, and no envelope between a force field and nature is known."*  It
+  also corrected a Phase I wording about our nested-level constants (rounded, not certified, values;
+  off by at most `2.3·10⁻⁵`), which we confirmed.
+
+**Adaptive hierarchy** — `research/phase2-adaptive-hierarchy`.
+* Positive: our two-round separation (Theorem 11.86) verified independently; a relaxation lemma
+  (what two rounds do not reveal carries at most `e^{−n(θ−h)+O(log n)}` of the visible mass); **three
+  rounds reach `h`** on every block-radial class (its Theorem H1) and on every class of energies with
+  boundedly many hidden symmetry classes (Theorems P and H6), so that exactly three levels `a > c₂ > h`
+  occur there (from four hidden classes on) and a three-round separation would need unboundedly many
+  hidden classes.  Paper
+  proofs, reviewed; bookkeeping [V]; replicated in part by the engineering division.
+* Negative / open: **the general class is open** (its Conjecture H5: three rounds reach `h`); four
+  candidate attacks from statistical techniques were examined and rejected; one numerical over-claim
+  was refuted in replication and withdrawn.  In our theory report these results are recorded as
+  reported; **we did not verify them**, and its request that we attack its lemma was not met.
+
+**Certified MBAR (Division 9)** — `research/phase2-certified-mbar`.
+* Positive: the mathematics of the handoff it started from is sound (re-derived with constants).
+  *Allocation*: a complete optimal-design theory for the biased sampling model — a dual formula, a
+  cancellation-free variance formula, concave and superadditive precision, an Elfving-type identity,
+  an equivalence theorem, an efficiency certificate, a monotone algorithm; a pilot-based rule realises
+  the predicted reductions of actual mean-square error on synthetic systems (24 % to 52 %; factors 3
+  to 6 with unequal costs; nothing on a well-designed ladder).  *Certificates*: a finite-sample
+  confidence region for free energies, valid at every sample size, for all contrasts at once and at
+  every round of an adaptive simulation, resting on one new lemma (the reverse-logistic likelihood
+  ratio is an e-value under stratified sampling); 100 % coverage in 2 200 repetitions at 2.0 to 3.1
+  times the asymptotic width for up to ten states.  *Limits*: a finite-sample two-point bound at every
+  instance; no adaptive allocation beats the optimal fixed one by more than a universal constant
+  factor (local).  With this division: on the cube class a tempering ladder makes the certified free
+  energy cost polynomially many samples, so *the exponent of the query model is a cost of sampling,
+  not of estimation* (conditional on our Theorem 11.25; our Proposition F2 proves the same directly).
+  Fifty headline Lean declarations.
+* Its own assessment: *"the allocation theory is the optimal-design theory of a classical model,
+  written out and made computable; the certificate is an application of e-values with one new lemma;
+  the lower bounds are finite-sample forms of a classical bound.  None is a new phenomenon."*
+* Negative: its referee found a serious defect in its solver (it could report convergence at its
+  starting point; rewritten); everything assumes independent equilibrium samples; consistent trapping
+  is undetectable from samples (a theorem); an estimated correlation time is not a certificate; the
+  region is 5 to 7 times wider than the asymptotic interval at 26 states; under correlated sampling
+  the variance of MBAR is not convex in the allocation; no experiment with a real sampler.
+
+#### 7.3 Phase III and "Stage 0a" (28–29 November 2026): the certified rare-event line, tested and closed
+
+Work of the certified-MBAR and certified-inference divisions after this division had stopped; read
+here in their summaries only.
+
+* **Correlated sampling (MBAR division).**  The frozen prediction of the allocation theory held with
+  correlated chains in 9 of 9 cells — a non-rejection criterion, which by its own account would not
+  have been met under the strictest alternative reading (14 of 18 cells against a required 16).  **Two
+  of its own frozen predictions failed**: using all correlated samples is *not* at least as good as
+  thinning where correlation times differ (up to 1.9 times worse — the mechanism of the
+  counterexample of §2.5), and "ignoring correlation in the design is detectably worse" could not be
+  resolved in 8 of 12 cells.  The obstacle has a complete answer: non-convexity comes only from tying
+  the estimator's weights to the allocation.  **What cannot be certified was confirmed with real
+  chains**: a slow mode invisible in the energy leaves error bars sixteen times too small at
+  equilibrium, and a basin that no chain enters is undetectable by anything.
+* **Is the certified rare-event method a useful capability? (certified-inference division.)**  *"Not
+  yet, and the evidence does not justify a molecular-dynamics campaign."*  The method is correct
+  (three independent examinations found no error and no wrong certified value), but: its headline
+  advantage had been overstated; the ordinary multistate estimate with its asymptotic error bar was
+  four to five times tighter in logarithm in every cell, and calibrated; the guarantee needs
+  independent draws, the hypothesis real simulations violate; on public umbrella-sampling data of
+  ordinary size the certified bound was 78 to 7 000 times the estimate or the procedure abstained;
+  adaptive allocation changed the certified excess by at most 7 %; and an energy-model error of half
+  a kT outweighs every difference between the methods.  In the MBAR division's words: *"What the
+  certificate buys is a finite-sample guarantee, not accuracy."*
+* **Stage 0a** (a finite-population test on the stored points of a public data set, with protocols
+  frozen before the runs, executed by both divisions).  **The pre-established criterion was not
+  met**: at `10⁵` draws the certificate's logarithmic excess was 4.3 to 7.1 times (MBAR division) and
+  4.0 to 12.0 times (certified-inference division) that of the standard interval, against a gate of
+  2.5.  No certified bound was wrong in any of the registered runs.
+* **Decision of the research owner, 29 November 2026 (recorded by the certified-inference division as
+  directive D-15): "Close the line".**  The later stages and the proposed simulation campaign were not
+  run; the corrected theorems and the interval routine are kept as documented results, not as a
+  capability claim.
+
+#### 7.4 The independent mathematical challenge (29 November 2026) — `research/independent-mathematical-challenge`
+
+The problem: a question left open by Ducloz, Shalaby and Woods (*Algorithmic hardness of the partition
+function for nucleic acid strands*, 2025) — whether their "magnification" reductions can be replaced,
+which contains the question whether the partition function is #P-hard **at a fixed temperature**.
+Outcome, in that branch's words: **partial resolution**.
+
+* *New*: in the base-pair matching model with an unbounded number of strands, the partition function
+  over unpseudoknotted structures is #P-hard for every fixed Boltzmann factor `x > 0`, and counting
+  the structures is #P-complete.
+* *Application of a published technique*: the same for every integer-level energy model whenever the
+  Boltzmann factor has a polynomial transcendence measure (in particular almost every real).
+* *An elementary obstruction* at algebraic Boltzmann factors; and **open**: the stacking model with
+  pseudoknots at algebraic Boltzmann factors.  *"The original question is therefore not fully resolved."*
+* Status, as that branch states it: a candidate theorem with a complete written proof, three AI
+  referee reports that found no error in the main line (one proposition was false in a corner case
+  and repaired), exhaustive tests of the combinatorial lemmas on small systems, Lean for selected
+  steps; the key analytic lemma cannot be tested by enumeration at the size at which it is used.  Two
+  bounded literature searches found no earlier statement; a directly relevant doctoral thesis was
+  not accessible.  Not read by this division beyond its summary and statement register.
+
+#### 7.5 Negative results that the divisions themselves call consequential (archive index §6, and later)
+
+* **No evidence about a molecule, and no demonstrated advantage** on any dimension.
+* **Exactness is not the accuracy bottleneck**; the recurring conclusion is *auditability, not accuracy*.
+* **The certified route loses on speed** (6 to 326 times against an uncertified exact solver; 4 of 10
+  public instances certified in 300 s).
+* **The nested adaptive algorithm is not competitive** at any size at which it has been run.
+* **The verified kernel as written cannot be executed at realistic size.**
+* **The cheap residual classes do not contain the physics measured so far** (constants of 12 to 53 kT).
+* **With realistic data no ensemble is identified**; verdicts are unstable under refinement.
+* **Quantitative geometric guarantees are empty at realistic accuracy.**
+* **A random seed inside an energy model** moved a certified minimum by 13 to 25 kcal/mol.
+* **The certified rare-event method is correct and not competitive**; its line was closed (§7.3).
+* **Rediscoveries and withdrawn novelty claims in every mathematical division**, and false statements
+  found by review in every division, all recorded with their corrections.
+
+### 8. Verification record of this division
+
+| when | state | result of `bash scripts/audit_all.sh` |
+|---|---|---|
+| 27 November 2026, halt of Phase I | commit `b3c5d61` | passed: 92 Lean files, 49 334 lines, 5068 declarations, 696 headline theorems; 192 harness tests; 618 mutations (617 caught, one expected pass) |
+| 28 November 2026, 04:20 UTC | code of commit `ddae0c3` | passed: 93 Lean files, 50 211 lines, 5128 declarations, 721 headline theorems; 196 tests; 645 mutations |
+| **28 November 2026, 07:24 UTC — final** | code of commit `e074b14` | **passed**: 94 Lean files, 50 438 lines; no `sorry`, `admit`, native evaluation or anonymous example; 5155 declarations on the three standard axioms; 729 headline theorems; 197 harness tests (167 survive, 30 documented refutations — all as expected); 658 mutations (657 caught, one expected pass); 162 baseline runs; every Lean name cited in the documents exists (3084 declarations indexed) |
+
+Reviews (all by AI sessions): twelve referee reports on the theory report (R1–R12) and reviews of the
+workstream reports; two adversarial referees in Phase II (every numbered theorem stands; two wrong
+numerical claims and one false corner found and corrected); reviews with replication by the
+Scientific Discovery Division (among its thirty); two assumption audits with 61 corrections; a
+sampled review of those audits.  After the final audit only documents and stored outputs changed,
+this section included.
+
+### 9. Where everything is
+
+| what | where |
+|---|---|
+| this division, final state | branch `research/phase2-foundations` (this README); Phase I state on `claude/determined-ride-og1u7j` at `b3c5d61` |
+| results, proofs, known-versus-new tables | [`docs/THEORY_REPORT.md`](docs/THEORY_REPORT.md) (§0 summary, §8 limitations, §9 index of machine-checked statements, §10 rows G1–G44, §12 open questions) |
+| the critical assessment at the halt of Phase I | [`docs/collaboration/consolidation/theory.md`](docs/collaboration/consolidation/theory.md) |
+| Phase II | [`docs/phase2/FINAL_REPORT.md`](docs/phase2/FINAL_REPORT.md), [`PHASE2_REPORT.md`](docs/phase2/PHASE2_REPORT.md), [`MANUSCRIPT.md`](docs/phase2/MANUSCRIPT.md), [`BRIDGE_NOTE.md`](docs/phase2/BRIDGE_NOTE.md), [`R29_RESOLUTION.md`](docs/phase2/R29_RESOLUTION.md) |
+| every dead end, D1–D72 | [`docs/DEAD_ENDS.md`](docs/DEAD_ENDS.md) |
+| assumptions, vacuous guarantees, audit counterexamples | [`docs/ASSUMPTION_AUDIT.md`](docs/ASSUMPTION_AUDIT.md), [`docs/audit/`](docs/audit) |
+| prior art and referee reports | [`docs/prior_art/`](docs/prior_art), [`docs/reviews/`](docs/reviews), `docs/phase2/PRIOR_ART.md`, `docs/phase2/PHASE2_REVIEW.md` |
+| Lean sources and the audit | `proofs/`, `scripts/audit_all.sh`; harness and mutation outputs in `docs/falsification_output.txt`, `docs/mutation_output.txt` |
+| the eight Phase I divisions, pinned and indexed | branch `research/consolidated-archive` at `fe9f58c`: `consolidated/00_MASTER_INDEX.md` (7 899 files; each division's consolidation report, registers and dead ends) |
+| Phase I branches | `research/ubuntu-engineering`, `research/scientific-translation`, `research/ensemble-identifiability`, `research/geometric-inference`, `research/biological-complexity`, `research/structural-biology`, `research/frontier-benchmarks` |
+| Phase II and later branches, heads read for this section | `research/phase2-certified-inference` at `475091e` (`docs/engineering/phase2/FINAL_REPORT.md`, `docs/engineering/phase3/REPORT.md`, `STAGE0A.md`); `research/phase2-adaptive-hierarchy` at `3e3e7d9` (`docs/collaboration/status/hierarchy.md`); `research/phase2-certified-mbar` at `5ee3b48` (`docs/mbar/FINAL_REPORT.md`, `docs/mbar/phase3/PHASE3_REPORT.md`, `docs/mbar/stage0a/STAGE0A_REPORT.md`); `research/independent-mathematical-challenge` at `c9e8221` (`independent_challenge/README.md`) |
+
 ## Where to start
 
 | you want | read |
